@@ -314,7 +314,9 @@ def _taunts(racers, rnd, who):
         x.setdefault("bubbles", []).insert(0, {"at": [0.4, 2.3][k], "text": TAUNT})
 
 
-AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.4, "mountain-climb-race": 1.8, "escape-chase": 1.8}
+# Stickman Finance (2026-12-04): rope 2.4 → 2.2 s so every layout lands in the requested 19–20 s (TARGET_SECONDS)
+TARGET_SECONDS = (19.0, 20.0)
+AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.2, "mountain-climb-race": 1.8, "escape-chase": 1.8}
 
 
 def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):

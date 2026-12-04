@@ -108,7 +108,8 @@ const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = run(r, i, t * TICK), j = joints(s.pose), R = 22 * j.s;
   const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
   const prio = focusAt(r, t * TICK).i === i ? 3 : s.out ? 0 : 2;
-  return { x: j.head[0], headTop: top, feetY: s.lane + 4, w: pillWidth(x.name, metres(r, i, t), measure), prio };
+  return { x: j.head[0], headTop: top, feetY: s.lane + 4, w: pillWidth(x.name, metres(r, i, t), measure), prio,
+    hidden: (engulfAt(r, i) !== undefined && t >= engulfAt(r, i)!) || pillGone(x.out, r.finish, t) > 0.99 };
 };
 const liveAt = (r: RaceSpec, f: number) => {
   const t = f / TICK;
@@ -141,6 +142,7 @@ export const HAZARDS: Record<Hazard, { stops: [string, string, string, string]; 
 export const WAVE_WORD: Record<Hazard, string> = { fire: "INFLATION", flood: "BILLS", toxic: "DEBT", sand: "TAXES" };
 // the wave: a churning wall (fire / flood / toxic sludge / sandstorm) with a glowing front and particles blowing ahead of it
 const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, f, hazard = "fire" }) => {
+  const cam = useCam();
   const hz = HAZARDS[hazard] ?? HAZARDS.fire, id = `esWave-${hazard}`;
   const ys = Array.from({ length: 33 }, (_, k) => 300 + k * 34);
   const edge = ys.map((y) => [front + 24 * Math.sin(y / 58 + f / 5) + 14 * Math.sin(y / 21 - f / 3), y]);
@@ -152,10 +154,12 @@ const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, 
       </defs>
       <polygon points={pts} fill={`url(#${id})`} style={{ filter: `drop-shadow(0 0 26px ${hz.glow})` }} />
       {/* Stickman Finance (2026-12-04): what the wave is, written on it — INFLATION / BILLS / DEBT / TAXES */}
-      {[640, 1010].map((y, k) => (
-        <text key={`w${k}`} x={front - 70} y={y + 10 * Math.sin(f / 7 + k)} textAnchor="end" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84}
-          fill={OFF_WHITE} opacity={0.88} stroke="rgba(0,0,0,0.55)" strokeWidth={3} paintOrder="stroke" letterSpacing={2}>{WAVE_WORD[hazard] ?? "INFLATION"}</text>
-      ))}
+      {/* written up the wave's leading edge (reads bottom → top), so it stays on screen while the body of the wave is off
+          the left of the frame — the horizontal version sat at front - 70 and was mostly cropped (test render 2026-12-04) */}
+      {/* it fades as the wave drops out of frame (the camera leads to the EXIT over the last 3 s) rather than showing a cut word */}
+      <text x={front + 6} y={850 + 10 * Math.sin(f / 7)} transform={`rotate(-90 ${front + 6} ${850 + 10 * Math.sin(f / 7)})`} textAnchor="middle"
+        fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84} fill={OFF_WHITE} opacity={0.92 * clamp(((front - 58 - cam.x) * cam.z + 540) / 40)} stroke="rgba(0,0,0,0.6)" strokeWidth={4}
+        paintOrder="stroke" letterSpacing={4}>{WAVE_WORD[hazard] ?? "INFLATION"}</text>
       {Array.from({ length: 9 }).map((_, k) => {
         const y = 420 + ((k * 97 + f * 3) % 860), r0 = 70 + (k % 3) * 26;
         return <circle key={k} cx={front - 60 - (k % 4) * 50 + 20 * Math.sin(f / 9 + k)} cy={y} r={r0} fill={hz.smoke} opacity={0.55} style={{ filter: "blur(14px)" }} />;
@@ -207,9 +211,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* EXIT markers stencilled on the floor just under the runners' feet — no runner or label can ever cover them; they fade out in a push-in so the magnified floor never meets a callout */}
       {every(720, 360).filter((x) => x < EX - 300).map((x) => (
         <g key={`x${x}`} opacity={1 - clamp((cam.z - 1.04) / 0.12)}>
-          <rect x={x - 92} y={GROUND + 16} width={184} height={50} rx={10} fill="#10131a" stroke="rgba(244,244,246,0.55)" strokeWidth={3} />
-          <text x={x - 10} y={GROUND + 51} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill={OFF_WHITE}>{`EXIT ${Math.round((EX - x) / M)}M`}</text>
-          <path d={`M ${x + 58} ${GROUND + 30} l 18 11 l -18 11 Z`} fill={OFF_WHITE} />
+          <rect x={x - 112} y={GROUND + 16} width={224} height={50} rx={10} fill="#10131a" stroke="rgba(244,244,246,0.55)" strokeWidth={3} />
+          {/* Stickman Finance: the distance to the EXIT in the same dollar units as the head pills (was "EXIT 108M") */}
+          <text x={x - 14} y={GROUND + 51} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill={OFF_WHITE}>{`EXIT ${cash(((EX - x) / M) * 1000)}`}</text>
+          <path d={`M ${x + 78} ${GROUND + 30} l 18 11 l -18 11 Z`} fill={OFF_WHITE} />
         </g>
       ))}
       {/* the EXIT gate at the end of the tunnel: cold light spilling toward the runners, gold once the winner is through */}

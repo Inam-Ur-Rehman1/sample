@@ -28,7 +28,8 @@ camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from 
   green-gold aura + sparkles on INVESTOR / COMPOUND / INDEX FUND / DIVIDENDS / ASSETS / REAL ESTATE (`GoldSparkle`) · crown +
   briefcase on 1% (`tycoon`) · crown on RICH · headband on HUSTLER.
 - **Layouts as finance stories:** rope / mountain = the net-worth climb ("THE $1,000 TEST", "RACE TO $1,000,000") · escape =
-  outrunning an INFLATION / BILLS / DEBT / TAXES wave (the word is written on the wave, `WAVE_WORD`) · pull-up = 30-year
+  outrunning an INFLATION / BILLS / DEBT / TAXES wave (the word is written up the wave's leading edge, `WAVE_WORD`, and fades as the wave leaves the frame; the floor
+  markers read "EXIT $72K" in the head pills' dollar units) · pull-up = 30-year
   compounding endurance · barbell = holding the mounting bills (the ??? holds).
 - **End:** every video ends on "WHICH ONE ARE YOU?" or "SPEND, SAVE, OR INVEST?" (one line, ≥ 56 px = `PROMPT_MIN`, held
   0.9 s), then loops into frame 0.
@@ -69,7 +70,8 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **End:** the one-line, 2–4 word debate / comment prompt ("WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "WHO IS ??? COMMENT.")
   replaces the bet header in Zone A and holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW
   FOR MORE" or any brand card.
-- **Length 18–23 s** (retention data, user 2026-12-04; the generator makes ≈ 19.2–20.2 s).
+- **Length 18–23 s** (retention data, user 2026-12-04; the generator makes ≈ 19.2–20.0 s — `TARGET_SECONDS` 19–20 s since the
+  finance polish, 2026-12-04: rope `AFTER` 2.4 → 2.2 s).
 - **Music = cached ElevenLabs tracks (user, 2026-12-04), see "ElevenLabs music tracks" below;** the procedural fallback when
   none is cached is a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
@@ -217,7 +219,9 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
 1. **Labels:** *moving* races (`rope-climb-race`, `mountain-climb-race`, `escape-chase` = `MOVING`) carry a colour-coded
    `HeadPill` 18 px above each racer's head (name + live % / metres, a pointer to the head; tracks the racer's exact x / y;
    `stackPills` lifts lower-priority pills so no two are < 20 px apart — stacked after the x 120–920 column clamp
-   (`pillShift`, 2026-12-04), so a pill pushed in from the frame edge never covers a neighbour — the focal racer's pill never moves; an out pill
+   (`pillShift`, 2026-12-04), so a pill pushed in from the frame edge never covers a neighbour — pills of off-screen or cleared-away racers (`hidden`)
+   take no room, and the eased lifts get a final `stackPills(pills, from)` settle pass so no two visible pills ever touch
+   (finance test render, 2026-12-04) — the focal racer's pill never moves; an out pill
    fades 1 s after the fail and returns dimmed after the finish). *Stationary* challenges (`barbell-elimination`,
    `pullup-bar-endurance`) use the Zone A **`Scoreboard`** (`BOARD` / `boardLayout` in `zones.ts`): the bet as a one-line
    title (44 → 30 px) over a row (y 262–358, inside the 240–360 band) of a hub (KG / DAY) + one cell per racer (colour bar,

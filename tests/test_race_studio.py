@@ -423,6 +423,35 @@ class NineSixteenZoneTests(unittest.TestCase):
             top = max(range(len(got)), key=lambda i: (got[i]["prio"], -i))
             self.assertEqual(got[top]["lift"], 0)  # the focal racer's pill keeps its spot right above the head
 
+    def test_eased_pill_lifts_are_settled_and_hidden_pills_take_no_room(self):
+        # finance test render (2026-12-04): averaged (eased) lifts put FIRST JOB's pill on COMPOUND's slot, and an off-screen
+        # racer's clamped pill pushed the visible ones up. stackPills(pills, from) starts at the eased lifts, only moves up
+        # and settles every touching pair; hidden pills get lift 0 and push nothing.
+        import random
+        rnd = random.Random(11)
+        names = [n for v in rs.TRAITS.values() for n in v]
+        for _ in range(40):
+            pills = [{"name": rnd.choice(names), "x": rnd.uniform(160, 880), "headTop": rnd.uniform(500, 1100), "prio": rnd.randint(0, 3),
+                      "hidden": rnd.random() < 0.25} for _ in range(rnd.randint(2, 5))]
+            start = [rnd.uniform(0, 160) for _ in pills]
+            got = node("zones.ts", f"const P = {json.dumps(pills)}.map((p) => ({{ ...p, w: m.pillWidth(p.name, '$12K', measure) }}));"
+                                   f" const lift = m.stackPills(P, {json.dumps(start)}); return P.map((p, i) => ({{ x: p.x - p.w / 2, y: p.headTop - m.PILL.above - m.PILL_H - lift[i], w: p.w, h: m.PILL_H, lift: lift[i], hidden: !!p.hidden }}));")
+            for a, A in enumerate(got):
+                if A["hidden"]:
+                    self.assertEqual(A["lift"], 0)
+                    continue
+                self.assertGreaterEqual(A["lift"], start[a] - 0.01)  # keeps the easing: never below where it started
+                for C in got[a + 1:]:
+                    if C["hidden"]:
+                        continue
+                    apart = max(C["x"] - (A["x"] + A["w"]), A["x"] - (C["x"] + C["w"]), C["y"] - (A["y"] + A["h"]), A["y"] - (C["y"] + C["h"]))
+                    self.assertGreaterEqual(apart, 20 - 0.01, (pills, start, got))
+        fx = read(f"{RACE_DIR}/fx.tsx").split("export const pillLifts", 1)[1].split("\n};", 1)[0]
+        self.assertIn("zoneFade(cam", fx)            # off-screen pills are marked hidden
+        self.assertIn("return stackPills(cur, ", fx)  # the eased lifts are settled before they are drawn
+        for f in ("Rope.tsx", "Mountain.tsx", "Escape.tsx"):
+            self.assertIn("hidden:", read(f"{RACE_DIR}/{f}").split("const pillIn", 1)[1].split("\n};", 1)[0], f)
+
     def test_cards_are_2_to_4_words_with_the_word_gap(self):
         for layout, heads in rs.HEADERS.items():
             for h in heads:
@@ -1008,7 +1037,7 @@ class StickmanFinanceTests(unittest.TestCase):
                 r = sample(layout, k)[0]["race"]
                 self.assertIn(r["end_prompt"], ("WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"))
                 self.assertAlmostEqual(r["seconds"] - r["prompt_at"], rs.PROMPT_HOLD)  # held 0.9 s, then the loop to frame 0
-                self.assertTrue(18 <= r["seconds"] <= 23)
+                self.assertTrue(rs.TARGET_SECONDS[0] <= r["seconds"] <= rs.TARGET_SECONDS[1], (layout, r["seconds"]))  # 19–20 s
 
     def test_titles_read_like_finance_debates(self):
         seen = []

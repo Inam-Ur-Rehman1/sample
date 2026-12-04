@@ -605,15 +605,24 @@ export const pillGone = (out: number | undefined, finish: number, t: number) =>
 // pill stacking eased over ± 9 ticks (sampled every 3), so a pill that has to make room glides up and back down
 // `cam`: stack the pills where HeadPill draws them — after the column clamp (pillShift) — so a pill pushed in from the
 // frame edge can never land on its neighbour (2026-12-04)
+// Pills that are off screen (zoneFade ≈ 0 at their natural spot) take no room — before 2026-12-04 an off-screen racer's
+// clamped pill still pushed the visible ones up. The eased lifts are an average of several stackings, which can put a pill
+// on a neighbour's slot, so a final stackPills pass starts from them and settles any pair that would touch (test render
+// 2026-12-04: FIRST JOB under COMPOUND in the rope close-up).
 export const pillLifts = (pills: (t: number) => PillIn[], f: number, cam?: CamState, half = 9, step = 3) => {
-  const placed = (t: number) => pills(t).map((p) => (cam ? { ...p, x: p.x + pillShift(cam, p.x, p.w) } : p));
+  const placed = (t: number) => pills(t).map((p) => {
+    if (!cam) return p;
+    const x = p.x + pillShift(cam, p.x, p.w);
+    const hidden = p.hidden || zoneFade(cam, { x: x - p.w / 2, y: p.headTop - PILL.above - PILL_H, w: p.w, h: PILL_H }) <= 0.01;
+    return { ...p, x, hidden };
+  });
   let acc: number[] | null = null, n = 0;
   for (let d = -half; d <= half; d += step) {
     const l = stackPills(placed(Math.max(0, f + d))), wgt = half + step - Math.abs(d);
     acc = acc ? acc.map((a, i) => a + l[i] * wgt) : l.map((v) => v * wgt);
     n += wgt;
   }
-  // never below the stacking this very tick needs, so two pills never touch while the easing catches up
-  const now = stackPills(placed(f));
-  return (acc ?? []).map((a, i) => Math.max(a / n, now[i]));
+  // never below the stacking this very tick needs, then settled so no two visible pills touch while the easing catches up
+  const cur = placed(f), now = stackPills(cur);
+  return stackPills(cur, (acc ?? []).map((a, i) => Math.max(a / n, now[i])));
 };
