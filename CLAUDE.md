@@ -8,6 +8,43 @@ given its own synth track, rendered and delivered to Google Drive.
 `{"title", "description", "tags", "pinned_comment"}` for the owner's Google Apps Script YouTube uploader (it reads title /
 description / tags; the pinned comment is pinned by hand). No YouTube upload from GitHub.
 
+## Stickman Finance — this repo's theme (user, 2026-12-04; supersedes the mindset cast / KG / DAY / SEO lines below)
+This repo was made from the Stickman Race template and converted to High-RPM **"Stickman Finance"** Shorts (modelled on the
+*mechanics* of "Poor vs Rich vs 1%", "Spender vs Saver vs Investor", "$1 vs $1,000 Wallet"). Every piece of infrastructure
+below is unchanged (Remotion 1080x1920 bt709 yuv420p 60 fps, safe zones, cached ElevenLabs tracks + -14 LUFS master, head pills,
+camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from GitHub). Only the theme changed:
+- **Cast** (`race_studio.TRAITS` / `COLORS`): SPENDER, DEBT, IMPULSE, SAVER, HUSTLER, INVESTOR, COMPOUND, POOR, RICH, 1% plus
+  finance fillers (BROKE, LOANS, BILLS, LIFESTYLE, FOMO, SHOPPING, CREDIT CARD, OVERTIME, FLEX, LOTTERY, SIDE HUSTLE, BIG SALARY,
+  BONUS, PROMOTION, WINDFALL, RAISE, PAYCHECK, FIRST JOB, INDEX FUND, DIVIDENDS, ASSETS, REAL ESTATE). Winners = the compounding
+  tiers (INVESTOR, COMPOUND, 1%, INDEX FUND, DIVIDENDS, ASSETS, REAL ESTATE); winner cooldown `WINNER_WINDOW` = 4.
+- **Counters** (`src/templates/race/money.ts`): rope / mountain pills = net worth $1,000 → $1,000,000 (`netWorth`, compact `cash`
+  "$12K" / "$1.2M"); escape pills = the dollar cushion ahead of the wave; barbell = the bills pile in dollars (`counter.unit`
+  "$", 55 ladders $1–5K → $20–30K, pops every $1,000, live line "$24,000 BILLS"); pull-up = **YEAR 1 → 5 → 10 → 30** ("5 / 10 /
+  30 YEARS LATER" cards, `events[].year`) with live net worth (the investor compounds +27 %/yr, starts last, wins late).
+- **Callouts / bubbles:** "BOUGHT A CAR", "INFLATION HIT", "BROKE AGAIN", "LIFESTYLE CREEP", "PAPER GAINS" (the false peak),
+  "OUT OF CASH"…; the pull-up winner says "COMPOUNDING" after the last jump.
+- **Props** (`PROPS` in `spec.ts`, drawn in `fx.tsx`): leaking red coins on SPENDER / IMPULSE / SHOPPING / LIFESTYLE (`LeakCoins`,
+  pouring faster before the fail) · debt chain + iron ball on DEBT / LOANS / CREDIT CARD / BILLS (`DebtChain`) · glowing
+  green-gold aura + sparkles on INVESTOR / COMPOUND / INDEX FUND / DIVIDENDS / ASSETS / REAL ESTATE (`GoldSparkle`) · crown +
+  briefcase on 1% (`tycoon`) · crown on RICH · headband on HUSTLER.
+- **Layouts as finance stories:** rope / mountain = the net-worth climb ("THE $1,000 TEST", "RACE TO $1,000,000") · escape =
+  outrunning an INFLATION / BILLS / DEBT / TAXES wave (the word is written on the wave, `WAVE_WORD`) · pull-up = 30-year
+  compounding endurance · barbell = holding the mounting bills (the ??? holds).
+- **End:** every video ends on "WHICH ONE ARE YOU?" or "SPEND, SAVE, OR INVEST?" (one line, ≥ 56 px = `PROMPT_MIN`, held
+  0.9 s), then loops into frame 0.
+- **SEO:** finance titles < 65 chars incl. " #shorts" ("Promotion vs Flex vs Compound: $1,000 Test", "Who Can Carry $23,000 in
+  Bills?"), 2-line description ending "#shorts #finance #personalfinance #moneymindset #stickman", tags exactly `shorts,
+  finance, personalfinance, moneymindset, stickman`, a money-debate pinned comment.
+- **Safety:** race text may show plain dollar amounts (`race_safety_failures` in `auto-generate-daily.py`), but every promise /
+  scheme phrase stays banned (get rich quick, passive income, make money, earn $N, guaranteed returns, risk-free, crypto,
+  forex, millionaire, stock tips…). Never give financial advice or promise returns in any text.
+- **History** started empty on 2026-12-04 (`history/used-topics.json`).
+- **Delivery:** `apps-script/coachflow-drive-delivery.gs` reads this repo (`Inam-Ur-Rehman1/sample`); its `FOLDER_ID` is a
+  placeholder the owner replaces with the finance channel's Drive folder id (the old channel's folder must never be used).
+- **Test render on every PR:** `.github/workflows/finance-test-render.yml` (typecheck, lint, simulate, full tests, then one
+  19–20 s sample on a 2099 slot → `scripts/finance-test-render.py verify`: 1080x1920, 60 fps, h264 bt709 yuv420p, -14 ± 1 LUFS,
+  stills; artifact "finance-test-render", never delivered). Tests: `StickmanFinanceTests` in `tests/test_race_studio.py`.
+
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
 Notes marked "studied only" are not built yet — build them only when the user clearly says create / make it / start.

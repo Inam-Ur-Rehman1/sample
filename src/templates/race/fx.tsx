@@ -88,7 +88,9 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
     ? `drop-shadow(0 0 ${P(5 * j.s)}px ${rgba(rimC, 0.95)}) drop-shadow(0 0 ${P(18 * j.s * glow)}px ${rgba(rimC, 0.85)})`
     : `drop-shadow(0 0 ${P(9 * j.s * glow)}px ${rgba(c, 0.5)})`;
   // the aura: a red heat halo that pulses harder as the burnout nears
-  const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + base || undefined;
+  // finance (2026-12-04): the compounding tiers wear a steady green-gold glow that breathes slowly
+  const gold = prop === "goldaura" && !mystery ? `drop-shadow(0 0 ${P(12 * j.s)}px ${rgba(ACCENTS.gold, P(0.5 + 0.12 * Math.sin(f / 9)))}) drop-shadow(0 0 ${P(30 * j.s)}px ${rgba(MONEY_GREEN, 0.38)}) ` : "";
+  const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + gold + base || undefined;
   return (
     <g opacity={dim} style={{ filter }}>
       {groundY !== undefined && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
@@ -110,6 +112,10 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
       {auraK > 0.02 && <Sparks j={j} k={auraK} f={f} />}
       {prop === "crown" && !mystery && <Crown j={j} lost={lost} />}
       {prop === "headband" && !mystery && <Headband j={j} f={f} />}
+      {prop === "coins" && !mystery && lost < 0 && <LeakCoins j={j} k={rage} f={f} />}
+      {prop === "chain" && !mystery && <DebtChain j={j} f={f} groundY={groundY} />}
+      {prop === "goldaura" && !mystery && <GoldSparkle j={j} f={f} />}
+      {prop === "tycoon" && !mystery && <><Briefcase j={j} /><Crown j={j} lost={lost} /></>}
     </g>
   );
 };
@@ -152,6 +158,66 @@ export const Headband: React.FC<{ j: ReturnType<typeof joints>; f: number }> = (
     </g>
   );
 };
+// ── finance props (user, 2026-12-04) ──────────────────────────────────────────────────────────────────────────────
+export const MONEY_GREEN = "74, 222, 128", COIN_RED = "239, 68, 68";
+// SPENDER: red coins leaking from the pocket and tumbling to the floor; `k` 0..1 = how fast (pours just before the fail)
+export const LeakCoins: React.FC<{ j: ReturnType<typeof joints>; k: number; f: number }> = ({ j, k, f }) => {
+  const n = Math.round(3 + 6 * k), back = -j.f;
+  return (
+    <g style={{ filter: `drop-shadow(0 0 ${P(6 * j.s)}px ${rgba(COIN_RED, 0.8)})` }}>
+      {Array.from({ length: n }).map((_, i) => {
+        const LIFE = 24 - 8 * k, age = (f + i * (LIFE / n)) % LIFE, ph = age / LIFE, R = rand(i * 31 + Math.floor((f + i * (LIFE / n)) / LIFE) * 13 + 5);
+        const x = j.hip[0] + back * (10 + 26 * R() + 30 * ph) * j.s, y = j.hip[1] + (6 + 150 * ph * ph) * j.s, spin = Math.abs(Math.cos(f / 3 + i));
+        return (
+          <g key={i} opacity={P(1 - ph * ph)}>
+            <ellipse cx={P(x)} cy={P(y)} rx={P(10 * j.s * (0.35 + 0.65 * spin))} ry={P(10 * j.s)} fill={`rgb(${COIN_RED})`} stroke="#7f1d1d" strokeWidth={P(2 * j.s)} />
+            {spin > 0.6 && <text x={P(x)} y={P(y + 4.5 * j.s)} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={P(13 * j.s)} fill={OFF_WHITE}>$</text>}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+// DEBT: a heavy chain from the back ankle to an iron ball (on the floor, or dangling under a hanging / climbing racer)
+export const DebtChain: React.FC<{ j: ReturnType<typeof joints>; f: number; groundY?: number }> = ({ j, f, groundY }) => {
+  const a = j.lB.ft, back = -j.f;
+  const ball = groundY !== undefined ? [a[0] + back * 95 * j.s, groundY - 17 * j.s] : [a[0] + back * 18 * j.s + 10 * j.s * Math.sin(f / 9), a[1] + 92 * j.s];
+  const mid = [(a[0] + ball[0]) / 2, Math.max(a[1], ball[1]) + 14 * j.s];
+  const at = (t: number) => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * mid[0] + t * t * ball[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * mid[1] + t * t * ball[1]];
+  return (
+    <g>
+      {Array.from({ length: 7 }).map((_, i) => {
+        const p0 = at(i / 7), p1 = at((i + 1) / 7), deg = (Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180) / Math.PI;
+        return <ellipse key={i} cx={P((p0[0] + p1[0]) / 2)} cy={P((p0[1] + p1[1]) / 2)} rx={P(8 * j.s)} ry={P((i % 2 ? 3 : 5) * j.s)} transform={`rotate(${P(deg)} ${P((p0[0] + p1[0]) / 2)} ${P((p0[1] + p1[1]) / 2)})`}
+          fill="none" stroke="#9aa0ab" strokeWidth={P(3.2 * j.s)} />;
+      })}
+      <circle cx={P(ball[0])} cy={P(ball[1])} r={P(19 * j.s)} fill="#23262e" stroke={`rgb(${COIN_RED})`} strokeWidth={P(2.5 * j.s)} />
+      <text x={P(ball[0])} y={P(ball[1] + 5 * j.s)} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={P(15 * j.s)} fill={OFF_WHITE}>-$</text>
+    </g>
+  );
+};
+// INVESTOR / COMPOUND: gold and green sparkles drifting up around the body
+export const GoldSparkle: React.FC<{ j: ReturnType<typeof joints>; f: number }> = ({ j, f }) => (
+  <g style={{ mixBlendMode: "screen" }}>
+    {Array.from({ length: 8 }).map((_, i) => {
+      const LIFE = 40, age = (f + i * 5) % LIFE, ph = age / LIFE, R = rand(i * 17 + Math.floor((f + i * 5) / LIFE) * 11 + 1);
+      const x = j.hip[0] + (R() - 0.5) * 90 * j.s, y = j.hip[1] + 40 * j.s - ph * 170 * j.s, rr = (2.5 + 2.5 * R()) * j.s;
+      return <circle key={i} cx={P(x)} cy={P(y)} r={P(rr)} fill={i % 2 ? `rgb(${ACCENTS.gold})` : `rgb(${MONEY_GREEN})`} opacity={P(Math.sin(Math.PI * ph) * 0.9)} />;
+    })}
+  </g>
+);
+// 1%: a black briefcase with a gold clasp in the back hand (the crown is drawn on top)
+export const Briefcase: React.FC<{ j: ReturnType<typeof joints> }> = ({ j }) => {
+  const [hx, hy] = j.aB.h, w = 40 * j.s, h = 28 * j.s;
+  return (
+    <g style={{ filter: `drop-shadow(0 0 ${P(6 * j.s)}px ${rgba(ACCENTS.gold, 0.6)})` }}>
+      <path d={`M ${P(hx - 8 * j.s)} ${P(hy + 6 * j.s)} q ${P(8 * j.s)} ${P(-10 * j.s)} ${P(16 * j.s)} 0`} fill="none" stroke="#111" strokeWidth={P(4 * j.s)} />
+      <rect x={P(hx - w / 2)} y={P(hy + 6 * j.s)} width={P(w)} height={P(h)} rx={P(4 * j.s)} fill="#17181c" stroke={`rgb(${ACCENTS.gold})`} strokeWidth={P(2.2 * j.s)} />
+      <rect x={P(hx - 4 * j.s)} y={P(hy + 13 * j.s)} width={P(8 * j.s)} height={P(6 * j.s)} fill={`rgb(${ACCENTS.gold})`} />
+    </g>
+  );
+};
+
 // red sparks crackling off an overdriven body
 const Sparks: React.FC<{ j: ReturnType<typeof joints>; k: number; f: number }> = ({ j, k, f }) => {
   const pts = [j.head, j.sh, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.hip, j.lF.k];

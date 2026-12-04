@@ -1,7 +1,8 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { cash, netWorth, stepped } from "./money";
+import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -59,9 +60,9 @@ const state = (r: RaceSpec, i: number, f: number) => {
 // the name pill above climber i: over the highest of the head (+ crown) and the top hand
 const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
-  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), s.after >= 0 ? Infinity : Math.min(j.aF.h[1], j.aB.h[1]) - 10);
+  const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), s.after >= 0 ? Infinity : Math.min(j.aF.h[1], j.aB.h[1]) - 10);
   const prio = focusAt(r, t).i === i ? 3 : s.after >= 0 ? 0 : x.role === "rookie" ? 1 : 2;
-  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, `${pctAt(r, i, t)}%`, measure), prio };
+  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, worthOf(r, i, t), measure), prio };
 };
 // the camera follows the pack up the ropes: between the leader and the climbers' mean (DAY 1 aside), eased; y 800 keeps the
 // beam and the floor in frame at the start, y 620 frames the finish
@@ -73,6 +74,8 @@ const followY = (r: RaceSpec, t: number) => {
 };
 // the live % (how far up the rope the hips are), the leader and the header's live line
 const pctAt = (r: RaceSpec, i: number, f: number) => Math.round(clamp((BOTTOM_HIP - state(r, i, f).pose.y) / (BOTTOM_HIP - TOP_HIP)) * 100);
+// Stickman Finance (2026-12-04): the pill shows net worth — $1,000 at the bottom of the rope, $1,000,000 at the finish beam
+const worthOf = (r: RaceSpec, i: number, f: number) => cash(stepped(netWorth(pctAt(r, i, f) / 100)));
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "rope", (i, t) => climb(r, r.racers[i], t), f)].name} LEADS`;
@@ -136,7 +139,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       })}
       {/* the name pills ride above the heads, on top of everything in the scene */}
       {r.racers.map((x, i) => (
-        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={`${pctAt(r, i, f)}%`}
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={worthOf(r, i, f)}
           color={x.color} focus={accentOf(i)} out={states[i].after >= 0} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].after >= 0 ? undefined : popAgeOf((t) => Math.floor(pctAt(r, i, t) / 25), f)} />
       ))}
     </svg>

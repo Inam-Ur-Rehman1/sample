@@ -52,11 +52,11 @@ def tags_for(video, keyword):
     return CORE_TAGS + [STYLES[style_of(video)][1], keyword]
 
 
-# ── race videos (user, 2026-12-03): zero-voice race / elimination Shorts ──────────────────────────────────────────────
-# title: a curiosity / bet hook under 65 characters incl. " #shorts" · description: 2 lines (hook, then the comment CTA +
-# hashtags) · tags: exactly these 5 · pinned_comment: asks viewers who they picked.
-RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
-RACE_HASHTAGS = "#shorts #motivation #discipline #mindset #stickman"
+# ── race videos: zero-voice "Stickman Finance" race / elimination Shorts (user, 2026-12-04) ────────────────────────────
+# title: a finance curiosity / bet hook under 65 characters incl. " #shorts" ("Poor vs Rich vs 1%: $1,000 Test #shorts") ·
+# description: 2 lines (hook, then the comment CTA + hashtags) · tags: exactly these 5 · pinned_comment: a money debate.
+RACE_TAGS = ["shorts", "finance", "personalfinance", "moneymindset", "stickman"]
+RACE_HASHTAGS = "#shorts #finance #personalfinance #moneymindset #stickman"
 RACE_TITLE_MAX = 64
 
 
@@ -82,7 +82,7 @@ def validate_race(meta):
         f.append(f"tags must be exactly {RACE_TAGS}")
     p = meta["pinned_comment"]
     if not p.endswith("?") or not 4 <= len(p.split()) <= 16 or "\n" in p or re.search(r"@|https?://|www\.", p):
-        f.append("pinned_comment: one short question (4–16 words, ends with ?) asking who they picked, no links / @")
+        f.append("pinned_comment: one short money-debate question (4–16 words, ends with ?), no links / @")
     return f
 
 

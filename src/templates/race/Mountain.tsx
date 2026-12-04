@@ -1,7 +1,8 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
 import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { cash, netWorth, stepped } from "./money";
+import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -79,10 +80,11 @@ const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "mountain", (i, t) => progress(r, i, r.racers[i], t), f)].name} LEADS`;
 };
-const pctOf = (r: RaceSpec, i: number, t: number) => `${Math.round(state(r, i, t).p * 100)}%`;
+// Stickman Finance (2026-12-04): net worth up the face — $1,000 at the base, $1,000,000 on the summit
+const pctOf = (r: RaceSpec, i: number, t: number) => cash(stepped(netWorth(Math.round(state(r, i, t).p * 100) / 100)));
 const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
-  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
+  const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
   const prio = focusAt(r, t).i === i ? 3 : s.out ? 0 : 2;
   return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, pctOf(r, i, t), measure), prio };
 };

@@ -1,7 +1,8 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
 import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
+import { cash } from "./money";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -100,11 +101,12 @@ const metres = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i];
   if (x.out !== undefined && t >= x.out) return "OUT";
   if (x.winner && t >= r.finish) return "SAFE";
-  return `${Math.max(0, Math.round((offRaw(r, x, t) - waveOff(t)) / M))} M`;
+  // Stickman Finance (2026-12-04): the cushion ahead of the wave in dollars ($1,000 per metre)
+  return cash(Math.max(0, Math.round((offRaw(r, x, t) - waveOff(t)) / M)) * 1000);
 };
 const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = run(r, i, t * TICK), j = joints(s.pose), R = 22 * j.s;
-  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
+  const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
   const prio = focusAt(r, t * TICK).i === i ? 3 : s.out ? 0 : 2;
   return { x: j.head[0], headTop: top, feetY: s.lane + 4, w: pillWidth(x.name, metres(r, i, t), measure), prio };
 };
@@ -135,6 +137,8 @@ export const HAZARDS: Record<Hazard, { stops: [string, string, string, string]; 
   sand: { stops: ["#1a1004", "#5e3c0d", "#b3801f", "#ffd27a"], glow: "rgba(255,196,90,0.7)", smoke: "#3a2808", sparks: ["#FFE3A3", "#E8B45C"] },
 };
 
+// the money word on each wave (scripts/race_studio.py HAZARDS mirrors it)
+export const WAVE_WORD: Record<Hazard, string> = { fire: "INFLATION", flood: "BILLS", toxic: "DEBT", sand: "TAXES" };
 // the wave: a churning wall (fire / flood / toxic sludge / sandstorm) with a glowing front and particles blowing ahead of it
 const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, f, hazard = "fire" }) => {
   const hz = HAZARDS[hazard] ?? HAZARDS.fire, id = `esWave-${hazard}`;
@@ -147,6 +151,11 @@ const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, 
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">{hz.stops.map((c, k) => <stop key={k} offset={[0, 0.72, 0.93, 1][k]} stopColor={c} />)}</linearGradient>
       </defs>
       <polygon points={pts} fill={`url(#${id})`} style={{ filter: `drop-shadow(0 0 26px ${hz.glow})` }} />
+      {/* Stickman Finance (2026-12-04): what the wave is, written on it — INFLATION / BILLS / DEBT / TAXES */}
+      {[640, 1010].map((y, k) => (
+        <text key={`w${k}`} x={front - 70} y={y + 10 * Math.sin(f / 7 + k)} textAnchor="end" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84}
+          fill={OFF_WHITE} opacity={0.88} stroke="rgba(0,0,0,0.55)" strokeWidth={3} paintOrder="stroke" letterSpacing={2}>{WAVE_WORD[hazard] ?? "INFLATION"}</text>
+      ))}
       {Array.from({ length: 9 }).map((_, k) => {
         const y = 420 + ((k * 97 + f * 3) % 860), r0 = 70 + (k % 3) * 26;
         return <circle key={k} cx={front - 60 - (k % 4) * 50 + 20 * Math.sin(f / 9 + k)} cy={y} r={r0} fill={hz.smoke} opacity={0.55} style={{ filter: "blur(14px)" }} />;

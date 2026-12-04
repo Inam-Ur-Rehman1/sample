@@ -27,6 +27,7 @@ STATIONARY_GAP = 3
 BARBELL_GAP = 5
 SECONDS = (18.0, 23.0)
 PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
+PROMPT_MIN = 56  # px: the smallest size the one-line end prompt may set at (zones.ts promptLayout floor)
 UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
 TAUNT = "TOO SLOW"
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
@@ -85,7 +86,7 @@ def pick_track(races, available):
     return sorted(cands, key=lambda t: (last(t), available.index(t)))[0]
 
 
-WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
+WINNER_WINDOW = 4  # a winner tier doesn't headline again within the last 4 videos (6 finance winners)
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 # 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least
 # every 4 s, with one around 40 % and around 80 % of the runtime. Camera keys in ticks of 1/30 s — mirrors KEY in spec.ts.
@@ -102,94 +103,95 @@ WORD_GAP = 0.28  # em between words on every HUD card (flex gap) — zones.ts
 CARD_W = 784  # the 800 px column minus a little air
 SLOT_HOURS = 4
 PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
-RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
-RACE_HASHTAGS = "#shorts #motivation #discipline #mindset #stickman"
+# High-RPM "Stickman Finance" (user, 2026-12-04): the race mechanics are unchanged; the cast, counters, props and SEO are money
+RACE_TAGS = ["shorts", "finance", "personalfinance", "moneymindset", "stickman"]
+RACE_HASHTAGS = "#shorts #finance #personalfinance #moneymindset #stickman"
 
-COLORS = {  # glowing, colour-coded — every trait has its own hue
-    "FEAR": "168, 120, 255", "EGO": "255, 196, 70", "ANGER": "255, 72, 86", "DOUBT": "150, 172, 205", "EXCUSES": "255, 150, 90",
-    "LAZINESS": "120, 200, 190", "PRIDE": "255, 100, 200", "ENVY": "120, 230, 120", "PANIC": "255, 232, 92", "COMFORT": "255, 172, 196",
-    "DISTRACTION": "90, 222, 255", "OVERTHINKING": "140, 140, 255", "STRESS": "205, 118, 255", "NERVES": "182, 206, 255",
-    "REGRET": "176, 152, 140", "IMPATIENCE": "255, 118, 58", "JEALOUSY": "100, 212, 150", "GREED": "212, 222, 80",
-    "HYPE": "255, 90, 170", "SHORTCUT": "160, 255, 90", "TALENT": "255, 214, 120", "LUCK": "120, 255, 200", "SPEED": "255, 240, 140",
-    "RUSH": "255, 124, 124", "QUICK FIX": "176, 255, 130", "FLEX": "255, 176, 92",
-    "HUSTLE": "255, 186, 60", "FRENZY": "255, 92, 150", "OVERWORK": "236, 120, 80",
-    "OBSESSION": "255, 140, 50", "INTENSITY": "255, 104, 68", "ADRENALINE": "255, 80, 124", "PERFECTION": "232, 202, 255", "OVERDRIVE": "255, 164, 36",
-    "MOTIVATION": "255, 110, 199", "INSPIRATION": "255, 150, 232", "EXCITEMENT": "255, 202, 104", "MOOD": "192, 162, 255", "WILLPOWER": "255, 222, 146",
-    "DISCIPLINE": "90, 170, 255", "CONSISTENCY": "80, 222, 255", "PATIENCE": "130, 240, 200", "FOCUS": "202, 236, 255", "GRIT": "172, 192, 212",
-    "HABIT": "110, 200, 255", "ROUTINE": "142, 212, 255", "PERSISTENCE": "100, 190, 240", "RESILIENCE": "120, 232, 255",
-    "DAY 1": "236, 236, 236", "BEGINNER": "236, 236, 236", "NEW YOU": "236, 236, 236", "???": "205, 212, 255",
+COLORS = {  # glowing, colour-coded — every financial mindset / wealth tier has its own hue
+    "SPENDER": "255, 72, 86", "DEBT": "205, 60, 60", "IMPULSE": "255, 150, 90", "POOR": "150, 172, 205", "BROKE": "176, 152, 140",
+    "LOANS": "205, 118, 255", "BILLS": "255, 118, 58", "LIFESTYLE": "255, 110, 199", "FOMO": "255, 232, 92", "SHOPPING": "255, 100, 200",
+    "CREDIT CARD": "168, 120, 255", "OVERTIME": "236, 120, 80",
+    "HUSTLER": "255, 186, 60", "RICH": "255, 196, 70", "FLEX": "255, 176, 92", "LOTTERY": "120, 255, 200", "SIDE HUSTLE": "160, 255, 90",
+    "BIG SALARY": "255, 214, 120", "BONUS": "255, 240, 140", "PROMOTION": "255, 160, 120", "WINDFALL": "200, 255, 120", "RAISE": "255, 205, 150",
+    "SAVER": "236, 236, 236", "PAYCHECK": "236, 236, 236", "FIRST JOB": "236, 236, 236",
+    "INVESTOR": "74, 222, 128", "COMPOUND": "250, 204, 21", "1%": "255, 214, 120", "INDEX FUND": "80, 222, 255", "DIVIDENDS": "130, 240, 200",
+    "ASSETS": "110, 200, 255", "REAL ESTATE": "150, 210, 255",
+    "???": "205, 212, 255",
 }
 ALTS = ["255, 72, 86", "90, 170, 255", "160, 255, 90", "255, 196, 70", "168, 120, 255", "255, 110, 199", "80, 222, 255", "255, 140, 50"]
 TRAITS = {
-    "loser": ["FEAR", "EGO", "ANGER", "DOUBT", "EXCUSES", "LAZINESS", "PRIDE", "ENVY", "PANIC", "COMFORT", "DISTRACTION", "OVERTHINKING",
-              "STRESS", "NERVES", "REGRET", "IMPATIENCE", "JEALOUSY", "GREED"],
-    "surge": ["EGO", "SHORTCUT", "HYPE", "TALENT", "LUCK", "SPEED", "RUSH", "QUICK FIX", "FLEX", "GREED"],
-    "burnout": ["OBSESSION", "INTENSITY", "ADRENALINE", "PERFECTION", "OVERDRIVE", "HUSTLE", "FRENZY", "OVERWORK"],
-    # the pull-up quitter: the fleeting feelings, plus the everyday excuses that also let go early (2026-12-04)
-    "quitter": ["MOTIVATION", "INSPIRATION", "EXCITEMENT", "MOOD", "HYPE", "WILLPOWER", "EXCUSES", "LAZINESS", "COMFORT", "DISTRACTION",
-                "DOUBT", "FEAR"],
-    "winner": ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "FOCUS", "GRIT", "HABIT", "ROUTINE", "PERSISTENCE", "RESILIENCE"],
-    "rookie": ["DAY 1", "BEGINNER", "NEW YOU"],
+    # the money habits that drop the bills / get caught by inflation
+    "loser": ["SPENDER", "DEBT", "IMPULSE", "POOR", "BROKE", "LOANS", "BILLS", "LIFESTYLE", "FOMO", "SHOPPING", "CREDIT CARD", "SAVER",
+              "OVERTIME", "FLEX", "LOTTERY"],
+    # the fake-out leaders: big early numbers that don't last
+    "surge": ["HUSTLER", "RICH", "FLEX", "LOTTERY", "SIDE HUSTLE", "BIG SALARY", "BONUS", "IMPULSE", "PROMOTION", "WINDFALL", "RAISE"],
+    "burnout": ["SPENDER", "HUSTLER", "OVERTIME", "LIFESTYLE", "SHOPPING", "IMPULSE", "FLEX", "BIG SALARY", "SIDE HUSTLE"],
+    "quitter": ["SPENDER", "IMPULSE", "DEBT", "POOR", "BROKE", "FOMO", "BILLS", "SAVER", "LIFESTYLE", "SHOPPING", "LOANS", "CREDIT CARD"],
+    # the compounding winners (the top wealth tiers)
+    "winner": ["INVESTOR", "COMPOUND", "1%", "INDEX FUND", "DIVIDENDS", "ASSETS", "REAL ESTATE"],
+    "rookie": ["SAVER", "PAYCHECK", "FIRST JOB"],  # the one the winner pulls up at the top of the rope
 }
-CALLOUTS = {
-    "barbell": ["{N} FOLDS", "{N} CRACKS", "{N} DROPS IT", "{N} GIVES IN", "{N} BREAKS"],
-    "quitter": ["{N} LETS GO", "{N} FADES", "{N} QUITS"],
-    "burnout": ["BURNED OUT", "{N} BURNS OUT", "OUT OF FUEL"],
-    "surge": ["{N} SLIPS", "{N} SNAPS", "{N} FALLS"],
-    "falsepeak": ["FALSE PEAK"],
-    "storm": ["STORM HITS", "{N} TURNS BACK"],
-    "stall": ["OUT OF GAS", "{N} STALLS"],
-    "caught": ["{N} IS CAUGHT", "{N} FREEZES", "{N} LOOKS BACK"],
-    "trip": ["{N} TRIPS", "{N} WIPES OUT", "{N} GOES DOWN"],
+CALLOUTS = {  # 2–3 word finance callouts on every fail close-up
+    "barbell": ["{N} DROPS IT", "{N} GOES BROKE", "{N} MAXED OUT", "MISSED A PAYMENT", "BROKE AGAIN"],
+    "quitter": ["BOUGHT A CAR", "BROKE AGAIN", "{N} CASHES OUT"],
+    "burnout": ["LIFESTYLE CREEP", "BROKE AGAIN", "{N} BURNS OUT", "BOUGHT A CAR"],
+    "surge": ["BOUGHT A CAR", "{N} SPLURGES", "BIG PURCHASE", "{N} OVERSPENDS"],
+    "falsepeak": ["PAPER GAINS"],
+    "storm": ["INFLATION HIT", "MARKET DIP", "{N} SELLS OUT"],
+    "stall": ["OUT OF CASH", "{N} STALLS"],
+    "caught": ["INFLATION HIT", "BILLS CAUGHT UP", "{N} IS CAUGHT"],
+    "trip": ["IMPULSE BUY", "{N} TRIPS", "BOUGHT A CAR"],
 }
 BUBBLES = {
-    "quit_early": ["I'll start tomorrow", "Maybe Monday", "Too tired today", "Not today"],
-    "quit_late": ["He was lucky", "Must be genetics", "Easy for him", "Just lucky"],
-    "surge": ["Watch this", "Easy way up", "Too slow", "Catch me"],
-    "falsepeak": ["Made it!", "Too easy", "Top already?"],
-    "rookie": ["We made it", "Thanks, coach", "Never quitting"],
+    "quit_early": ["Treat myself", "Next month", "Just this once", "I deserve it"],
+    "quit_late": ["He was lucky", "Rich parents", "Just lucky", "Easy for him"],
+    "surge": ["Watch this", "New car!", "Too slow", "Catch me"],
+    "falsepeak": ["Made it!", "Retire now?", "Too easy"],
+    "rookie": ["First paycheck", "Thanks, mentor", "Investing now"],
     "react": ["NO WAY", "WHO IS THAT?", "IMPOSSIBLE", "WAIT, WHAT?"],  # the beaten racers react to the winner ("HOW?!" first)
+    "winner": ["COMPOUNDING"],  # the winner's tag line on the last time jump
 }
 HEADERS = {  # the bet, 2–4 words on one line under the live counter (Zone A)
-    "barbell-elimination": ["LAST ONE HOLDING WINS", "WHO HOLDS IT LONGEST?", "LAST ONE STANDING WINS"],
-    "pullup-bar-endurance": ["WHO LETS GO FIRST?", "LAST ONE HANGING WINS", "WHO'S STILL HANGING ON?"],
-    "rope-climb-race": ["WHO REACHES THE TOP?", "RACE TO THE TOP", "WHO CLIMBS FASTEST?"],
-    "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "RACE TO THE SUMMIT", "WHO SUMMITS FIRST?"],
-    "escape-chase": ["WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?"],
+    "barbell-elimination": ["LAST ONE PAYING WINS", "WHO HANDLES THE BILLS?", "WHO CARRIES THE DEBT?"],
+    "pullup-bar-endurance": ["YEAR 1 TO 30", "WHO LASTS 30 YEARS?", "THE 30 YEAR TEST"],
+    "rope-climb-race": ["THE $1,000 TEST", "RACE TO $1,000,000", "WHO HITS $1M FIRST?"],
+    "mountain-climb-race": ["RACE TO A MILLION", "WHO HITS $1M FIRST?", "THE $1,000 TEST"],
+    "escape-chase": ["WHO STAYS AHEAD?", "WHO GETS OUT?", "WHO ESCAPES FIRST?"],
 }
 PROMPTS = {
-    # one clean line of 2–4 words each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops
-    "barbell-elimination": ["WHO IS ??? COMMENT.", "NAME THE ???", "GUESS WHO ??? IS."],
-    "other": ["WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "COMMENT YOUR PICK.", "PICK YOUR RACER."],
+    # one clean comment-trigger line (2–4 words, ≥ 56 px inside the 800 px column) held 0.9 s, then the loop to frame 0
+    "barbell-elimination": ["WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"],
+    "other": ["WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"],
 }
-TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
-    "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Holds {TO} KG the Longest?", "{A}, {B} or {C}: Who Drops It First?"],
-    "pullup-bar-endurance": ["{Q} vs {B} vs {W}: Who Lets Go First?", "{Q} vs {W}: Day 1 to Day 365", "Who Is Still Hanging on Day 365?"],
-    "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Climbs Fastest?", "Who Reaches the Top First?"],
-    "mountain-climb-race": ["{F} vs {W}: Who Makes the Summit?", "{F} vs {T} vs {W}: The Summit Race", "Who Reaches the Summit First?"],
-    "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the {HAZ}?"],
+TITLES = {  # finance curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
+    "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Can Carry ${TOS} in Bills?", "{A} vs {B} vs {C}: The Bills Test"],
+    "pullup-bar-endurance": ["{Q} vs {B} vs {W}: 30 Years", "{Q} vs {W}: Year 1 to Year 30", "Who Is Richest After 30 Years?"],
+    "rope-climb-race": ["{S1} vs {S2} vs {W}: $1,000 Test", "{S1} vs {W}: Race to $1,000,000", "Who Turns $1,000 Into $1M First?"],
+    "mountain-climb-race": ["{F} vs {T} vs {W}: $1,000 Test", "{F} vs {W}: Who Hits $1M First?", "Who Reaches $1,000,000 First?"],
+    "escape-chase": ["{S} vs {B} vs {W}: Who Outruns {HAZT}?", "{S} vs {W}: Escape the {HAZT}", "Who Outruns {HAZT}?"],
 }
 HOOKS = {
-    "barbell-elimination": "{A}, {B} and {C} hold {FROM} KG overhead while the weight climbs to {TO}.",
-    "pullup-bar-endurance": "{Q}, {B} and {W} hang on the same bar from Day 1 to Day 365.",
-    "rope-climb-race": "{S1} and {S2} race up the ropes first, but the fastest start isn't the winner.",
-    "mountain-climb-race": "{F} hits a false peak while the storm picks off the climbers one by one.",
-    "escape-chase": "{S} sprints ahead while the {haz} swallows the slow ones, but the runner in last place isn't done yet.",
+    "barbell-elimination": "{A}, {B} and {C} carry ${FROMS} in bills while the pile climbs to ${TOS}.",
+    "pullup-bar-endurance": "{Q}, {B} and {W} start with the same paycheck. Watch year 1 to year 30.",
+    "rope-climb-race": "{S1} and {S2} spend their $1,000 fast, but the slow start compounds.",
+    "mountain-climb-race": "{F} celebrates paper gains while inflation picks off the climbers one by one.",
+    "escape-chase": "{S} sprints ahead while {haz} swallows the slow ones, but the runner in last place isn't done yet.",
 }
-CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did you guess the winner?"]
-PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
-        "Which one are you right now?", "Did you guess right? Who did you pick?"]
+CTAS = ["Spend, save, or invest?", "Which one are you?", "Which one are you right now?"]
+PINS = ["Be honest: spender, saver or investor?", "Which one were you with your first paycheck?", "Spend, save, or invest: which one are you?",
+        "Who did you pick to win the $1,000 test?", "Which money habit is the hardest to break?"]
 # ── endless variety (user, 2026-12-04: "never stop at 6 videos a day") ───────────────────────────────────────────────
 # Besides the cast, three layouts carry a visible variant that is part of the uniqueness key (cast_key):
-# barbell = the weight ladder, pull-up = the weather arc across the 3 time jumps, escape = the hazard chasing the runners.
-COUNTERS = [(frm, to) for frm in (40, 50, 60, 70, 80) for to in range(200, 310, 10)]  # 55 KG ladders, all in 10 KG pops
-# atmosphere across the time jumps (user, 2026-12-03): a dark spotlight (Day 1) → one weather per DAYS LATER card → a warm
+# barbell = the bills ladder, pull-up = the weather arc across the 3 time jumps, escape = what chases the runners.
+COUNTERS = [(frm * 1000, to * 1000) for frm in (1, 2, 3, 4, 5) for to in range(20, 31)]  # 55 bills ladders ($), $1,000 pops
+# atmosphere across the time jumps (user, 2026-12-03): a dark spotlight (Year 1) → one weather per YEARS LATER card → a warm
 # golden spotlight on the winner (GoldenSpot at the finish). The first arc is the original; each arc escalates.
 WEATHER = [("clear", "rain", "snow"), ("clear", "storm", "snow"), ("rain", "storm", "snow"), ("clear", "rain", "storm"),
            ("rain", "snow", "storm"), ("clear", "snow", "storm"), ("rain", "snow", "dawn"), ("storm", "snow", "dawn")]
-# escape-chase: what chases the runners (Escape.tsx HAZARDS — fire, flood, toxic sludge, sandstorm) and its word in the copy
-HAZARDS = {"fire": "FIRE", "flood": "FLOOD", "toxic": "SLUDGE", "sand": "SANDSTORM"}
-HAZARD_HEADERS = ["WHO OUTRUNS THE {H}?", "ESCAPE THE {H}"]
+YEARS = (5, 10, 30)  # pull-up compounding endurance: YEAR 1 → 5 → 10 → 30
+# escape-chase: the wave's look (Escape.tsx HAZARDS — fire, flood, toxic sludge, sandstorm) and the money word written on it
+HAZARDS = {"fire": "INFLATION", "flood": "BILLS", "toxic": "DEBT", "sand": "TAXES"}
+HAZARD_HEADERS = ["WHO OUTRUNS {H}?", "{H} IS COMING"]
 REPEAT_WINDOW = 720  # race videos (= 120 days at 6 a day): once every fresh cast is used, a cast may come back after this
 VARIETY_MODES = ("fresh", "rotate", "reuse")  # race_video tries them in order, so the generator can never run dry
 
@@ -198,7 +200,7 @@ def variant_of(r):
     """The visible variant of a race spec beyond its cast ("" for rope / mountain)."""
     lay = r.get("layout")
     if lay == "barbell-elimination" and r.get("counter"):
-        return f"{r['counter']['from']}-{r['counter']['to']}kg"
+        return f"{r['counter']['from']}-{r['counter']['to']}usd"
     if lay == "pullup-bar-endurance" and r.get("events"):
         return "-".join(e.get("weather", "clear") for e in r["events"])
     if lay == "escape-chase":
@@ -298,7 +300,7 @@ def _distinct_colors(names):
 def _callout(rnd, kind, name, avoid=()):
     opts = [c.replace("{N}", name) for c in CALLOUTS[kind]]
     ok = [c for c in opts if len(c.split()) <= 3]
-    fresh = [c for c in ok if c.replace(name, "{N}") not in avoid]
+    fresh = [c for c in ok if c.replace(name, "{N}") not in avoid and c not in avoid]
     return rnd.choice(fresh or ok or ["FALLS"])
 
 
@@ -338,9 +340,9 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             wi = next(i for i, x in enumerate(racers) if x.get("winner"))  # the two lifters beside ??? react to it
             for k, i in enumerate(sorted((i for i in range(4) if i != wi), key=lambda i: (abs(i - wi), i))[:2]):
                 racers[i]["bubbles"] = [{"at": round(fin + 0.3 + 0.7 * k, 1), "text": "HOW?!" if k == 0 else rnd.choice(BUBBLES["react"])}]
-            frm, to = fresh(COUNTERS, lambda c: f"{c[0]}-{c[1]}kg")
-            spec = {"counter": {"from": frm, "to": to, "unit": "KG"}, "finish": fin}
-            names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to}
+            frm, to = fresh(COUNTERS, lambda c: f"{c[0]}-{c[1]}usd")
+            spec = {"counter": {"from": frm, "to": to, "unit": "$"}, "finish": fin}
+            names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to, "FROMS": f"{frm:,}", "TOS": f"{to:,}"}
         elif layout == "pullup-bar-endurance":
             q = rnd.choice(TRAITS["quitter"]); b = rnd.choice(TRAITS["burnout"]); w = pick_winner()
             c30, c100, c365 = _j(rnd, 3.6, 0.1), _j(rnd, 9.0, 0.1), _j(rnd, 14.2, 0.1)
@@ -352,11 +354,12 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             B["bubbles"] = [{"at": round(fin + 0.3, 1), "text": "HOW?!"}]  # the burnout watches the steady one win
             Q["bubbles"] = [{"at": round(Q["out"] + 1.4, 1), "text": rnd.choice(BUBBLES["quit_early"])},
                             {"at": round(fin + 1.0, 1), "text": rnd.choice(BUBBLES["quit_late"])}]
+            W["bubbles"] = [{"at": round(c365 + 0.7, 1), "text": rnd.choice(BUBBLES["winner"])}]  # compounding pays off
             _taunts([Q, B, W], rnd, [B, Q])
             racers = [Q, B, W]
             rnd.shuffle(racers)
-            spec = {"events": [{"at": c30, "card": "30 DAYS LATER", "day": 30, "weather": wx[0]}, {"at": c100, "card": "100 DAYS LATER", "day": 100, "weather": wx[1]},
-                               {"at": c365, "card": "365 DAYS LATER", "day": 365, "weather": wx[2]}], "finish": fin}
+            spec = {"events": [{"at": at, "card": f"{y} YEARS LATER", "year": y, "weather": wx[k]} for k, (at, y) in enumerate(zip((c30, c100, c365), YEARS))],
+                    "finish": fin}
             names = {"Q": q, "B": b, "W": w}
         elif layout == "rope-climb-race":
             s1, s2 = rnd.sample(TRAITS["surge"], 2); b = rnd.choice(TRAITS["burnout"]); k = rnd.choice(TRAITS["rookie"])
@@ -364,7 +367,7 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             fin = _j(rnd, 16.8, 0.1)
             S1 = {"name": s1, "role": "surge", "out": _j(rnd, 4.4, 0.2), "callout": _callout(rnd, "surge", s1)}
             S2 = {"name": s2, "role": "surge", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "surge", s2, [S1["callout"].replace(s1, "{N}")])}
-            B = {"name": b, "role": "burnout", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "burnout", b)}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "burnout", b, [S1["callout"], S2["callout"]])}
             W = {"name": w, "role": "steady", "winner": True}
             K = {"name": k, "role": "rookie", "bubbles": [{"at": round(fin + 2.0, 1), "text": rnd.choice(BUBBLES["rookie"])}]}
             _taunts([S1, S2, B], rnd, [S1, B])
@@ -379,7 +382,7 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             fp = _j(rnd, 3.0, 0.1)
             F = {"name": f, "role": "falsepeak", "out": round(fp + 1.4, 1), "callout": "FALSE PEAK", "bubbles": [{"at": round(fp + 0.1, 1), "text": rnd.choice(BUBBLES["falsepeak"])}]}
             ST = {"name": st, "role": "storm", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "storm", st)}
-            T = {"name": t, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "stall", t)}
+            T = {"name": t, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "stall", t, [ST["callout"]])}
             fin = _j(rnd, 16.8, 0.1)
             T["bubbles"] = [{"at": round(fin + 0.2, 1), "text": "HOW?!"}]  # the stalled climber sees the comeback
             W = {"name": w, "role": "comeback", "winner": True}
@@ -390,11 +393,11 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             spec = {"false_peak": fp, "finish": fin, "weather": "storm"}
             names = {"F": f, "T": t, "W": w, "S": st}
         else:  # escape-chase: the panicking runner is caught, the overdriven one burns out, the fake-out leader trips
-            c = rnd.choice(TRAITS["loser"]); b = rnd.choice(TRAITS["burnout"]); sg = rnd.choice([n for n in TRAITS["surge"] if n != c])
+            c = rnd.choice(TRAITS["loser"]); b = rnd.choice([n for n in TRAITS["burnout"] if n != c]); sg = rnd.choice([n for n in TRAITS["surge"] if n not in (c, b)])
             w = pick_winner()
             C = {"name": c, "role": "caught", "out": _j(rnd, 4.4, 0.2), "callout": _callout(rnd, "caught", c)}
-            B = {"name": b, "role": "burnout", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "burnout", b)}
-            S = {"name": sg, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "trip", sg)}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "burnout", b, [C["callout"]])}
+            S = {"name": sg, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "trip", sg, [C["callout"], B["callout"]])}
             W = {"name": w, "role": "comeback", "winner": True}
             _taunts([S, B], rnd, [S, B])
             racers = [W, C, B, S]  # back to front at frame 0: the underdog last, right ahead of the wave
@@ -512,7 +515,8 @@ def plan_resets(r, lead):
 
 def seo(layout, names, rnd):
     fmt = {k: (title_case(v) if isinstance(v, str) else v) for k, v in names.items()}
-    fmt["haz"] = str(names.get("HAZ", "wave")).lower()
+    fmt["haz"] = str(names.get("HAZ", "inflation")).lower()
+    fmt["HAZT"] = str(names.get("HAZ", "inflation")).capitalize()
     titles = [t.format(**fmt) for t in TITLES[layout]]
     fitting = [t for t in titles if len(t) + len(" #shorts") < 65]
     title = rnd.choice(fitting[:2] or fitting or [titles[-1]])
@@ -597,8 +601,9 @@ def check(video, used, safety, mode="fresh"):
     words = lambda t: len(t.split())
     if not 2 <= words(r["header"]) <= 4 or not card_lines(r["header"], 36, lines=1):
         f["safe_zone_text_fit"].append(f"bet header “{r['header']}” must be 2–4 words on one line")
-    if not 2 <= words(r["end_prompt"]) <= 4 or not card_lines(r["end_prompt"], 60, lines=1):
-        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” must be 2–4 words on one line at 60 px")
+    # the prompt renders 78 → 56 px (zones.ts promptLayout); "SPEND, SAVE, OR INVEST?" (finance, 2026-12-04) sets at 56 px
+    if not 2 <= words(r["end_prompt"]) <= 4 or not card_lines(r["end_prompt"], PROMPT_MIN, lines=1):
+        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” must be 2–4 words on one line at {PROMPT_MIN} px")
     if lay in MOVING:  # the live leader line: "EGO LEADS" → "DISCIPLINE WINS" / "GRIT ESCAPES"
         done = "ESCAPES" if lay == "escape-chase" else "WINS"
         for x in racers:

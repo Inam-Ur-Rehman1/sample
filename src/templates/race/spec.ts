@@ -18,7 +18,7 @@ export type RaceRacer = {
   role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught";
   bubbles?: { at: number; text: string }[]; // tiny 2–3 word speech bubbles
 };
-export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
+export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number; year?: number }; // time-jump title card ("5 YEARS LATER")
 export type Weather = "clear" | "rain" | "snow" | "storm" | "dawn";
 export type Hazard = "fire" | "flood" | "toxic" | "sand"; // escape-chase: what chases the runners (2026-12-04)
 export type RaceSpec = {
@@ -26,7 +26,7 @@ export type RaceSpec = {
   seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
   header: string; // the bet, on screen from frame 0
   racers: RaceRacer[];
-  counter?: { from: number; to: number; unit: string }; // barbell KG
+  counter?: { from: number; to: number; unit: string }; // barbell: unit "$" = the bills pile in dollars (finance), "KG" = legacy
   events?: RaceEvent[]; // pull-up: 30 / 100 / 365 DAYS LATER
   finish: number; // seconds: the winner's moment (last one holding / reaches the top)
   prompt_at: number; // seconds: the debate prompt appears and holds to the last frame
@@ -186,17 +186,25 @@ export const strainOf = (r: RaceSpec, i: number, f: number) => {
   const out = fr(x.out);
   return f >= out ? 0 : clamp((f - (out - STRAIN)) / 60);
 };
-// Signature props (user, 2026-12-04): a gold crown on EGO / PRIDE, a headband on DISCIPLINE / GRIT / CONSISTENCY, and a red
-// glowing aura with sparks + trembling limbs on OBSESSION / ANGER / OVERDRIVE before they burn out.
-export type Prop = "crown" | "headband" | "aura";
-export const PROPS: Record<string, Prop> = { EGO: "crown", PRIDE: "crown", DISCIPLINE: "headband", GRIT: "headband", CONSISTENCY: "headband",
-  OBSESSION: "aura", ANGER: "aura", OVERDRIVE: "aura" };
+// Signature props. Stickman Finance (user, 2026-12-04): leaking red coins on SPENDER (and the other spending habits), a debt
+// chain + ball on DEBT (and loans / credit card / bills), a glowing green-gold aura on INVESTOR / COMPOUND (and the other
+// compounding tiers), a crown + briefcase on 1% ("tycoon"), a crown on RICH, a headband on HUSTLER. The original crown /
+// headband / red aura props stay available.
+export type Prop = "crown" | "headband" | "aura" | "coins" | "chain" | "goldaura" | "tycoon";
+export const PROPS: Record<string, Prop> = {
+  SPENDER: "coins", IMPULSE: "coins", SHOPPING: "coins", LIFESTYLE: "coins",
+  DEBT: "chain", LOANS: "chain", "CREDIT CARD": "chain", BILLS: "chain",
+  INVESTOR: "goldaura", COMPOUND: "goldaura", "INDEX FUND": "goldaura", DIVIDENDS: "goldaura", ASSETS: "goldaura", "REAL ESTATE": "goldaura",
+  "1%": "tycoon", RICH: "crown", HUSTLER: "headband",
+};
 export const propOf = (name: string): Prop | undefined => PROPS[name];
+export const hasCrown = (name: string) => propOf(name) === "crown" || propOf(name) === "tycoon"; // the head pill sits above it
 export const RAGE = 120; // ticks: the aura builds over the 4 s before the fail
 // aura 0..1 of racer i at tick f: a faint signature glow from frame 0 (0.3), building to 1 just before the fail, gone after it
+// leaking coins use the same curve: a steady trickle from frame 0, pouring out just before the fail, gone after it
 export const rageOf = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i];
-  if (propOf(x.name) !== "aura") return 0;
+  if (propOf(x.name) !== "aura" && propOf(x.name) !== "coins") return 0;
   if (x.out === undefined) return 0.3;
   const out = fr(x.out);
   return f >= out ? 0 : 0.3 + 0.7 * smooth((f - (out - RAGE)) / RAGE);
