@@ -62,7 +62,7 @@ const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
   const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), s.after >= 0 ? Infinity : Math.min(j.aF.h[1], j.aB.h[1]) - 10);
   const prio = focusAt(r, t).i === i ? 3 : s.after >= 0 ? 0 : x.role === "rookie" ? 1 : 2;
-  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, worthOf(r, i, t), measure), prio };
+  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, worthOf(r, i, t), measure), prio, hidden: pillGone(x.out, r.finish, t / TICK) > 0.99 };
 };
 // the camera follows the pack up the ropes: between the leader and the climbers' mean (DAY 1 aside), eased; y 800 keeps the
 // beam and the floor in frame at the start, y 620 frames the finish

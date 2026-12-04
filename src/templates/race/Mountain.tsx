@@ -86,7 +86,7 @@ const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
   const top = Math.min(j.head[1] - R * (hasCrown(x.name) ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
   const prio = focusAt(r, t).i === i ? 3 : s.out ? 0 : 2;
-  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, pctOf(r, i, t), measure), prio };
+  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, pctOf(r, i, t), measure), prio, hidden: pillGone(x.out, r.finish, t / TICK) > 0.99 };
 };
 // the camera follows the pack up the face: between the leader and the climbers' mean, eased (y 820 → 700)
 const followY = (r: RaceSpec, t: number) => {

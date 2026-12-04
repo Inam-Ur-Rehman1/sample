@@ -137,14 +137,16 @@ export const PILL = { size: 22, value: 22, track: 0.08, padX: 14, line: 1.5, gap
 export const pillWidth = (name: string, value: string, m: Measure) =>
   m(name, PILL.size, PILL.size * PILL.track) + (value ? WORD_GAP * PILL.size + m(value, PILL.value) : 0) + 2 * PILL.padX;
 export const PILL_H = PILL.size * PILL.line;
-export type PillIn = { x: number; headTop: number; w: number; prio: number };
-// lift (px, ≥ 0) per pill so no two pills come closer than PAD; the highest priority keeps its natural spot
-export const stackPills = (pills: PillIn[]) => {
+export type PillIn = { x: number; headTop: number; w: number; prio: number; hidden?: boolean };
+// lift (px, ≥ 0) per pill so no two pills come closer than PAD; the highest priority keeps its natural spot.
+// `hidden` pills (off screen / cleared away) take no room and get lift 0. `from` = a starting lift per pill (the eased lifts
+// of pillLifts): each pill starts there and only ever moves further up, so the result keeps the easing but never touches.
+export const stackPills = (pills: PillIn[], from?: number[]) => {
   const lift = pills.map(() => 0), placed: Box[] = [];
-  const order = pills.map((p, i) => i).sort((a, b) => pills[b].prio - pills[a].prio || a - b);
+  const order = pills.map((p, i) => i).filter((i) => !pills[i].hidden).sort((a, b) => pills[b].prio - pills[a].prio || a - b);
   for (const i of order) {
     const p = pills[i];
-    let y = p.headTop - PILL.above - PILL_H;
+    let y = p.headTop - PILL.above - PILL_H - Math.max(0, from?.[i] ?? 0);
     for (let guard = 0; guard < 8; guard++) {
       const box = { x: p.x - p.w / 2, y, w: p.w, h: PILL_H };
       const hit = placed.filter((b) => tooClose(b, box));
