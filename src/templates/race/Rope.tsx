@@ -1,18 +1,19 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { cash, netWorth, stepped } from "./money";
+import { cash, netWorth, rescuedWorth, stepped } from "./money";
 import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race: 4–5 colour-coded climbers race up vertical ropes to the checkered finish beam. The surgers shoot ahead
-// early, then slip and fall in smoke; the obsessive burns out; the steady one reaches the top and pulls DAY 1 up after them.
+// early, then slip and fall in smoke; the obsessive burns out; the steady one reaches the top and pulls DAY 1 up after them
+// (DAY 1 keeps its own net worth: only the winner hits $1M).
 // Zone B framing: the finish beam sits just under the header (y 404), the ropes hang to the floor at y 1176 in lanes centred
 // on the text column; climbers grip the rope hand over hand with their legs wrapped. Creative Director (user, 2026-12-04):
 // each climber's name pill + live % rides directly above their head; the camera follows the pack up the ropes (×1.1) and
-// pushes in ×1.32 on every fall. Underdog twist: the winner starts last (below DAY 1) while the leaders flash "TOO SLOW".
-const BEAM_Y = 404, SCALE = 0.9, PULL = 1.8;
+// pushes in ×1.32 on every fall. Underdog twist: the winner starts last (below DAY 1) while the leaders flash a money taunt ("EASY MONEY").
+const BEAM_Y = 404, SCALE = 0.9, PULL = 1.8, PULL_AT = 0.4; // the rescue: the pull starts PULL_AT s after the finish, lasts PULL s
 const REACH = 210 * SCALE / 0.9; // hip → top hand when the arm is straight up the rope
 const TOP_HIP = BEAM_Y + 18 + Math.round(REACH), BOTTOM_HIP = GROUND - 156 * SCALE;
 const xsFor = (n: number) => lanes(n, n >= 5 ? 170 : 200);
@@ -35,7 +36,7 @@ const rawClimb = (r: RaceSpec, x: RaceRacer, f: number): number => {
   switch (x.role) {
     case "surge": return 0.82 * easeOut(t / Math.max(1, (out ?? fin) - 0.4));
     case "burnout": return 0.72 * Math.pow(clamp(t / (out ?? fin)), 0.8); // ahead of the steady one until it burns out
-    case "rookie": return t < fin + 0.4 ? 0.3 * Math.pow(clamp(t / fin), 1.1) : lerp(0.3, 1, smooth((t - fin - 0.4) / PULL));
+    case "rookie": return t < fin + PULL_AT ? 0.3 * Math.pow(clamp(t / fin), 1.1) : lerp(0.3, 1, smooth((t - fin - PULL_AT) / PULL));
     default: return Math.min(1, Math.pow(clamp(t / fin), 1.08));
   }
 };
@@ -74,8 +75,20 @@ const followY = (r: RaceSpec, t: number) => {
 };
 // the live % (how far up the rope the hips are), the leader and the header's live line
 const pctAt = (r: RaceSpec, i: number, f: number) => Math.round(clamp((BOTTOM_HIP - state(r, i, f).pose.y) / (BOTTOM_HIP - TOP_HIP)) * 100);
-// Stickman Finance (2026-12-04): the pill shows net worth — $1,000 at the bottom of the rope, $1,000,000 at the finish beam
-const worthOf = (r: RaceSpec, i: number, f: number) => cash(stepped(netWorth(pctAt(r, i, f) / 100)));
+// Stickman Finance (2026-12-04): the pill shows net worth — $1,000 at the bottom of the rope, $1,000,000 at the finish beam.
+// The rescued DAY 1 racer (rookie) is the exception: pulled to the beam by the winner, it keeps what it earned itself plus a
+// small bump (money.rescuedWorth), so only the winner reaches $1M; its pill pops once as the bump lands, not every 25 % of the pull
+const worthAt = (r: RaceSpec, i: number, f: number) => {
+  if (r.racers[i].role !== "rookie") return netWorth(pctAt(r, i, f) / 100);
+  const start = fr(r.finish + PULL_AT);
+  return rescuedWorth(netWorth(pctAt(r, i, Math.min(f, start)) / 100), smooth((f - start) / fr(PULL)));
+};
+const worthOf = (r: RaceSpec, i: number, f: number) => cash(stepped(worthAt(r, i, f)));
+const popKey = (r: RaceSpec, i: number, f: number) => {
+  if (r.racers[i].role !== "rookie") return Math.floor(pctAt(r, i, f) / 25);
+  const start = fr(r.finish + PULL_AT);
+  return f < start + fr(PULL) ? Math.floor(pctAt(r, i, Math.min(f, start)) / 25) : 99;
+};
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "rope", (i, t) => climb(r, r.racers[i], t), f)].name} LEADS`;
@@ -140,7 +153,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the name pills ride above the heads, on top of everything in the scene */}
       {r.racers.map((x, i) => (
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={worthOf(r, i, f)}
-          color={x.color} focus={accentOf(i)} out={states[i].after >= 0} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].after >= 0 ? undefined : popAgeOf((t) => Math.floor(pctAt(r, i, t) / 25), f)} />
+          color={x.color} focus={accentOf(i)} out={states[i].after >= 0} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].after >= 0 ? undefined : popAgeOf((t) => popKey(r, i, t), f)} />
       ))}
     </svg>
   );
