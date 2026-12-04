@@ -1108,6 +1108,22 @@ class StickmanFinanceTests(unittest.TestCase):
         self.assertEqual(rs.title_amounts({"layout": "escape-chase"}), {"$0"})
         self.assertEqual(rs.AMOUNT.findall("A vs B: $1,000 vs $1M, $24,000 and $0"), ["$1,000", "$1M", "$24,000", "$0"])
 
+    def test_descriptions_and_pins_only_name_amounts_the_video_shows(self):
+        # the "$1,000 test" pin belongs to the $1,000 → $1M climbs, never to the bills pile (barbell) or the escape
+        for layout in rs.LAYOUTS:
+            pins = rs.pins_for(layout)
+            self.assertEqual(any("$1,000" in p for p in pins), layout in rs.NET_WORTH, (layout, pins))
+            self.assertTrue(set(pins) <= set(rs.PINS) and len(pins) >= 4, pins)
+            for k in range(12):
+                video = sample(layout, k)[0]
+                shown = rs.title_amounts(video["race"])
+                for text in (video["upload_meta"]["description"], video["upload_meta"]["pinned_comment"]):
+                    self.assertTrue(set(rs.AMOUNT.findall(text)) <= shown, (layout, text, shown))
+        video = next(v for v in (sample("barbell-elimination", k)[0] for k in range(12)) if v["race"]["counter"]["from"] != 1000)
+        self.assertFalse(rs.check(video, [], gen.race_safety_failures)["honest_metadata"])
+        video["pinned_comment"] = "Who did you pick to win the $1,000 test?"  # a barbell shows only its bills pile, not $1,000
+        self.assertTrue(rs.check(video, [], gen.race_safety_failures)["honest_metadata"])
+
     def test_race_safety_allows_amounts_but_not_promises(self):
         self.assertFalse(gen.race_safety_failures("Poor vs Rich vs 1%: $1,000 Test"))
         for bad in ("Get rich quick", "guaranteed returns", "Passive income in 30 days", "buy crypto now", "earn $500 a day", "Become a millionaire"):

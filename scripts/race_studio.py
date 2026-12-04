@@ -204,6 +204,13 @@ HOOKS = {
 CTAS = ["Spend, save, or invest?", "Which one are you?", "Which one are you right now?"]
 PINS = ["Be honest: spender, saver or investor?", "Which one were you with your first paycheck?", "Spend, save, or invest: which one are you?",
         "Who did you pick to win the $1,000 test?", "Which money habit is the hardest to break?"]
+NET_WORTH = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race")  # the layouts that show the $1,000 → $1M climb
+
+
+def pins_for(layout):
+    """The pinned comments that fit `layout`: a pin naming an amount ("the $1,000 test") only where the video shows the
+    $1,000 → $1M climb — never on the bills pile (barbell) or the escape (honest metadata, 2026-12-04)."""
+    return [p for p in PINS if not AMOUNT.search(p) or layout in NET_WORTH]
 # ── endless variety (user, 2026-12-04: "never stop at 6 videos a day") ───────────────────────────────────────────────
 # Besides the cast, three layouts carry a visible variant that is part of the uniqueness key (cast_key):
 # barbell = the bills ladder, pull-up = the weather arc across the 3 time jumps, escape = what chases the runners.
@@ -549,7 +556,7 @@ def seo(layout, names, rnd):
     fitting = [t for t in titles if len(t) + len(" #shorts") < 65]
     title = rnd.choice(fitting[:2] or fitting or [titles[-1]])
     hook = HOOKS[layout].format(**fmt)
-    return title, hook, rnd.choice(CTAS), rnd.choice(PINS)
+    return title, hook, rnd.choice(CTAS), rnd.choice(pins_for(layout))  # the last draw: the cast and beats never depend on it
 
 
 # ── checks (the race part of the compliance gate) ────────────────────────────────────────────────────────────────────
@@ -623,11 +630,13 @@ def check(video, used, safety, mode="fresh"):
     txt = " ".join([r["header"], r["end_prompt"], video.get("seo_title", ""), video.get("hook", ""), video.get("pinned_comment", "")]
                    + [x["name"] for x in racers] + [x.get("callout", "") for x in racers] + [b["text"] for x in racers for b in x.get("bubbles", [])])
     f["advertiser_friendly"] += safety(txt)
-    # honest dollar stakes (user, 2026-12-04): every amount in the title is one the video shows
+    # honest dollar stakes (user, 2026-12-04): every amount in the title, description and pinned comment is one the video shows
     shown = title_amounts(r)
-    for amt in AMOUNT.findall(video.get("seo_title", "")):
-        if amt not in shown:
-            f["honest_metadata"].append(f"title amount {amt} is not shown in the video (shows {sorted(shown)})")
+    for field, text in (("title", video.get("seo_title", "")), ("description", video.get("description", "")),
+                        ("pinned comment", video.get("pinned_comment", ""))):
+        for amt in AMOUNT.findall(text):
+            if amt not in shown:
+                f["honest_metadata"].append(f"{field} amount {amt} is not shown in the video (shows {sorted(shown)})")
     # mobile readability (user, 2026-12-03): every HUD card is 2–4 words in ≤ 2 lines, set with the 0.28 em word gap inside the
     # 800 px column at the HUD's sizes (zones.ts): Zone A = the live line (one line ≥ 56 px) over the bet (one line ≥ 36 px),
     # later the prompt (one line ≥ 60 px); Zone C = the callouts (2–3 words, ≤ 2 lines ≥ 60 px) and the DAYS LATER cards
