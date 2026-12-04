@@ -17,7 +17,7 @@
  *
  * ONE-TIME SETUP (5 minutes)
  * 1. GitHub token (read-only): github.com/settings/personal-access-tokens/new → name "CoachFlow Drive delivery" →
- *    longest expiration → Repository access: Only select repositories → "testing" → Repository permissions →
+ *    longest expiration → Repository access: Only select repositories → "sample" → Repository permissions →
  *    Actions: Read and write → Generate token → copy it. Never paste it into a chat.
  * 2. script.google.com (same account as your YouTube uploader) → New project → name it "CoachFlow Drive delivery" →
  *    replace the code with this file → Save.
@@ -28,8 +28,10 @@
  * Check it any time: Executions (list icon) shows each run's log.
  */
 
-const REPO = 'Inam-Ur-Rehman1/testing';
-const FOLDER_ID = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH'; // Drive: Video Studio/coachflow-studio
+const REPO = 'Inam-Ur-Rehman1/sample'; // the Stickman Finance repo (2026-12-04)
+// Stickman Finance (2026-12-04): paste this channel's own Drive folder id here before running setup(). Until then
+// DriveApp.getFolderById fails, so nothing is ever delivered into the old channel's folder by mistake.
+const FOLDER_ID = 'PASTE_FINANCE_DRIVE_FOLDER_ID';
 const MAX_AGE_HOURS = 26;                                // only recent renders; older artifacts are ignored
 const CHECK_EVERY_MINUTES = 15;                          // a finished render reaches Drive within 15 minutes
 const WORKFLOW = 'daily-forever-render.yml';             // the 4-hour render (GitHub's own cron is unreliable)
@@ -135,7 +137,7 @@ function gh_(url, opts) {
     try { why = JSON.parse(res.getContentText()).message || ''; } catch (e) { /* not JSON */ }
     const fix = code === 401 ? 'The token is wrong or expired — create a new one and replace the GITHUB_TOKEN property.'
       : code === 403 ? 'The token can see the repository but lacks "Actions: Read" — edit the token at github.com/settings/personal-access-tokens and add Actions → Read.'
-      : 'The token cannot see the repository — edit the token: Repository access → Only select repositories → "testing".';
+      : 'The token cannot see the repository — edit the token: Repository access → Only select repositories → "sample".';
     throw new Error('GitHub refused the request (HTTP ' + code + (why ? ': ' + why : '') + '). ' + fix);
   }
   return res;

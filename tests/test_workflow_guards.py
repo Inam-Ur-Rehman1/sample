@@ -42,13 +42,31 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertRegex(wf, r"force:\s*\n\s*description: .+\n\s*type: boolean\n\s*default: false")
 
     def test_gate_skips_a_day_that_already_has_its_video(self):
-        import json
-        dates = {h.get("date") for h in json.loads(read("history/used-topics.json"))["used"] if h.get("source", "daily") == "daily"}
-        made = sorted(d for d in dates if d)[-1]
-        self.assertEqual(gate(made), "go=false")
-        self.assertEqual(gate(made, force="true"), "go=true")   # manual run with 'force' ticked
-        self.assertEqual(gate(made, force="false"), "go=false")
-        self.assertEqual(gate("2099-01-01"), "go=true")         # a new day always gets its video
+        # the finance repo starts with an empty history (2026-12-04), so the "already made" case uses a synthetic entry
+        import contextlib, importlib.util, io
+        spec = importlib.util.spec_from_file_location("gen_gate", GEN)
+        gen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gen)
+        hist = {"used": [{"key": "k", "video_id": "rope-x", "date": "2026-12-04", "source": "daily"}]}
+
+        def go(date, force=None):
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "out"
+                keep = {k: os.environ.get(k) for k in ("FORCE", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")}
+                os.environ.pop("GITHUB_STEP_SUMMARY", None)
+                os.environ["GITHUB_OUTPUT"] = str(out)
+                os.environ.pop("FORCE", None) if force is None else os.environ.__setitem__("FORCE", force)
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        gen.cmd_made_today(hist, date)
+                finally:
+                    for k, v in keep.items():
+                        os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                return out.read_text(encoding="utf-8").strip()
+        self.assertEqual(go("2026-12-04"), "go=false")
+        self.assertEqual(go("2026-12-04", force="true"), "go=true")   # manual run with 'force' ticked
+        self.assertEqual(go("2026-12-04", force="false"), "go=false")
+        self.assertEqual(gate("2099-01-01"), "go=true")               # a new day always gets its video (real history file)
 
 
 class RemakeTests(unittest.TestCase):
@@ -121,12 +139,13 @@ class DriveDeliveryScriptTests(unittest.TestCase):
 
     def artifact(self, id, name="daily-video-9", when="2026-12-03T13:45:00Z"):
         return {"id": id, "name": name, "created_at": when, "expired": False,
-                "archive_download_url": f"https://api.github.com/repos/Inam-Ur-Rehman1/testing/actions/artifacts/{id}/zip"}
+                "archive_download_url": f"https://api.github.com/repos/Inam-Ur-Rehman1/sample/actions/artifacts/{id}/zip"}
 
     def test_settings_match_the_pipeline(self):
         gs = self.GS.read_text(encoding="utf-8")
-        self.assertIn("const FOLDER_ID = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH'", gs)
-        self.assertIn("const REPO = 'Inam-Ur-Rehman1/testing'", gs)
+        self.assertIn("const FOLDER_ID = 'PASTE_FINANCE_DRIVE_FOLDER_ID'", gs)  # the owner sets the finance channel's folder
+        self.assertNotIn("1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH", gs)  # never the old channel's folder
+        self.assertIn("const REPO = 'Inam-Ur-Rehman1/sample'", gs)
         self.assertLess(gs.index("files[jsonName].setName(jsonName)"), gs.index("files[mp4Name].setName(mp4Name)"))  # .json first
         self.assertNotRegex(gs, r"gh[po]_[A-Za-z0-9]{20,}|github_pat_")  # never a token in the file
 

@@ -62,7 +62,10 @@ class RaceVideoTests(unittest.TestCase):
     def test_pullup_has_the_time_jumps_and_the_burnout_story(self):
         video, _, _ = sample("pullup-bar-endurance")
         r = video["race"]
-        self.assertEqual([e["card"] for e in r["events"]], ["30 DAYS LATER", "100 DAYS LATER", "365 DAYS LATER"])
+        self.assertEqual([e["card"] for e in r["events"]], ["5 YEARS LATER", "10 YEARS LATER", "30 YEARS LATER"])  # finance: YEAR 1 → 30
+        self.assertEqual([e["year"] for e in r["events"]], [5, 10, 30])
+        win = next(x for x in r["racers"] if x.get("winner"))
+        self.assertIn("COMPOUNDING", [b["text"] for b in win.get("bubbles", [])])
         self.assertEqual({x["role"] for x in r["racers"]}, {"quitter", "burnout", "steady"})
         self.assertTrue({e["weather"] for e in r["events"]} & {"rain", "snow"})
         self.assertEqual(next(x for x in r["racers"] if x.get("winner"))["role"], "steady")
@@ -73,7 +76,8 @@ class RaceVideoTests(unittest.TestCase):
         w = next(x for x in r["racers"] if x.get("winner"))
         self.assertEqual((w["name"], w.get("mystery")), ("???", True))
         self.assertEqual(sum(1 for x in r["racers"] if "out" in x), 3)
-        self.assertIn("???", r["end_prompt"])
+        self.assertIn(r["end_prompt"], ["WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"])  # finance comment trigger
+        self.assertEqual(r["counter"]["unit"], "$")  # the bills pile, in dollars
 
     def test_rope_and_mountain_stories(self):
         rope, _, _ = sample("rope-climb-race")
@@ -121,7 +125,7 @@ class RetentionStudyRuleTests(unittest.TestCase):
     def test_the_debate_prompt_is_one_clean_line(self):
         for prompts in rs.PROMPTS.values():
             for p in prompts:
-                self.assertTrue(rs.fits_lines(p, 60, lines=1), p)
+                self.assertTrue(rs.card_lines(p, rs.PROMPT_MIN, lines=1), p)  # one line at the renderer's 56 px floor
         fx = read(f"{RACE_DIR}/fx.tsx")
         self.assertIn('whiteSpace: "nowrap"', fx[fx.index("export const EndPrompt"):fx.index("export const shakeAt")])
 
@@ -200,10 +204,11 @@ class RaceMetadataTests(unittest.TestCase):
                 self.assertNotRegex(m["title"], r"!|\b(?:explained|problem|bias|theory)\b")
                 lines = m["description"].split("\n")
                 self.assertEqual(len(lines), 2)
-                self.assertTrue(lines[1].endswith("#shorts #motivation #discipline #mindset #stickman"))
-                self.assertEqual(m["tags"], ["shorts", "motivation", "discipline", "mindset", "stickman"])
+                self.assertTrue(lines[1].endswith("#shorts #finance #personalfinance #moneymindset #stickman"))
+                self.assertEqual(m["tags"], ["shorts", "finance", "personalfinance", "moneymindset", "stickman"])
                 self.assertTrue(m["pinned_comment"].endswith("?"))
-                self.assertRegex(m["pinned_comment"].lower(), r"pick|bet|win|which one|guess")
+                self.assertRegex(m["pinned_comment"].lower(), r"spend|save|invest|money|paycheck|\$1,000")  # a money debate
+                self.assertFalse(gen.race_safety_failures(" ".join([m["title"], m["description"], m["pinned_comment"]])), m)
 
     def test_licence_line_passes_the_drive_delivery(self):
         video, res, entry = sample("barbell-elimination")
@@ -355,9 +360,9 @@ class NineSixteenZoneTests(unittest.TestCase):
         for layout in rs.LAYOUTS:
             for k in range(6):
                 r = sample(layout, k)[0]["race"]
-                c = r.get("counter") or {"from": 60, "to": 240, "unit": "KG"}
-                lives = {"barbell-elimination": [f"{kg} {c.get('unit', 'KG')}" for kg in range(c["from"], c["to"] + 1, 10)],
-                         "pullup-bar-endurance": ["DAY 1", "DAY 365"]}.get(layout)
+                c = r.get("counter") or {"from": 1000, "to": 30000, "unit": "$"}
+                lives = {"barbell-elimination": [f"${v:,} BILLS" for v in range(c["from"], c["to"] + 1, 1000)],
+                         "pullup-bar-endurance": ["YEAR 1", "YEAR 30"]}.get(layout)
                 if lives is None:
                     done = "ESCAPES" if layout == "escape-chase" else "WINS"
                     lives = [f"{x['name']} LEADS" for x in r["racers"] if x.get("role") != "rookie"] + [f"{x['name']} {done}" for x in r["racers"] if x.get("winner")]
@@ -424,7 +429,7 @@ class NineSixteenZoneTests(unittest.TestCase):
                 self.assertTrue(2 <= len(h.split()) <= 4 and rs.card_lines(h, 36, lines=1), h)
         for prompts in rs.PROMPTS.values():
             for p in prompts:
-                self.assertTrue(2 <= len(p.split()) <= 4 and rs.card_lines(p, 60, lines=1), p)
+                self.assertTrue(2 <= len(p.split()) <= 4 and rs.card_lines(p, rs.PROMPT_MIN, lines=1), p)
         zones = read(f"{RACE_DIR}/zones.ts")
         self.assertIn("export const WORD_GAP = 0.28", zones)
         self.assertIn("export const PAD = 20", zones)
@@ -626,16 +631,22 @@ class CreativeDirectorTests(unittest.TestCase):
 
     def test_signature_props(self):
         props = node("spec.ts", "return m.PROPS;")
-        self.assertEqual(props, {"EGO": "crown", "PRIDE": "crown", "DISCIPLINE": "headband", "GRIT": "headband", "CONSISTENCY": "headband",
-                                 "OBSESSION": "aura", "ANGER": "aura", "OVERDRIVE": "aura"})
-        race = {"racers": [{"name": "OBSESSION", "out": 10}, {"name": "EGO", "out": 5}]}
+        # Stickman Finance (2026-12-04): leaking red coins / debt chain / green-gold aura / crown + briefcase
+        self.assertEqual(props["SPENDER"], "coins")
+        self.assertEqual(props["DEBT"], "chain")
+        self.assertEqual((props["INVESTOR"], props["COMPOUND"]), ("goldaura", "goldaura"))
+        self.assertEqual(props["1%"], "tycoon")
+        self.assertTrue(set(props) <= set(rs.COLORS), set(props) - set(rs.COLORS))  # only finance names carry props
+        race = {"racers": [{"name": "SPENDER", "out": 10}, {"name": "INVESTOR", "out": 5}]}
         rage = node("spec.ts", f"const r = {json.dumps(race)}; return [0, 150, 240, 299, 301].map((f) => m.rageOf(r, 0, f)).concat([m.rageOf(r, 1, 100)]);")
         self.assertAlmostEqual(rage[0], 0.3)  # a faint signature aura from frame 0
         self.assertTrue(rage[1] < rage[2] < rage[3] <= 1, rage)  # building before the burnout
         self.assertEqual(rage[4], 0)  # gone after it
-        self.assertEqual(rage[5], 0)  # only on the aura traits
+        self.assertEqual(rage[5], 0)  # only on the aura / coin-leak traits
         fx = read(f"{RACE_DIR}/fx.tsx")
-        for part in ("export const Crown", "export const Headband", "const Sparks", 'prop === "crown"', 'prop === "headband"', "auraK > 0.02 && <Sparks"):
+        for part in ("export const Crown", "export const Headband", "const Sparks", 'prop === "crown"', 'prop === "headband"', "auraK > 0.02 && <Sparks",
+                     "export const LeakCoins", "export const DebtChain", "export const GoldSparkle", "export const Briefcase",
+                     'prop === "coins"', 'prop === "chain"', 'prop === "goldaura"', 'prop === "tycoon"'):
             self.assertIn(part, fx)
         self.assertIn('rage * rage * 0.8', fx)  # the aura also makes the limbs tremble
         for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
@@ -664,7 +675,7 @@ class CreativeDirectorTests(unittest.TestCase):
             video, res, _ = sample("escape-chase", k)
             r = video["race"]
             self.assertEqual(sorted(x["role"] for x in r["racers"]), ["burnout", "caught", "comeback", "surge"])
-            self.assertIn(r["header"], ("WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?",
+            self.assertIn(r["header"], (*rs.HEADERS["escape-chase"],
                                     *(h.replace("{H}", rs.HAZARDS[r["hazard"]]) for h in rs.HAZARD_HEADERS)))
             self.assertTrue(video["id"].startswith("escape-"))
         src = read(f"{RACE_DIR}/Escape.tsx")
@@ -871,9 +882,9 @@ class EndlessVarietyTests(unittest.TestCase):
 
     def test_never_stops_when_every_cast_is_used(self):
         # a tiny library: 1 cast per layout (barbell 1, pull-up 1, rope 1, mountain 1, escape 1), one variant each
-        rs.TRAITS = {"loser": ["FEAR", "DOUBT", "PANIC"], "surge": ["EGO", "HYPE"], "burnout": ["OBSESSION"], "quitter": ["MOOD"],
-                     "winner": ["GRIT"], "rookie": ["DAY 1"]}
-        rs.COUNTERS, rs.WEATHER, rs.HAZARDS, rs.REPEAT_WINDOW = [(60, 240)], [("clear", "rain", "snow")], {"fire": "FIRE"}, 6
+        rs.TRAITS = {"loser": ["DEBT", "POOR", "BROKE"], "surge": ["RICH", "FLEX"], "burnout": ["SPENDER"], "quitter": ["IMPULSE"],
+                     "winner": ["INVESTOR"], "rookie": ["SAVER"]}
+        rs.COUNTERS, rs.WEATHER, rs.HAZARDS, rs.REPEAT_WINDOW = [(1000, 24000)], [("clear", "rain", "snow")], {"fire": "INFLATION"}, 6
         sim = self._simulate(40)
         modes = [h["variety"] for h in sim]
         self.assertEqual(modes[0], "fresh")
@@ -891,7 +902,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def test_variant_is_part_of_the_cast_key(self):
         esc = sample("escape-chase")[2]["key"]
         self.assertRegex(esc, r"^escape-chase:.+\|(fire|flood|toxic|sand)$")
-        self.assertRegex(sample("barbell-elimination")[2]["key"], r"\|\d+-\d+kg$")
+        self.assertRegex(sample("barbell-elimination")[2]["key"], r"\|\d+-\d+usd$")
         self.assertRegex(sample("pullup-bar-endurance")[2]["key"], r"\|\w+-\w+-\w+$")
         self.assertNotIn("|", sample("rope-climb-race")[2]["key"])
         base = esc.split("|")[0]
@@ -921,7 +932,8 @@ class EndlessVarietyTests(unittest.TestCase):
             for h in rs.HAZARD_HEADERS:
                 text = h.replace("{H}", word)
                 self.assertTrue(2 <= len(text.split()) <= 4 and rs.card_lines(text, 36, lines=1), text)
-            self.assertFalse(gen.safety_failures(f"Who Outruns the {word.title()}? the {word.lower()} swallows the slow ones"))
+            self.assertFalse(gen.race_safety_failures(f"Who Outruns {word.title()}? {word.lower()} swallows the slow ones"))
+            self.assertIn(f'{hz}: "{word}"', esc)  # the same money word is written on the wave
         kinds = set(re.search(r'export type Weather = ([^;]+);', read(f"{RACE_DIR}/spec.ts")).group(1).replace('"', "").split(" | "))
         for arc in rs.WEATHER:
             self.assertEqual(len(arc), 3)
@@ -954,6 +966,72 @@ class EndlessVarietyTests(unittest.TestCase):
             vs = [h["key"].split("|")[1] for h in sim if h["layout"] == lay]
             self.assertTrue(all(a != b for a, b in zip(vs, vs[1:])), (lay, vs))
 
+
+class StickmanFinanceTests(unittest.TestCase):
+    """High-RPM "Stickman Finance" conversion (user, 2026-12-04): finance cast, dollar / year counters, props, SEO, history."""
+
+    def test_finance_cast_covers_the_requested_tiers(self):
+        names = {n for v in rs.TRAITS.values() for n in v}
+        for n in ("SPENDER", "DEBT", "IMPULSE", "SAVER", "HUSTLER", "INVESTOR", "COMPOUND", "POOR", "RICH", "1%"):
+            self.assertIn(n, names)
+        self.assertLessEqual({"INVESTOR", "COMPOUND", "1%"}, set(rs.TRAITS["winner"]))
+        for old in ("FEAR", "EGO", "DISCIPLINE", "GRIT", "MOTIVATION", "DAY 1", "OBSESSION"):
+            self.assertNotIn(old, rs.COLORS)
+        self.assertTrue(all(len(n) <= 13 for n in rs.COLORS))
+
+    def test_finance_callouts_and_counters(self):
+        calls = {c for v in rs.CALLOUTS.values() for c in v}
+        for c in ("BOUGHT A CAR", "INFLATION HIT", "BROKE AGAIN"):
+            self.assertIn(c, calls)
+        self.assertIn("COMPOUNDING", rs.BUBBLES["winner"])
+        self.assertTrue(all(a % 1000 == 0 and b % 1000 == 0 and a < b for a, b in rs.COUNTERS))
+        self.assertEqual(rs.YEARS, (5, 10, 30))
+        money = node("money.ts", "return { c: [0, 1000, 9999, 12500, 250000, 1000000, 1250000, 12000000].map((v) => m.cash(v)),"
+                                 " full: m.cash(24000, false), w: [0, 0.5, 1].map((p) => Math.round(m.netWorth(p))) };")
+        self.assertEqual(money["c"], ["$0", "$1,000", "$9,999", "$12K", "$250K", "$1M", "$1.2M", "$12M"])
+        self.assertEqual(money["full"], "$24,000")
+        self.assertEqual(money["w"], [1000, 31623, 1000000])  # $1,000 → $1,000,000 up the climb
+
+    def test_layouts_show_dollars_and_years(self):
+        self.assertIn("isCash(r) ? `${shownLabel(r, f)} BILLS`", read(f"{RACE_DIR}/Barbell.tsx"))
+        pull = read(f"{RACE_DIR}/Pullup.tsx")
+        self.assertIn('isYears(r) ? "YEAR" : "DAY"', pull)
+        self.assertIn("cash(worthAt(r, i, f))", pull)
+        self.assertIn("worthOf(r, i, f)", read(f"{RACE_DIR}/Rope.tsx"))
+        self.assertIn("cash(stepped(netWorth(", read(f"{RACE_DIR}/Mountain.tsx"))
+        self.assertIn("WAVE_WORD[hazard]", read(f"{RACE_DIR}/Escape.tsx"))
+        self.assertEqual(set(rs.HAZARDS.values()), {"INFLATION", "BILLS", "DEBT", "TAXES"})
+
+    def test_every_video_ends_on_a_finance_question(self):
+        for layout in rs.LAYOUTS:
+            for k in range(4):
+                r = sample(layout, k)[0]["race"]
+                self.assertIn(r["end_prompt"], ("WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"))
+                self.assertAlmostEqual(r["seconds"] - r["prompt_at"], rs.PROMPT_HOLD)  # held 0.9 s, then the loop to frame 0
+                self.assertTrue(18 <= r["seconds"] <= 23)
+
+    def test_titles_read_like_finance_debates(self):
+        seen = []
+        for layout in rs.LAYOUTS:
+            for k in range(6):
+                t = sample(layout, k)[0]["upload_meta"]["title"]
+                self.assertTrue(len(t) < 65 and t.endswith(" #shorts"), t)
+                seen.append(t)
+        self.assertTrue(any("$1,000" in t or "$1M" in t for t in seen), seen)
+        self.assertTrue(any(" vs " in t for t in seen), seen)
+
+    def test_race_safety_allows_amounts_but_not_promises(self):
+        self.assertFalse(gen.race_safety_failures("Poor vs Rich vs 1%: $1,000 Test"))
+        for bad in ("Get rich quick", "guaranteed returns", "Passive income in 30 days", "buy crypto now", "earn $500 a day", "Become a millionaire"):
+            self.assertTrue(gen.race_safety_failures(bad), bad)
+        self.assertIsNot(gen.RACE_UNSAFE["financial-promise"], gen.UNSAFE["financial-promise"])  # the voiced format keeps its own rule
+
+    def test_history_starts_fresh(self):
+        self.assertEqual(json.loads(read("history/used-topics.json"))["used"], [])
+
+    def test_no_youtube_upload_in_actions(self):
+        for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+            self.assertNotRegex(wf.read_text(encoding="utf-8").lower(), r"youtube\.googleapis|upload-youtube|videos\.insert", wf.name)
 
 if __name__ == "__main__":
     unittest.main()

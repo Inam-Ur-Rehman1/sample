@@ -9,6 +9,11 @@ Read the relevant note before building anything new. These are study notes; buil
 | [channel-compliance-and-safe-zones.md](channel-compliance-and-safe-zones.md) | 11 metaphors, anti-repetition rotation, YouTube compliance gate, +20 % captions and the 9:16 safe window — **built 2026-12-01** |
 | [viral-shorts-research.md](viral-shorts-research.md) | Viral Dark Psychology / stickman Shorts data: silent comparisons (4–13M views, 10–26 s) vs narrated Dark Psychology (1–2M views, higher like rates, 29–58 s); story > list; suggested silent-vs-voice A/B test |
 
+## Stickman Finance (user, 2026-12-04) — read first
+- This repo = the race studio re-themed to personal finance: finance cast + props, $ / YEAR counters, finance callouts,
+  "WHICH ONE ARE YOU?" / "SPEND, SAVE, OR INVEST?" endings, finance SEO tags, fresh history. Details: CLAUDE.md "Stickman Finance".
+  The mindset trait / KG / DAY / #motivation lines below are the template's and are superseded.
+
 ## Current format (user, 2026-12-03) — read first
 - **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
   `YYYYMMDD-HH`). 5 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race, escape-chase

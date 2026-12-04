@@ -1,6 +1,7 @@
 import React from "react";
 import { joints, standY, type Pose } from "../viral/rig";
 import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
+import { cash } from "./money";
 import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
 import { GROUND, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -17,7 +18,10 @@ const kgAt = (r: RaceSpec, f: number) => {
   const u = clamp(f / fr(r.finish));
   return c.from + (c.to - c.from) * Math.pow(u, 1.15);
 };
-const shownKg = (r: RaceSpec, f: number) => Math.min(r.counter?.to ?? 240, Math.floor(kgAt(r, f) / 10) * 10);
+// the counter pops every 10 KG — or every $1,000 when the pile is bills (Stickman Finance, unit "$")
+const isCash = (r: RaceSpec) => r.counter?.unit === "$";
+const shownKg = (r: RaceSpec, f: number) => { const s = isCash(r) ? 1000 : 10; return Math.min(r.counter?.to ?? 240, Math.floor(kgAt(r, f) / s) * s); };
+const shownLabel = (r: RaceSpec, f: number, compact = false) => (isCash(r) ? cash(shownKg(r, f), compact) : `${shownKg(r, f)}`);
 // each lifter's live grip %: already slipping at frame 0 (mid-action), draining to 0 on their drop; the ??? sinks slowly
 // (≈ 38 % at the finish) and holds there — the scoreboard keeps everyone guessing who lets go next
 export const gripAt = (r: RaceSpec, i: number, f: number) => {
@@ -104,8 +108,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={0} y={0} width={1080} height={GROUND} fill="url(#bbWall)" />
       <ellipse cx={520} cy={700} rx={560} ry={330} fill="rgba(190,205,255,0.07)" />
       {/* the live weight, huge and faint on the back wall — keeps the stakes in view behind the lifters */}
-      <text x={520} y={880} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={330} fill="#fff" opacity={0.07} letterSpacing={-6}>{shownKg(r, f)}</text>
-      <text x={520} y={972} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84} fill="#fff" opacity={0.08} letterSpacing={30}>KG</text>
+      <text x={520} y={880} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={250} fill="#fff" opacity={0.07} letterSpacing={-6}>{shownLabel(r, f, true)}</text>
+      <text x={520} y={972} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84} fill="#fff" opacity={0.08} letterSpacing={30}>{isCash(r) ? "BILLS" : "KG"}</text>
       {/* gym wall: panel seams, a rail and the stored plates */}
       {[200, 330, 460, 590, 720, 850].map((x) => <line key={x} x1={x} y1={440} x2={x} y2={GROUND} stroke="#2c303a" strokeWidth={3} />)}
       <line x1={0} y1={1040} x2={1080} y2={1040} stroke="#2e323c" strokeWidth={10} />
@@ -156,12 +160,12 @@ export const barbell: LayoutKit = {
   Scene,
   pos: (r, i, f) => ({ x: XS[i], y: focusY(r, i, f) }),
   wide: () => ({ x: 540, y: STAGE_MID }),
-  live: (r, f) => `${shownKg(r, f)} ${r.counter?.unit ?? "KG"}`,
-  milestone: (r, f) => shownKg(r, f), // the KG hub pops on every 10 KG
+  live: (r, f) => (isCash(r) ? `${shownLabel(r, f)} BILLS` : `${shownKg(r, f)} ${r.counter?.unit ?? "KG"}`),
+  milestone: (r, f) => shownKg(r, f), // the hub pops on every 10 KG / every $1,000 of bills
   board: (r, f) => {
     const fo = focusAt(r, f), w = winnerIndex(r);
     return {
-      hub: { label: r.counter?.unit ?? "KG", value: `${shownKg(r, f)}`, popAge: popAgeOf((t) => shownKg(r, t), f) },
+      hub: { label: isCash(r) ? "BILLS" : r.counter?.unit ?? "KG", value: shownLabel(r, f, true), popAge: popAgeOf((t) => shownKg(r, t), f) },
       cells: r.racers.map((x, i) => {
         const out = isOut(r, i, f), g = gripAt(r, i, f);
         return { name: x.name, color: colorOf(x), focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),

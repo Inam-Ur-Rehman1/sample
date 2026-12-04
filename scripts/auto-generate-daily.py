@@ -841,6 +841,20 @@ def safety_failures(text):
     return [f"{cat}: “{m.group(0)}”" for cat, rx in UNSAFE.items() for m in [rx.search(text)] if m]
 
 
+# Stickman Finance race videos (user, 2026-12-04) show plain dollar amounts — live counters ("$1,000 → $1,000,000"), "$1,000
+# Test" titles — so a bare "$<digit>" is allowed there. Every promise / scheme pattern stays banned (get rich quick, passive
+# income, make money, earn $N, $Nk a month, guaranteed income, financial freedom, quit your job, crypto, forex, double your money,
+# millionaire), plus a few finance-specific ones (guaranteed / risk-free returns, "you will be rich").
+RACE_FINANCE_PROMISE = _rx([r"get rich", r"rich quick", r"millionaire", r"passive income", r"make money", r"earn \$?\d[\d,.]*", r"\d+k ?(?:a|per|/) ?month",
+                            r"guaranteed (?:income|returns?|profits?)", r"risk[- ]free", r"financial freedom", r"quit your job", r"crypto\w*",
+                            r"forex", r"double your (?:money|income)", r"you(?:'ll| will) (?:be|get) rich", r"buy this stock", r"stock tips?"])
+RACE_UNSAFE = {**UNSAFE, "financial-promise": RACE_FINANCE_PROMISE}
+
+
+def race_safety_failures(text):
+    return [f"{cat}: “{m.group(0)}”" for cat, rx in RACE_UNSAFE.items() for m in [rx.search(text)] if m]
+
+
 def current_slot():
     return race_studio.slot_key(dt.datetime.now(dt.timezone.utc))
 
@@ -875,7 +889,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
                  "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
         video["upload_meta"] = upload_meta.build(video)
         video["description"] = video["upload_meta"]["description"]
-        res = race_studio.check(video, hist_used, safety_failures, mode)
+        res = race_studio.check(video, hist_used, race_safety_failures, mode)
         res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
                  "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "variety": mode, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}

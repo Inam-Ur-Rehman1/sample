@@ -1,6 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { Bubble, Embers, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
+import { cash, stepped } from "./money";
 import { ACCENTS, STAGE_MID, clamp, focusAt, fr, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec, type Weather } from "./spec";
 import { GROUND, OFF_WHITE, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -39,7 +40,24 @@ const cycles = (r: RaceSpec, i: number, f: number) => {
   return lerp(c[k], c[k + 1], clamp(f - k));
 };
 const liftOf = (c: number) => { const u = c % 1; return u < 0.45 ? smooth(u / 0.45) : u < 0.55 ? 1 : 1 - smooth((u - 0.55) / 0.45); };
-const dayAt = (r: RaceSpec, f: number) => { let d = 1; for (const e of r.events ?? []) if (f >= fr(e.at)) d = e.day ?? d; return d; };
+// Stickman Finance (user, 2026-12-04): the time jumps are YEARS (1 → 5 → 10 → 30) when the events carry `year`
+const isYears = (r: RaceSpec) => (r.events ?? []).some((e) => e.year !== undefined);
+const unitOf = (r: RaceSpec) => (isYears(r) ? "YEAR" : "DAY");
+const dayAt = (r: RaceSpec, f: number) => { let d = 1; for (const e of r.events ?? []) if (f >= fr(e.at)) d = e.year ?? e.day ?? d; return d; };
+// the year eased over the 0.8 s after each card, so the net-worth counters sweep up instead of jumping
+const yearSmooth = (r: RaceSpec, f: number) => {
+  let y = 1;
+  for (const e of r.events ?? []) { const t = fr(e.at); if (f >= t) y = lerp(y, e.year ?? y, smooth((f - t) / 24)); }
+  return y;
+};
+// live net worth: the steady investor compounds (+27 % a year: $1K → ≈ $1M by year 30), the spender earns fast but saves
+// nothing that grows, the quitter barely moves — the investor starts last (underdog) and wins late
+const GROWTH: Record<string, (y: number, c: number) => number> = {
+  steady: (y, c) => 1000 * Math.pow(1.27, y - 1) + c * 30,
+  burnout: (y, c) => 1000 + c * 140 + (y - 1) * 2600,
+  quitter: (y, c) => 1000 + c * 25 + (y - 1) * 300,
+};
+export const worthAt = (r: RaceSpec, i: number, f: number) => stepped((GROWTH[r.racers[i].role ?? "steady"] ?? GROWTH.steady)(yearSmooth(r, f), cycles(r, i, f)));
 export const repsAt = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], done = Math.floor(cycles(r, i, f) + 0.55);
   let bonus = 0;
@@ -119,16 +137,16 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       })}
       {/* the milestone strip: DAY 1 · 30 · 100 · 365 plaques, each lighting up as the race reaches it */}
       <line x1={POSTS[0] + 40} y1={548} x2={POSTS[1] - 40} y2={548} stroke="rgba(255,255,255,0.12)" strokeWidth={4} />
-      {[1, 30, 100, 365].map((d, k) => {
+      {(isYears(r) ? [1, 5, 10, 30] : [1, 30, 100, 365]).map((d, k) => {
         const x = POSTS[0] + 90 + k * ((POSTS[1] - POSTS[0] - 180) / 3), on = dayAt(r, f) >= d;
         return (
           <g key={`d${d}`}>
             <rect x={x - 62} y={526} width={124} height={44} rx={10} fill={on ? "#2a2f3b" : "#191c23"} stroke={on ? "rgba(244,244,246,0.55)" : "rgba(244,244,246,0.16)"} strokeWidth={2.5} />
-            <text x={x} y={556} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={22} fill={OFF_WHITE} opacity={on ? 1 : 0.4} letterSpacing={2}>{`DAY ${d}`}</text>
+            <text x={x} y={556} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={22} fill={OFF_WHITE} opacity={on ? 1 : 0.4} letterSpacing={2}>{`${unitOf(r)} ${d}`}</text>
           </g>
         );
       })}
-      <text x={520} y={1120} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={250} fill="#fff" opacity={0.065}>{`DAY ${dayAt(r, f)}`}</text>
+      <text x={520} y={1120} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={220} fill="#fff" opacity={0.065}>{`${unitOf(r)} ${dayAt(r, f)}`}</text>
       {/* Day 1: one cold overhead spotlight in the dark (rain on Day 100, snow + embers on Day 365, gold on the winner) */}
       {w.kind === "clear" && <polygon points={`${XS[1] - 70},420 ${XS[1] + 70},420 905,${GROUND} 135,${GROUND}`} fill="rgba(215,225,255,0.07)" />}
       {/* a cone of light per racer from the bar: the focal racer's in the beat's accent */}
@@ -173,16 +191,17 @@ export const pullup: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(body(r, i, f).pose); return { x: XS[i], y: (j.hip[1] + j.sh[1]) / 2 }; },
   wide: () => ({ x: 540, y: STAGE_MID }),
-  live: (r, f) => `DAY ${dayAt(r, f)}`,
+  live: (r, f) => `${unitOf(r)} ${dayAt(r, f)}`,
   milestone: (r, f) => dayAt(r, f), // the DAY hub pops on every time jump
   board: (r, f) => {
     const fo = focusAt(r, f), w = winnerIndex(r);
     return {
-      hub: { label: "DAY", value: `${dayAt(r, f)}`, popAge: popAgeOf((t) => dayAt(r, t), f) },
+      hub: { label: unitOf(r), value: `${dayAt(r, f)}`, popAge: popAgeOf((t) => dayAt(r, t), f) },
       cells: r.racers.map((x, i) => {
         const out = x.out !== undefined && f >= fr(x.out);
         return { name: x.name, color: x.color, focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),
-          value: repsAt(r, i, f).toLocaleString("en-US"), popAge: popAgeOf((t) => Math.floor(repsAt(r, i, t) / 10), f) };
+          value: isYears(r) ? cash(worthAt(r, i, f)) : repsAt(r, i, f).toLocaleString("en-US"),
+          popAge: isYears(r) ? popAgeOf((t) => cash(worthAt(r, i, t)), f) : popAgeOf((t) => Math.floor(repsAt(r, i, t) / 10), f) };
       }),
     };
   },
