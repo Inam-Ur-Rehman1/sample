@@ -158,3 +158,47 @@ export const stackPills = (pills: PillIn[], from?: number[]) => {
   }
   return lift;
 };
+
+// ── speech bubbles (2026-12-04) ──────────────────────────────────────────────────────────────────────────────────────
+// A bubble sits above its speaker's head pill, its tail pointing down at it (spot k 0). Near the top of the frame (a runner
+// on the escape catwalk, a climber high on the rope) the Zone B clamp would push it down onto the pill — the finance taunts'
+// test stills showed "CASH FLOW!" half under LIFESTYLE's own pill — so a moving race's bubble can also sit beside the pill,
+// level with it (k 1 = the side it leans to, k 2 = the other; tail sideways at the pill), or beside the head, just under the
+// pill (k 3 / k 4; tail sideways at the head). `bubbleSpots` = the spots this frame, each nudged into Zone B and the x 120–920
+// column; `ok` = still where it belongs after the nudge (level with the pill / clear of the head). `spotFree` = ok and
+// ≥ 8 px from the speaker's pill and every pill on screen. fx.bubblePlan picks ONE spot per line — the one free over most of
+// it — so a bubble never jumps while it talks. `box` = the bubble above the pill (scene units), `headX` = the speaker's
+// head, `own` = the speaker's pill (null: no pill, the bubble only takes k 0), `toScreen` / `z` = the camera.
+export const BUBBLE_TAIL = 26; // px between a side bubble and the pill it points at (its tail spans the gap)
+export const HEAD_CLEAR = 28; // a bubble beside the head keeps its near edge this far from the head's centre line
+export type BubbleSpot = Box & { k: number; tail: "down" | "left" | "right"; tip?: [number, number]; ok: boolean };
+export const bubbleSpots = (box: Box, side: 1 | -1, headX: number, own: Box | null | undefined,
+  toScreen: (x: number, y: number) => { x: number; y: number }, z: number): BubbleSpot[] => {
+  const fit = (x: number, y: number) => { // nudged so the screen box stays inside Zone B and the column
+    const p0 = toScreen(x, y), p1 = toScreen(x + box.w, y + box.h);
+    return { x: x + (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / z,
+      y: y + (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / z, w: box.w, h: box.h };
+  };
+  const spots: BubbleSpot[] = [{ ...fit(box.x, box.y), k: 0, tail: "down", ok: true }];
+  if (!own) return spots;
+  const mid = own.y + own.h / 2;
+  [side, -side].forEach((s, n) => { // beside the pill, level with it
+    const p = fit(s < 0 ? own.x - BUBBLE_TAIL - box.w : own.x + own.w + BUBBLE_TAIL, mid - box.h / 2);
+    spots.push({ ...p, k: 1 + n, tail: s < 0 ? "right" : "left", tip: [s < 0 ? own.x - 5 : own.x + own.w + 5, mid],
+      ok: Math.abs(p.y + box.h / 2 - mid) <= box.h / 2 });
+  });
+  [side, -side].forEach((s, n) => { // beside the head, just under the pill
+    const p = fit(s < 0 ? headX - 36 - box.w : headX + 36, own.y + own.h + 12);
+    spots.push({ ...p, k: 3 + n, tail: s < 0 ? "right" : "left", tip: [headX + s * 16, p.y + box.h / 2],
+      ok: s < 0 ? p.x + box.w <= headX - HEAD_CLEAR : p.x >= headX + HEAD_CLEAR });
+  });
+  return spots;
+};
+export const spotFree = (s: BubbleSpot, own: Box | null | undefined, shown: (Box | null)[]) =>
+  s.ok && ![own, ...shown].some((b) => !!b && tooClose(b, s, 8));
+// this frame's bubble: spot `spot` when the line has one (fx.bubblePlan), else the first free spot (none: above the pill)
+export const placeBubble = (box: Box, side: 1 | -1, headX: number, own: Box | null | undefined,
+  toScreen: (x: number, y: number) => { x: number; y: number }, z: number, shown: (Box | null)[] = [], spot?: number): BubbleSpot => {
+  const spots = bubbleSpots(box, side, headX, own, toScreen, z);
+  return spots.find((s) => s.k === spot) ?? spots.find((s) => spotFree(s, own, shown)) ?? spots[0];
+};
