@@ -165,13 +165,35 @@ PROMPTS = {
     "barbell-elimination": ["WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"],
     "other": ["WHICH ONE ARE YOU?", "SPEND, SAVE, OR INVEST?"],
 }
-TITLES = {  # finance curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
-    "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Can Carry ${TOS} in Bills?", "{A} vs {B} vs {C}: The Bills Test"],
-    "pullup-bar-endurance": ["{Q} vs {B} vs {W}: 30 Years", "{Q} vs {W}: Year 1 to Year 30", "Who Is Richest After 30 Years?"],
-    "rope-climb-race": ["{S1} vs {S2} vs {W}: $1,000 Test", "{S1} vs {W}: Race to $1,000,000", "Who Turns $1,000 Into $1M First?"],
-    "mountain-climb-race": ["{F} vs {T} vs {W}: $1,000 Test", "{F} vs {W}: Who Hits $1M First?", "Who Reaches $1,000,000 First?"],
-    "escape-chase": ["{S} vs {B} vs {W}: Who Outruns {HAZT}?", "{S} vs {W}: Escape the {HAZT}", "Who Outruns {HAZT}?"],
+# finance bet titles (Title Case names), under 65 characters with " #shorts". User, 2026-12-04: lead with concrete dollar
+# stakes next to the 3-way contrast ("Flex vs Promotion vs Compound: $1,000 vs $1M") — seo() picks one of the first two that
+# fit, the shorter ones are fallbacks for long names. Every amount is one the video shows (title_amounts, checked as
+# honest_metadata): the $1,000 → $1M climb (rope, mountain, the pull-up's net worth), the bills pile (barbell), the $0 a
+# runner's cushion drops to as the wave reaches it (escape). No monthly amounts: no video shows one, and "$X/mo vs $1M"
+# reads as a promised return.
+TITLES = {
+    "barbell-elimination": ["{A} vs {B} vs {C}: ${TOS} in Bills", "{A} vs {B} vs ???: ${TOS} in Bills", "Who Can Carry ${TOS} in Bills?"],
+    "pullup-bar-endurance": ["{Q} vs {B} vs {W}: $1,000 vs $1M", "{Q} vs {B} vs {W}: $1M by Year 30?", "{Q} vs {W}: $1,000 vs $1M",
+                             "Who Is Richest After 30 Years?"],
+    "rope-climb-race": ["{S1} vs {S2} vs {W}: $1,000 vs $1M", "{S1} vs {S2} vs {W}: Race to $1M", "{S1} vs {W}: $1,000 vs $1M",
+                        "Who Reaches $1M First?"],
+    "mountain-climb-race": ["{F} vs {T} vs {W}: $1,000 vs $1M", "{F} vs {T} vs {W}: Who Hits $1M?", "{F} vs {W}: $1,000 vs $1M",
+                            "Who Reaches $1,000,000 First?"],
+    "escape-chase": ["{S} vs {B} vs {W}: Who Hits $0 First?", "{S} vs {B} vs {W}: Who Outruns {HAZT}?", "{S} vs {W}: Escape the {HAZT}",
+                     "Who Outruns {HAZT}?"],
 }
+AMOUNT = re.compile(r"\$\d[\d,]*(?:\.\d+)?[KM]?")  # "$1,000", "$1M", "$24,000", "$0"
+
+
+def title_amounts(race):
+    """The dollar amounts a race video shows, so its title may name them (honest metadata)."""
+    lay = race.get("layout")
+    if lay == "barbell-elimination":
+        c = race.get("counter", {})
+        return {f"${c.get('from', 0):,}", f"${c.get('to', 0):,}"}
+    if lay == "escape-chase":
+        return {"$0"}
+    return {"$1,000", "$1M", "$1,000,000"}
 HOOKS = {
     "barbell-elimination": "{A}, {B} and {C} carry ${FROMS} in bills while the pile climbs to ${TOS}.",
     "pullup-bar-endurance": "{Q}, {B} and {W} start with the same paycheck. Watch year 1 to year 30.",
@@ -601,6 +623,11 @@ def check(video, used, safety, mode="fresh"):
     txt = " ".join([r["header"], r["end_prompt"], video.get("seo_title", ""), video.get("hook", ""), video.get("pinned_comment", "")]
                    + [x["name"] for x in racers] + [x.get("callout", "") for x in racers] + [b["text"] for x in racers for b in x.get("bubbles", [])])
     f["advertiser_friendly"] += safety(txt)
+    # honest dollar stakes (user, 2026-12-04): every amount in the title is one the video shows
+    shown = title_amounts(r)
+    for amt in AMOUNT.findall(video.get("seo_title", "")):
+        if amt not in shown:
+            f["honest_metadata"].append(f"title amount {amt} is not shown in the video (shows {sorted(shown)})")
     # mobile readability (user, 2026-12-03): every HUD card is 2–4 words in ≤ 2 lines, set with the 0.28 em word gap inside the
     # 800 px column at the HUD's sizes (zones.ts): Zone A = the live line (one line ≥ 56 px) over the bet (one line ≥ 36 px),
     # later the prompt (one line ≥ 60 px); Zone C = the callouts (2–3 words, ≤ 2 lines ≥ 60 px) and the DAYS LATER cards
