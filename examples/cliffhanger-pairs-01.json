@@ -1,0 +1,269 @@
+{
+  "note": "Cliffhanger pairs batch 01 (future-faking, forced-choice, too-available). future-faking-p1 was voiced with ElevenLabs Brian (clips kept in public/voiceovers, manifest _archive).",
+  "videos": [
+    {
+      "id": "future-faking-p1",
+      "title": "How narcissists use future faking to hook you",
+      "template": "artwork",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "series": "future-faking",
+      "series_theme": "two silhouetted figures, one tall in a long dark coat and one shorter with short hair, always framed under a single overhead spotlight; a glowing paper calendar with torn pages drifting through the air is the recurring symbol",
+      "episode_badge": "PART 01",
+      "cliffhanger_cta": "Part 2 is live on my profile →",
+      "scenes": [
+        {
+          "text": "They sell you a future... to control you.",
+          "motion": "slow-push-in",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the tall figure in the long coat pointing toward a distant glowing house on the horizon while the shorter figure gazes at it hopefully, the house drawn like a shimmering mirage"
+        },
+        {
+          "text": "It's called future faking. Trips, plans, a life together... promises that never arrive.",
+          "motion": "pan-left",
+          "visual": "broken-hourglass",
+          "art_prompt": "the shorter figure standing alone on an empty train platform holding two tickets, calendar pages blowing past, the departure board blank",
+          "key": true
+        },
+        {
+          "text": "But one simple sentence breaks the spell. And it's...",
+          "motion": "pull-back-reveal",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "the shorter figure turning toward the viewer in sudden realization while the mirage house behind them begins dissolving into ink smoke"
+        }
+      ],
+      "caption": "Part 2 shows the one sentence that ends it. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#futurefaking",
+        "#narcissism",
+        "#redflags",
+        "#toxicrelationships",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "future-faking-p2",
+      "title": "How to shatter future faking in one sentence",
+      "template": "artwork",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "series": "future-faking",
+      "series_theme": "two silhouetted figures, one tall in a long dark coat and one shorter with short hair, always framed under a single overhead spotlight; a glowing paper calendar with torn pages drifting through the air is the recurring symbol",
+      "episode_badge": "PART 02",
+      "cliffhanger_cta": "Save this before you forget →",
+      "scenes": [
+        {
+          "text": "The sentence that ends future faking...",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the same two figures seated face to face at a small table under the overhead spotlight, the glowing calendar lying open between them"
+        },
+        {
+          "text": "Say calmly: “I'll believe it when it happens.” Then judge their actions, never their plans.",
+          "motion": "slow-push-in",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "the shorter figure calmly closing the glowing calendar with one hand while the tall figure leans back in surprise",
+          "key": true
+        },
+        {
+          "text": "Real love shows up today... not someday.",
+          "motion": "subtle-float",
+          "visual": "hand-heart-glow",
+          "art_prompt": "the shorter figure walking toward a real, warmly lit doorway close by while the mirage house fades far behind them"
+        }
+      ],
+      "caption": "Save this. Promises are cheap, actions aren't. 🧠",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#futurefaking",
+        "#narcissism",
+        "#boundaries",
+        "#healing",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "forced-choice-p1",
+      "title": "The forced choice trap manipulators use in arguments",
+      "template": "artwork",
+      "audio": "ambient5.mp3",
+      "voice": "eleven",
+      "series": "forced-choice",
+      "series_theme": "two silhouetted figures facing each other across a small round table under one hanging lamp; two identical closed doors standing behind them are the recurring symbol",
+      "episode_badge": "PART 01",
+      "cliffhanger_cta": "Part 2 is live on my profile →",
+      "scenes": [
+        {
+          "text": "Either you agree... or you don't love me.",
+          "motion": "slow-push-in",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "one figure leaning hard over the table pointing back at the two doors while the other figure sits cornered in their chair"
+        },
+        {
+          "text": "That's the forced choice trap. Both options are theirs... so every answer loses.",
+          "motion": "pan-right",
+          "visual": "two-paths-diverging",
+          "art_prompt": "a close view of the two identical doors, each scratched with the same dark cross, a small figure standing trapped between them",
+          "key": true
+        },
+        {
+          "text": "The counter-move takes three seconds. It starts with...",
+          "motion": "pull-back-reveal",
+          "visual": "overthinking-tangle-to-calm",
+          "art_prompt": "the seated figure slowly lifting their head as a faint third doorway of light appears in the wall behind them"
+        }
+      ],
+      "caption": "Part 2: the 3-second counter-move. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#manipulation",
+        "#falsedilemma",
+        "#arguments",
+        "#gaslighting",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "forced-choice-p2",
+      "title": "The 3-second silence counter-move",
+      "template": "artwork",
+      "audio": "ambient5.mp3",
+      "voice": "eleven",
+      "series": "forced-choice",
+      "series_theme": "two silhouetted figures facing each other across a small round table under one hanging lamp; two identical closed doors standing behind them are the recurring symbol",
+      "episode_badge": "PART 02",
+      "cliffhanger_cta": "Save this before you forget →",
+      "scenes": [
+        {
+          "text": "Escape the forced choice in three seconds.",
+          "motion": "pan-left",
+          "visual": "overthinking-tangle-to-calm",
+          "art_prompt": "the same two figures at the round table under the hanging lamp, the seated figure now perfectly still and composed"
+        },
+        {
+          "text": "Pause. Breathe. Then say: “Those aren't my only options.”",
+          "motion": "slow-push-in",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "the calm figure standing up and walking past both doors toward a third open doorway glowing with soft light",
+          "key": true
+        },
+        {
+          "text": "You don't pick a side... you refuse the frame.",
+          "motion": "subtle-float",
+          "visual": "two-souls-one-line",
+          "art_prompt": "an empty broken picture frame lying on the floor as the calm figure steps out of it into open space"
+        }
+      ],
+      "caption": "Save this before your next argument. 🧠",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#manipulation",
+        "#communication",
+        "#boundaries",
+        "#selfrespect",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "too-available-p1",
+      "title": "Why being too available lowers your value",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "eleven",
+      "series": "scarcity-reset",
+      "series_theme": "a single figure wearing a long scarf, always shown with a glowing smartphone and a small hourglass as recurring symbols, framed under one overhead spotlight",
+      "episode_badge": "PART 01",
+      "cliffhanger_cta": "Part 2 is live on my profile →",
+      "scenes": [
+        {
+          "text": "Always available... always taken for granted.",
+          "motion": "slow-push-in",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "the scarfed figure instantly answering a glowing phone late at night while the other person in the room ignores them completely"
+        },
+        {
+          "text": "We value what feels scarce. Constant access lowers your value.",
+          "motion": "pan-right",
+          "visual": "broken-hourglass",
+          "art_prompt": "the scarfed figure standing beside a large hourglass whose sand has fully run out, a crowd walking past without looking",
+          "key": true
+        },
+        {
+          "text": "But one simple reset flips the dynamic. It's...",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the scarfed figure setting the glowing phone face down on a table and turning toward an open door"
+        }
+      ],
+      "caption": "Part 2: the reset that flips everything. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#scarcity",
+        "#perceivedvalue",
+        "#relationships",
+        "#selfrespect",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "too-available-p2",
+      "title": "The scarcity reset that flips the dynamic",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "eleven",
+      "series": "scarcity-reset",
+      "series_theme": "a single figure wearing a long scarf, always shown with a glowing smartphone and a small hourglass as recurring symbols, framed under one overhead spotlight",
+      "episode_badge": "PART 02",
+      "cliffhanger_cta": "Save this before you forget →",
+      "scenes": [
+        {
+          "text": "The scarcity reset flips the dynamic.",
+          "motion": "pan-left",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the scarfed figure stepping out of a dim room into bright open space, the phone left behind on the table"
+        },
+        {
+          "text": "Stop replying instantly. Build a full life of your own... and let them notice.",
+          "motion": "slow-push-in",
+          "visual": "hand-heart-glow",
+          "art_prompt": "the scarfed figure painting, running at sunrise and laughing with friends, shown as small vignettes arranged like a collage",
+          "key": true
+        },
+        {
+          "text": "Your time has value. Act like it.",
+          "motion": "subtle-float",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "the scarfed figure standing tall on a hilltop at dawn holding the small hourglass in an open palm, sand flowing again"
+        }
+      ],
+      "caption": "Save this for the day you need to choose yourself. 🧠",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#scarcity",
+        "#selfworth",
+        "#glowup",
+        "#boundaries",
+        "#fyp"
+      ]
+    }
+  ]
+}

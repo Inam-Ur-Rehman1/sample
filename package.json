@@ -1,0 +1,26 @@
+{
+  "name": "coachflow-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vertical hand-drawn line-art video system (Remotion) with cloud rendering via GitHub Actions",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node scripts/render-all.mjs",
+    "still": "node scripts/render-stills.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.2"
+  }
+}

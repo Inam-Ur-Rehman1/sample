@@ -1,0 +1,188 @@
+import React from "react";
+import { joints, standY, type Pose } from "../viral/rig";
+import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
+import { GROUND, lanes, mute } from "./zones";
+import type { LayoutKit, Sfx } from "./kit";
+
+// barbell-elimination: 4 colour-coded lifters hold a barbell overhead while the weight ticks 60 KG → 240 KG; each one
+// cracks and drops it (close-up, callout, crash) until only the ??? lifter is still holding. Zone B framing (zones.ts):
+// the lifters stand on the floor (y 1176) in 4 lanes centred on the text column and fill the stage up to the plates
+// (~y 600); the live weight is huge and faint on the back wall. No floor labels (user, 2026-12-04): the names and each
+// lifter's live GRIP % sit in the Zone A scoreboard, in lane order, beside the live KG.
+const SCALE = 1.36, XS = lanes(4, 190), BAR_HALF = 64, MYSTERY = "205, 212, 255";
+const colorOf = (x: { color: string; mystery?: boolean }) => (x.mystery ? MYSTERY : x.color);
+const kgAt = (r: RaceSpec, f: number) => {
+  const c = r.counter ?? { from: 60, to: 240, unit: "KG" };
+  const u = clamp(f / fr(r.finish));
+  return c.from + (c.to - c.from) * Math.pow(u, 1.15);
+};
+const shownKg = (r: RaceSpec, f: number) => Math.min(r.counter?.to ?? 240, Math.floor(kgAt(r, f) / 10) * 10);
+// each lifter's live grip %: already slipping at frame 0 (mid-action), draining to 0 on their drop; the ??? sinks slowly
+// (≈ 38 % at the finish) and holds there — the scoreboard keeps everyone guessing who lets go next
+export const gripAt = (r: RaceSpec, i: number, f: number) => {
+  const x = r.racers[i], t = f / TICK;
+  if (x.out === undefined) return 90 - 52 * Math.pow(clamp(t / r.finish), 1.2);
+  const g0 = [88, 82, 85, 79][i % 4];
+  return t >= x.out ? 0 : g0 * (1 - Math.pow(clamp(t / x.out), 1.6));
+};
+const strainAt = (r: RaceSpec, f: number) => clamp((kgAt(r, f) - (r.counter?.from ?? 60)) / ((r.counter?.to ?? 240) - (r.counter?.from ?? 60)));
+const plateAt = (r: RaceSpec, f: number) => 24 + 30 * strainAt(r, f); // the plates grow with the weight
+// feet planted on the floor whatever the knees do
+const plant = (p: Pose): Pose => { const j = joints(p); return { ...p, y: p.y + GROUND - Math.max(j.lF.ft[1], j.lB.ft[1]) }; };
+
+// Frame-0 bar-drop (user, 2026-12-04: barbell never looks static): every lifter is already mid-rep at frame 0 — the bar
+// is falling from lockout into a dip-catch (arms buckle, knees drop), bounces off the catch and is driven back to lockout
+// by ~1.1 s, the four lifters staggered 0.07 s apart so the drop ripples across the stage. 0 → 1 = depth of the dip.
+export const OPEN_REP = { start: 0.3, len: 1.1, stagger: 0.07, catchAt: 0.3 } as const;
+export const openDip = (i: number, f: number) => {
+  const u = (f / TICK + OPEN_REP.start - i * OPEN_REP.stagger) / OPEN_REP.len;
+  if (u < 0) return Math.pow(clamp(OPEN_REP.start / OPEN_REP.len + u), 2) * 0.4; // a later lifter is just starting to drop
+  if (u >= 1) return 0;
+  const c = OPEN_REP.catchAt;
+  if (u < c) return Math.pow(u / c, 2); // gravity: the bar falls faster and faster into the catch
+  const k = (u - c) / (1 - c);
+  return (1 - easeOut(k)) * (1 + 0.12 * Math.sin(k * Math.PI * 3) * (1 - k)); // bounce off the catch, drive back up
+};
+export const openCatchTick = (i: number) => fr(OPEN_REP.catchAt * OPEN_REP.len - OPEN_REP.start + i * OPEN_REP.stagger);
+
+// pose + bar of lifter i at tick f
+type Lift = { pose: Pose; bar: { x: number; y: number; rot: number }; after: number; pre: number; win: number };
+const lifter = (r: RaceSpec, i: number, f: number): Lift => {
+  const x0 = XS[i], racer = r.racers[i], out = racer.out !== undefined ? fr(racer.out) : Infinity;
+  const strain = strainAt(r, f), pre = out < Infinity ? clamp((f - (out - 45)) / 45) : 0, after = f >= out ? f - out : -1;
+  const trem = (1.5 + 5 * strain + 10 * pre) * (after >= 0 ? 0 : 1);
+  const jx = Math.sin(f * 1.9 + i * 2.1) * trem;
+  const win = racer.winner && f >= fr(r.finish) ? smooth((f - fr(r.finish)) / 10) : 0;
+  const dip = openDip(i, f);
+  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip;
+  let pose: Pose;
+  if (after < 0) {
+    const arm = 158 - 16 * strain - 20 * pre + 18 * win - 34 * dip;
+    pose = plant({ x: x0 + jx, y: standY(GROUND, SCALE), scale: SCALE, torso: Math.sin(f / 7 + i) * 2 * strain,
+      head: -6 + 10 * pre, armF: [arm, 10 - 6 * win], armB: [-arm, -10 + 6 * win], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
+  } else {
+    const k = smooth(after / 16);
+    pose = plant({ x: x0, y: standY(GROUND, SCALE), scale: SCALE, torso: lerp(0, 24, k), head: lerp(0, 26, k),
+      armF: [lerp(140, 30, k), lerp(10, 40, k)], armB: [lerp(-140, -10, k), lerp(-10, 30, k)], legF: [lerp(14, 70, k), lerp(20, 110, k)], legB: [lerp(-14, 10, k), lerp(20, 120, k)] });
+  }
+  const j = joints(pose);
+  const hands = { y: (j.aF.h[1] + j.aB.h[1]) / 2 - 6, x: (j.aF.h[0] + j.aB.h[0]) / 2 };
+  let bar = { x: hands.x, y: hands.y, rot: (j.aF.h[1] - j.aB.h[1]) * 0.15 + Math.sin(f * 1.3 + i) * 5 * dip };
+  if (after >= 0) {
+    // the bar drops: gravity to the floor in 11 ticks, a small bounce, then it rests on its plates (slightly tilted)
+    const y0 = lifter(r, i, out - 1).bar.y, floor = GROUND - plateAt(r, out), t = Math.min(after, 11) / 11;
+    const fall = y0 + (floor - y0) * t * t, bounce = after > 11 && after < 17 ? -Math.sin(((after - 11) / 6) * Math.PI) * 22 : 0;
+    bar = { x: x0 + (after > 11 ? 12 : (after / 11) * 12), y: after >= 11 ? floor + bounce : fall, rot: lerp(0, i % 2 ? 6 : -6, clamp(after / 11)) };
+  }
+  return { pose, bar, after, pre, win };
+};
+
+const Bar: React.FC<{ x: number; y: number; rot: number; plate: number }> = ({ x, y, rot, plate }) => (
+  <g transform={`rotate(${rot} ${x} ${y})`}>
+    <rect x={x - BAR_HALF - 20} y={y - 6} width={(BAR_HALF + 20) * 2} height={12} rx={5} fill="#d3d6dc" stroke="#3b3f45" strokeWidth={2} />
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <rect x={x + s * (BAR_HALF - 4) - 10} y={y - plate} width={20} height={plate * 2} rx={5} fill="#25272c" stroke="#9aa0a9" strokeWidth={2.5} />
+        <rect x={x + s * (BAR_HALF + 11) - 7} y={y - plate * 0.72} width={14} height={plate * 1.44} rx={3} fill="#33363c" stroke="#767b84" strokeWidth={2} />
+      </g>
+    ))}
+  </g>
+);
+
+const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
+  const f = useTick();
+  const plate = plateAt(r, f), fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
+  const lifts = r.racers.map((_, i) => lifter(r, i, f));
+  const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id="bbWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#262a35" /><stop offset="1" stopColor="#1e2129" /></linearGradient>
+        <linearGradient id="bbFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#353842" /><stop offset="0.25" stopColor="#24262c" /><stop offset="1" stopColor="#17181c" /></linearGradient>
+      </defs>
+      <rect x={0} y={0} width={1080} height={GROUND} fill="url(#bbWall)" />
+      <ellipse cx={520} cy={700} rx={560} ry={330} fill="rgba(190,205,255,0.07)" />
+      {/* the live weight, huge and faint on the back wall — keeps the stakes in view behind the lifters */}
+      <text x={520} y={880} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={330} fill="#fff" opacity={0.07} letterSpacing={-6}>{shownKg(r, f)}</text>
+      <text x={520} y={972} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={84} fill="#fff" opacity={0.08} letterSpacing={30}>KG</text>
+      {/* gym wall: panel seams, a rail and the stored plates */}
+      {[200, 330, 460, 590, 720, 850].map((x) => <line key={x} x1={x} y1={440} x2={x} y2={GROUND} stroke="#2c303a" strokeWidth={3} />)}
+      <line x1={0} y1={1040} x2={1080} y2={1040} stroke="#2e323c" strokeWidth={10} />
+      {Array.from({ length: 7 }).map((_, k) => <circle key={k} cx={160 + k * 120} cy={492} r={34} fill="none" stroke="#343844" strokeWidth={11} />)}
+      {/* a spotlight cone per lifter: the focal one in the beat's accent, the rest in their own muted colour */}
+      {r.racers.map((x, i) => {
+        const out = isOut(r, i, f), c = fo.i === i ? ACCENTS[fo.accent] : mute(colorOf(x));
+        return <polygon key={i} points={`${XS[i] - 26},434 ${XS[i] + 26},434 ${XS[i] + 120},${GROUND} ${XS[i] - 120},${GROUND}`} fill={rgba(c, out && fo.i !== i ? 0.04 : fo.i === i ? 0.17 : 0.11)} />;
+      })}
+      {XS.map((x) => <rect key={x} x={x - 30} y={420} width={60} height={14} rx={4} fill="#454953" />)}
+      <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="url(#bbFloor)" />
+      <line x1={100} y1={GROUND} x2={980} y2={GROUND} stroke="#62666f" strokeWidth={3} />
+      <GoldenSpot x={XS[w]} y={GROUND} at={fin} />
+      {r.racers.map((x, i) => {
+        const L = lifts[i], out = L.after >= 0;
+        return (
+          <g key={i}>
+            {out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
+            <Racer pose={L.pose} color={colorOf(x)} mystery={x.mystery} focus={accentOf(i)} groundY={GROUND} glow={out ? (fo.i === i ? 0.6 : 0) : 0.8 + 0.6 * L.win}
+              dim={out ? lerp(1, 0.55, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? L.after : -1} />
+            {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
+            {out && <Impact x={XS[i]} y={lifter(r, i, fr(x.out!) - 1).bar.y} at={fr(x.out!)} size={1.05} />}
+            {out && <Smoke x={XS[i]} y={GROUND - 10} at={fr(x.out!) + 11} seed={i + 3} scale={1.25} />}
+          </g>
+        );
+      })}
+      {/* the beaten lifters react to ??? — drawn on top, above the dropped bars, pointing away from the winner */}
+      {r.racers.map((x, i) => (x.bubbles ?? []).map((bb, k) => {
+        const h = joints(lifts[i].pose).head;
+        return <Bubble key={`${i}-${k}`} x={h[0]} y={Math.min(h[1] - 24, GROUND - 260)} text={bb.text} at={fr(bb.at)} side={i < w ? -1 : 1} />;
+      }))}
+      {/* winner lock-out: a gold ring bursts from the bar */}
+      {f >= fin && f < fin + 40 && (
+        <circle cx={XS[w]} cy={lifts[w].bar.y} r={lerp(60, 210, easeOut((f - fin) / 24))} fill="none" stroke={rgba(ACCENTS.gold, 0.8)} strokeWidth={5} opacity={1 - clamp((f - fin) / 40)} />
+      )}
+    </svg>
+  );
+};
+
+// close-up target: the shoulders (bar, straining face and arms in frame), easing down to the collapsed lifter after the drop
+const focusY = (r: RaceSpec, i: number, f: number) => {
+  const L = lifter(r, i, f), out = r.racers[i].out;
+  if (L.after < 0 || out === undefined) return joints(L.pose).sh[1];
+  return lerp(joints(lifter(r, i, fr(out) - 1).pose).sh[1], GROUND - 200, smooth(L.after / 16));
+};
+
+export const barbell: LayoutKit = {
+  Scene,
+  pos: (r, i, f) => ({ x: XS[i], y: focusY(r, i, f) }),
+  wide: () => ({ x: 540, y: STAGE_MID }),
+  live: (r, f) => `${shownKg(r, f)} ${r.counter?.unit ?? "KG"}`,
+  milestone: (r, f) => shownKg(r, f), // the KG hub pops on every 10 KG
+  board: (r, f) => {
+    const fo = focusAt(r, f), w = winnerIndex(r);
+    return {
+      hub: { label: r.counter?.unit ?? "KG", value: `${shownKg(r, f)}`, popAge: popAgeOf((t) => shownKg(r, t), f) },
+      cells: r.racers.map((x, i) => {
+        const out = isOut(r, i, f), g = gripAt(r, i, f);
+        return { name: x.name, color: colorOf(x), focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),
+          value: out ? "OUT" : `${Math.round(g)}%`, popAge: popAgeOf((t) => Math.floor(gripAt(r, i, t) / 10), f) };
+      }),
+    };
+  },
+  // the opening catch (one jolt as the drop ripples through), then for each fail the snap and the bar hitting the floor
+  impacts: (r) => [openCatchTick(1), ...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11])],
+  sfx: (r) => {
+    const out: Sfx[] = [];
+    let last = shownKg(r, 0);
+    for (let f = 1; f < fr(r.finish) + 2; f++) { const k = shownKg(r, f); if (k !== last) { out.push({ name: "rep", at: f, volume: 0.5 }); last = k; } }
+    r.racers.forEach((x) => {
+      if (x.out === undefined) return;
+      const t = fr(x.out);
+      out.push({ name: "air-whoosh", at: t - 34, volume: 0.35 }, { name: "day100-drop", at: t, volume: 0.8 }, { name: "clank", at: t + 11, volume: 0.85 }, { name: "crash", at: t + 11, volume: 0.75 });
+    });
+    r.racers.forEach((_, i) => out.push({ name: "clank", at: openCatchTick(i), volume: 0.45 })); // the opening catch rattles the plates
+    out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.8 });
+    return out;
+  },
+};
+export const barbellPos = (r: RaceSpec, i: number, f: number): Focus => barbell.pos(r, i, f);

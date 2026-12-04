@@ -1,0 +1,134 @@
+name: Daily forever render
+
+# One zero-voice stickman race / elimination video every 4 hours (6 a day, user 2026-12-03): race pick + checks (4 layouts,
+# never the same one twice in a row; a cast is never repeated) → per-video synth track → render → artifact with the MP4,
+# a matching <video-id>.json (title / description / tags for the owner's Apps Script uploader) and voice-licence.txt
+# (<id> commercial:no-voice — all audio is synthesized here), picked up within the hour by the "CoachFlow Drive delivery"
+# Apps Script → save the history. No ElevenLabs key needed for race videos; no YouTube upload from GitHub.
+# ONE video per 4-hour slot (YYYYMMDD-HH): a small check job stops the run (before any install or render) when the slot
+# already has its video. Tick "force" on a manual run to make another one anyway, or "remake" to re-render the slot's
+# video after a fix (same cast, look and file name). The Drive delivery skips a file name that is already in Drive.
+on:
+  schedule:
+    - cron: "0 */4 * * *" # every 4 hours: 00, 04, 08, 12, 16, 20 UTC (05, 09, 13, 17, 21, 01 PKT)
+    # backup inside the same 4-hour slot: GitHub can start top-of-the-hour runs late or drop them. If the :00 run made the
+    # slot's video, the check job stops this one in seconds; otherwise it makes it — so every slot is in Drive on time.
+    - cron: "41 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Make another video even if this 4-hour slot already has one"
+        type: boolean
+        default: false
+      remake:
+        description: "Remake this slot's video after a fix (same cast and file name; delete the old pair from Drive first)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # only to commit history/used-topics.json
+
+concurrency:
+  group: daily-forever-render
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.today.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the latest history, even for a run that queued behind another
+
+      - name: This 4-hour slot already made? (skips everything below — no render)
+        id: today
+        env:
+          FORCE: ${{ (inputs.force || inputs.remake) && 'true' || 'false' }}
+        run: python3 scripts/auto-generate-daily.py --made-slot-check
+
+  daily:
+    needs: check
+    if: needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chrome system libraries + ffmpeg (studio-mic voice finish)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Install Python tools
+        run: pip install mutagen numpy scipy pillow
+
+      - name: Synthesize music + sound effects (royalty-free)
+        run: python scripts/generate-audio-assets.py
+
+      - name: Topic pool lint + compliance gate tests
+        run: |
+          python scripts/auto-generate-daily.py --check
+          python -m unittest discover -s tests
+
+      - name: Pick this slot's race + checks (stops the run if nothing passes)
+        id: pick
+        run: python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }}
+
+      - name: Race music (cached ElevenLabs track, or the procedural synth if missing — never calls ElevenLabs)
+        run: python scripts/generate-audio-assets.py --race
+
+      - name: Licensed narrator voiceover (voiced videos only — race videos have no voice)
+        if: steps.pick.outputs.voiced == 'true'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+        run: python scripts/generate-voice.py
+
+      - name: Download Remotion's headless browser
+        run: npx remotion browser ensure
+
+      - name: Render
+        run: node scripts/render-all.mjs
+
+      - name: Upload metadata (output/<video-id>.json next to each .mp4)
+        run: python scripts/write-upload-meta.py
+
+      - name: Save the video + its matching .json + the voice licence record (for the Drive delivery)
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-video-${{ github.run_number }}
+          path: |
+            output/*.mp4
+            output/*.json
+            output/voice-licence.txt
+            !output/compliance.json
+          retention-days: 30
+
+
+      - name: Save the history (so the next slot picks a new layout + cast)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/used-topics.json
+          git commit -m "Race video: $(python -c "import json;print(json.load(open('scripts.json'))['videos'][0]['id'])")" || echo "nothing to commit"
+          git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" # a merge during the run must not lose the history
+          git push

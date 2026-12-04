@@ -1,0 +1,73 @@
+{
+  "note": "Split-contrast test (Overthinker vs Calm Mind, PART 01) — rendered with gpt-image art + ElevenLabs Brian (assets kept).",
+  "videos": [
+    {
+      "id": "same-message-p1",
+      "title": "Overthinker vs Calm Mind: Same Message",
+      "template": "split-contrast",
+      "top_label": "THE OVERTHINKER",
+      "bottom_label": "THE CALM MIND",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "series": "same-message",
+      "series_theme": "the overthinker is a young adult with messy dark hair in a loose hoodie; the calm mind is a young adult with neat short hair in a plain crew-neck sweater; a glowing smartphone appears in every scene",
+      "episode_badge": "PART 01",
+      "cliffhanger_cta": "Part 2 is live on my profile →",
+      "scenes": [
+        {
+          "text": "Same message. Two very different minds.",
+          "top": {
+            "prompt": "the overthinker hunched on the edge of a bed at night, clutching the glowing phone with both hands, tangled scribbled thought-lines swirling above their head",
+            "motion": "slow-push-in",
+            "visual": "heavy-mind-tangle"
+          },
+          "bottom": {
+            "prompt": "the calm mind sitting upright in an armchair, the phone resting face-down on a small side table next to a cup of tea, shoulders relaxed, one smooth straight line of light above their head",
+            "motion": "pull-back-reveal",
+            "visual": "overthinking-tangle-to-calm"
+          },
+          "hold": 0.4
+        },
+        {
+          "text": "The overthinker replays every word... and drafts ten replies they never send.",
+          "key": true,
+          "top": {
+            "prompt": "the overthinker at a cluttered desk buried under crumpled paper drafts, the phone screen glowing on their face, ink scribbles spilling off the pages",
+            "motion": "pan-left",
+            "visual": "broken-hourglass"
+          },
+          "bottom": {
+            "prompt": "the calm mind walking outdoors under a large tree, hands in pockets, a few leaves drifting down, wide open space around them",
+            "motion": "pan-right",
+            "visual": "two-paths-diverging"
+          }
+        },
+        {
+          "text": "The calm mind does one simple thing instead. And it's...",
+          "top": {
+            "prompt": "the overthinker lying awake in bed staring at the ceiling, the phone's light on their face, a wall clock in the dark",
+            "motion": "slow-push-in",
+            "visual": "lone-figure-on-cliff"
+          },
+          "bottom": {
+            "prompt": "the calm mind standing at a large window at dawn, soft sunlight pouring in, eyes closed, breathing slowly",
+            "motion": "subtle-float",
+            "visual": "glowing-heart-shield"
+          }
+        }
+      ],
+      "caption": "Which one are you? Part 2 shows the calm mind's move. 🧠",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#overthinking",
+        "#mindset",
+        "#selfimprovement",
+        "#calmmind",
+        "#fyp"
+      ]
+    }
+  ]
+}

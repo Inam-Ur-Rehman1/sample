@@ -1,0 +1,35 @@
+name: Voice licence check
+
+# Confirms the ELEVENLABS_API_KEY secret belongs to a PAID ElevenLabs plan (commercial licence) and can use the narrator
+# voice + model. Read-only: no audio is generated and no credits are used. Run it any time after changing the key or the
+# plan: Actions → Voice licence check → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/generate-voice.py"
+      - ".github/workflows/voice-licence-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tools
+        run: pip install mutagen numpy
+
+      - name: Verify the ElevenLabs plan, narrator voice and model (no credits used)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+        run: python scripts/generate-voice.py --check-licence

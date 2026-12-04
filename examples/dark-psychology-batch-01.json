@@ -1,0 +1,405 @@
+{
+  "note": "Dark Psychology batch 01 (10 single videos, 13.3–15.0 s with the free Christopher voice). Only zeigarnik-effect-01 was rendered.",
+  "videos": [
+    {
+      "id": "spotlight-effect-01",
+      "title": "The Spotlight Effect",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Everyone is watching you... or so you think.",
+          "motion": "slow-push-in",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "a single person standing on a dark empty stage, one harsh spotlight from above, hundreds of empty theater seats fading into darkness"
+        },
+        {
+          "text": "It's the spotlight effect. Most people notice your mistakes far less than you imagine.",
+          "motion": "pan-left",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "a crowd of people walking past each other on a city street, every head bowed toward their own glowing phone, no one looking up",
+          "key": true
+        },
+        {
+          "text": "Because most of them are far too busy worrying that...",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "art_prompt": "a person in a crowd nervously glancing over their shoulder, surrounded by others each nervously glancing over their own shoulders"
+        }
+      ],
+      "caption": "Save this for the next time you feel judged. 🧠",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#spotlighteffect",
+        "#socialanxiety",
+        "#confidence",
+        "#mindset",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "strategic-silence-01",
+      "title": "Strategic Silence",
+      "template": "artwork",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Stop talking... and watch what people reveal.",
+          "motion": "slow-push-in",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "two people seated across a small table in a dim interrogation-like room, one calmly silent with folded hands, the other leaning forward mid-sentence"
+        },
+        {
+          "text": "Ask, then stay silent for four seconds. Most people rush to fill the gap.",
+          "motion": "pan-right",
+          "visual": "overthinking-tangle-to-calm",
+          "art_prompt": "a large old wall clock with a long pendulum frozen mid-swing, a tense seated figure small in the foreground",
+          "key": true
+        },
+        {
+          "text": "Silence feels unbearable. So when you want the truth...",
+          "motion": "pull-back-reveal",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "a lone figure standing calmly in a vast empty hall with a single overhead light, long shadow stretching across the floor"
+        }
+      ],
+      "caption": "Save this before your next negotiation. 🤫",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#strategicsilence",
+        "#communication",
+        "#negotiation",
+        "#bodylanguage",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "door-in-the-face-01",
+      "title": "The Door-in-the-Face Technique",
+      "template": "artwork",
+      "audio": "ambient5.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Ask for something huge first...",
+          "motion": "pan-left",
+          "visual": "two-paths-diverging",
+          "art_prompt": "a small person holding an enormous towering stack of papers up to a surprised figure behind a desk"
+        },
+        {
+          "text": "They'll say no. Then your real request feels small. That's the door-in-the-face technique.",
+          "motion": "slow-push-in",
+          "visual": "broken-hourglass",
+          "art_prompt": "a door slammed shut with a figure outside, then the same door slightly open with a hand reaching out to accept a tiny envelope",
+          "key": true
+        },
+        {
+          "text": "Refusing twice feels rude. So when you need a favor...",
+          "motion": "subtle-float",
+          "visual": "hand-heart-glow",
+          "art_prompt": "two silhouettes shaking hands under a single hanging lamp, one figure smiling slightly, deep shadows around them"
+        }
+      ],
+      "caption": "Save this — you'll need it in your next negotiation. 💼",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#persuasion",
+        "#doorintheface",
+        "#influence",
+        "#negotiation",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "pratfall-effect-01",
+      "title": "The Pratfall Effect",
+      "template": "artwork",
+      "audio": "ambient4.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Perfect people are hard to like.",
+          "motion": "pull-back-reveal",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "a flawless marble statue of a person on a pedestal in a gallery, visitors keeping their distance in the shadows"
+        },
+        {
+          "text": "It's the pratfall effect. A small mistake often makes a competent person more likable.",
+          "motion": "pan-right",
+          "visual": "two-souls-one-line",
+          "art_prompt": "a confident speaker on stage who has just dropped their notes, the audience leaning in warmly, smiling",
+          "key": true
+        },
+        {
+          "text": "Flaws make you human. Because let's be honest...",
+          "motion": "slow-push-in",
+          "visual": "hand-heart-glow",
+          "art_prompt": "a cracked porcelain cup repaired with bright glowing seams, held gently in two hands"
+        }
+      ],
+      "caption": "Send this to the perfectionist who needs to hear it. 🤍",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#pratfalleffect",
+        "#confidence",
+        "#charisma",
+        "#selfimprovement",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "weaponized-incompetence-01",
+      "title": "Weaponized Incompetence",
+      "template": "artwork",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "They're not bad at it... they're bad at it for you.",
+          "motion": "slow-push-in",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "a person shrugging helplessly in front of a sink full of dishes while another tired figure watches from the doorway"
+        },
+        {
+          "text": "Weaponized incompetence: doing a task badly, so you stop asking.",
+          "motion": "pan-left",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the same person expertly assembling a complicated machine with total focus, perfect lines and precise hands",
+          "key": true
+        },
+        {
+          "text": "Skilled at everything else? Then are they really bad at it... or",
+          "motion": "pull-back-reveal",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "a person holding a magnifying glass over a puppet whose strings lead up into darkness"
+        }
+      ],
+      "caption": "Send this to someone who always ends up doing everything. 👀",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#weaponizedincompetence",
+        "#relationships",
+        "#redflags",
+        "#manipulation",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "zeigarnik-effect-01",
+      "title": "The Zeigarnik Effect",
+      "template": "artwork",
+      "audio": "ambient5.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Why can't you stop thinking about them?",
+          "motion": "slow-push-in",
+          "visual": "overthinking-tangle-to-calm",
+          "art_prompt": "a person lying awake in bed at night staring at the ceiling, faint swirling lines of thought drifting above them"
+        },
+        {
+          "text": "It's the Zeigarnik effect. Your brain holds on to unfinished things far longer than finished ones.",
+          "motion": "pan-right",
+          "visual": "broken-hourglass",
+          "art_prompt": "an unfinished bridge stretching over a dark chasm, ending abruptly in mid-air, a small figure standing at its edge",
+          "key": true
+        },
+        {
+          "text": "No closure keeps the loop open... and that's why you keep asking...",
+          "motion": "subtle-float",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "an open door at the end of a long dark corridor with soft light spilling out, nobody inside"
+        }
+      ],
+      "caption": "Save this for the night you can't stop overthinking. 🌙",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#zeigarnikeffect",
+        "#overthinking",
+        "#closure",
+        "#healing",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "mirroring-calm-01",
+      "title": "Mirroring & Limbic Synchrony",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "The calmest person controls the room.",
+          "motion": "pull-back-reveal",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "a tense boardroom table with agitated figures gesturing, one person seated perfectly still and composed at the head"
+        },
+        {
+          "text": "People unconsciously mirror body language. Slow down... and others slow down too.",
+          "motion": "pan-left",
+          "visual": "two-souls-one-line",
+          "art_prompt": "two people sitting face to face in identical relaxed postures, their shadows perfectly matching on the wall behind them",
+          "key": true
+        },
+        {
+          "text": "Tension spreads, but so does calm. Which is why...",
+          "motion": "slow-push-in",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "a single still candle flame in a dark room while gusts of drawn wind swirl harmlessly around it"
+        }
+      ],
+      "caption": "Save this before your next tense meeting. 🧘",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#bodylanguage",
+        "#mirroring",
+        "#leadership",
+        "#emotionalintelligence",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "contrast-principle-01",
+      "title": "The Contrast Principle",
+      "template": "artwork",
+      "audio": "ambient3.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Manipulators never lower your standards at once...",
+          "motion": "slow-push-in",
+          "visual": "broken-hourglass",
+          "art_prompt": "a person standing on a long staircase that descends into darkness, each step barely lower than the last"
+        },
+        {
+          "text": "They use contrast. After something terrible, slightly better feels like a gift.",
+          "motion": "pan-right",
+          "visual": "two-paths-diverging",
+          "art_prompt": "a hand offering a single wilted flower to a person standing in the ruins of a broken room, the person reaching for it gratefully",
+          "key": true
+        },
+        {
+          "text": "Slowly, bad becomes normal. So remember...",
+          "motion": "pull-back-reveal",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "a person looking at their reflection in a cracked mirror, the reflection standing taller and stronger than them"
+        }
+      ],
+      "caption": "Send this to someone who keeps accepting less. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#contrastprinciple",
+        "#manipulation",
+        "#redflags",
+        "#selfrespect",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "intermittent-reinforcement-01",
+      "title": "Intermittent Reinforcement",
+      "template": "artwork",
+      "audio": "ambient5.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Mixed signals hook you harder than kindness.",
+          "motion": "pan-left",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "a person sitting alone staring at a phone screen lighting up their face in a dark room, waiting"
+        },
+        {
+          "text": "Unpredictable attention hooks the brain. It's called intermittent reinforcement.",
+          "motion": "slow-push-in",
+          "visual": "broken-hourglass",
+          "art_prompt": "a person pulling the lever of an old slot machine whose reels show hearts, gears and wires visible inside",
+          "key": true
+        },
+        {
+          "text": "It isn't love... it's a pattern. That's why...",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "art_prompt": "a person walking away from a glowing phone left on a table, toward an open door with soft daylight"
+        }
+      ],
+      "caption": "Save this for when they come back hot again. 📵",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#intermittentreinforcement",
+        "#attachment",
+        "#toxicrelationships",
+        "#healing",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "gray-rock-method-01",
+      "title": "The Gray Rock Method",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "eleven",
+      "scenes": [
+        {
+          "text": "Toxic people feed on your reactions.",
+          "motion": "slow-push-in",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "a shadowy figure with long grasping hands reaching toward a person, the hands made of swirling smoke"
+        },
+        {
+          "text": "The gray rock method: stay calm, brief and boring. Nothing to grab onto.",
+          "motion": "pan-right",
+          "visual": "glowing-heart-shield",
+          "art_prompt": "a person standing perfectly still like a smooth stone in a river while dark turbulent water rushes around them",
+          "key": true
+        },
+        {
+          "text": "When drama stops paying off, they leave. Because remember...",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "art_prompt": "the smoky figure dissolving into mist as the calm person walks forward into open quiet space"
+        }
+      ],
+      "caption": "Save this for your next encounter with a toxic person. 🪨",
+      "hashtags": [
+        "#psychology",
+        "#darkpsychology",
+        "#humanbehavior",
+        "#psychologyfacts",
+        "#grayrock",
+        "#toxicpeople",
+        "#narcissism",
+        "#boundaries",
+        "#fyp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "note": "Artwork template example (female healing voice, fixed captions).",
+  "videos": [
+    {
+      "id": "quiet-people-pull-away-01",
+      "title": "Why quiet people pull away",
+      "template": "artwork",
+      "audio": "default-ambient.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "Quiet people don't leave loudly...",
+          "caption": "They don't leave loudly",
+          "image": "quiet-01-window.jpg",
+          "motion": "slow-push-in",
+          "visual": "lone-figure-on-cliff",
+          "art_prompt": "a lone young woman sitting on the floor by a tall rain-streaked window at night, seen from behind, knees pulled to chest, city lights blurred outside, quiet loneliness"
+        },
+        {
+          "text": "They just stop explaining... and start observing.",
+          "caption": "They start observing",
+          "image": "quiet-02-crowd.jpg",
+          "motion": "dramatic-pan-left",
+          "visual": "heavy-mind-tangle",
+          "art_prompt": "a single calm person standing still in the middle of a crowded room, everyone around them drawn as faint scribbled outlines laughing and talking, the person isolated and silent"
+        },
+        {
+          "text": "Every ignored feeling... becomes distance.",
+          "caption": "Ignored becomes distance",
+          "image": "quiet-03-bridge.jpg",
+          "motion": "pull-back-reveal",
+          "visual": "two-paths-diverging",
+          "key": true,
+          "art_prompt": "two people standing at opposite ends of a long empty bridge over dark water, wide gap of empty space between them, fog, melancholic distance"
+        },
+        {
+          "text": "And when they go quiet... they're already healing.",
+          "caption": "Already healing",
+          "image": "quiet-04-dawn.jpg",
+          "motion": "subtle-float",
+          "visual": "hand-heart-glow",
+          "art_prompt": "a person walking alone on a hill toward a soft glowing sunrise horizon, a small flower growing beside the path, peaceful hopeful mood"
+        }
+      ],
+      "caption": "Send this to the quiet one who stopped explaining themselves. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#quietpeople",
+        "#emotionalhealing",
+        "#introvert",
+        "#relationships",
+        "#healing",
+        "#fyp"
+      ]
+    }
+  ]
+}

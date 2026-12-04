@@ -1,0 +1,16 @@
+node_modules/
+output/*
+!output/.gitkeep
+out/
+.DS_Store
+.cache/
+# credentials — never commit
+.env
+.env.*
+client_secret*.json
+token*.json
+*.key
+__pycache__/
+*.pyc
+# per-video race music (synthesized in the workflow for each video)
+public/audio/race/

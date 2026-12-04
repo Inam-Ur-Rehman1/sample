@@ -1,0 +1,135 @@
+{
+  "note": "Batch 01 — already rendered (metaphor / split / three-signs templates).",
+  "videos": [
+    {
+      "id": "viral-01-quiet-people",
+      "title": "Quiet people aren't shy",
+      "template": "metaphor",
+      "audio": "ambient1.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "Quiet people aren't shy...",
+          "visual": "heavy-mind-tangle",
+          "emphasis": [
+            "shy..."
+          ]
+        },
+        {
+          "text": "They observe everything... before deciding who deserves their energy.",
+          "visual": "two-souls-one-line",
+          "emphasis": [
+            "energy."
+          ]
+        },
+        {
+          "text": "And once they see your true intentions... they never look at you the same.",
+          "visual": "glowing-heart-shield",
+          "key": true,
+          "emphasis": [
+            "same."
+          ]
+        }
+      ],
+      "caption": "Send this to someone who notices everything silently. 🖤",
+      "hashtags": [
+        "#psychology",
+        "#overthinking",
+        "#quietpeople",
+        "#emotionalmaturity",
+        "#mindset",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "viral-02-cold-vs-exhausted",
+      "title": "You didn't turn cold",
+      "template": "split-comparison",
+      "audio": "ambient2.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "People think you turned cold...",
+          "visual": "broken-hourglass",
+          "emphasis": [
+            "cold..."
+          ]
+        },
+        {
+          "text": "They don't see how many times... you begged to be understood.",
+          "left": {
+            "label": "What they think",
+            "caption": "You turned cold",
+            "icon": "closed-door"
+          },
+          "right": {
+            "label": "What really happened",
+            "caption": "You got tired of explaining",
+            "icon": "battery-low"
+          },
+          "emphasis": [
+            "understood."
+          ]
+        },
+        {
+          "text": "Distance isn't always anger... sometimes it's just self-respect.",
+          "visual": "lone-figure-on-cliff",
+          "key": true,
+          "emphasis": [
+            "self-respect."
+          ]
+        }
+      ],
+      "caption": "Read that again. 🥀",
+      "hashtags": [
+        "#healing",
+        "#selfrespect",
+        "#avoidant",
+        "#relationshippsychology",
+        "#peace",
+        "#fyp"
+      ]
+    },
+    {
+      "id": "viral-03-three-signs-healing",
+      "title": "3 quiet signs you're healing",
+      "template": "three-signs-list",
+      "audio": "ambient4.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "Three quiet signs you're finally healing...",
+          "visual": "two-paths-diverging",
+          "emphasis": [
+            "healing..."
+          ]
+        },
+        {
+          "text": "You stop arguing... to prove your side.",
+          "visual": "overthinking-tangle-to-calm",
+          "caption": "No more proving yourself"
+        },
+        {
+          "text": "Silence feels peaceful... not lonely.",
+          "visual": "lone-figure-on-cliff",
+          "caption": "Silence feels peaceful"
+        },
+        {
+          "text": "You wish them well... without wanting them back.",
+          "visual": "glowing-heart-shield",
+          "caption": "Wishing them well, from afar",
+          "key": true
+        }
+      ],
+      "caption": "Which stage are you in right now? 🤍",
+      "hashtags": [
+        "#healingjourney",
+        "#emotionalhealing",
+        "#growthmindset",
+        "#psychologyfacts",
+        "#selflove",
+        "#fyp"
+      ]
+    }
+  ]
+}

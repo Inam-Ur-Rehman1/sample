@@ -1,0 +1,109 @@
+{
+  "_doc": "The ONLY topic clusters the daily generator may use: four proven, high-demand Shorts niches (user, 2026-12-02). Every topic in config/viral-topics.json names one pillar, one of its principles and one of its everyday search keywords (in the title, the first description line and tag 5 — never academic jargon). Hashtags and the other 4 tags are a fixed set matching the top stickman / mindset Shorts (scripts/upload_meta.py): #discipline #motivation #mindset #stickman #shorts, with #darkpsychology instead of #stickman for covert-manipulation-defense.",
+  "pillars": [
+    {
+      "id": "overthinking-vs-action",
+      "name": "Overthinking vs. Action",
+      "principles": [
+        "analysis paralysis",
+        "behavioral activation",
+        "planning fallacy",
+        "zeigarnik effect",
+        "loss aversion",
+        "status quo bias",
+        "choice overload",
+        "learned helplessness"
+      ],
+      "keywords": [
+        "overthinking",
+        "analysis paralysis",
+        "procrastination",
+        "no motivation",
+        "overplanning",
+        "fear of failure",
+        "comfort zone",
+        "indecision",
+        "feeling stuck"
+      ]
+    },
+    {
+      "id": "consistency-vs-perfectionism",
+      "name": "Consistency vs. Perfectionism",
+      "principles": [
+        "progress principle",
+        "implementation intentions",
+        "self-efficacy",
+        "all-or-nothing thinking",
+        "self-perception theory",
+        "fresh start effect",
+        "present bias",
+        "goal gradient effect",
+        "growth mindset",
+        "power law of practice",
+        "habit automaticity"
+      ],
+      "keywords": [
+        "consistency",
+        "perfectionism",
+        "habits",
+        "daily habits",
+        "self discipline",
+        "self confidence",
+        "starting over",
+        "progress",
+        "growth mindset"
+      ]
+    },
+    {
+      "id": "covert-manipulation-defense",
+      "name": "Covert Manipulation Defense",
+      "principles": [
+        "silent treatment",
+        "darvo",
+        "gaslighting",
+        "scarcity principle",
+        "intermittent reinforcement",
+        "fog (fear, obligation, guilt)",
+        "love bombing",
+        "moving the goalposts",
+        "foot-in-the-door technique",
+        "reciprocity principle"
+      ],
+      "keywords": [
+        "silent treatment",
+        "gaslighting",
+        "false urgency",
+        "mixed signals",
+        "guilt tripping",
+        "love bombing",
+        "moving the goalposts",
+        "manipulation"
+      ]
+    },
+    {
+      "id": "social-power-focus",
+      "name": "Social Power & Focus",
+      "principles": [
+        "strategic silence",
+        "spotlight effect",
+        "scarcity principle",
+        "social comparison"
+      ],
+      "keywords": [
+        "strategic silence",
+        "people judging you",
+        "focus",
+        "comparison",
+        "confidence",
+        "scarcity"
+      ]
+    }
+  ],
+  "excluded_principles": [
+    "spacing effect",
+    "mere-exposure effect",
+    "endowed progress effect",
+    "temptation bundling",
+    "deliberate practice"
+  ]
+}

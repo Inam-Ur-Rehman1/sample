@@ -1,0 +1,229 @@
+{
+  "videos": [
+    {
+      "id": "starter-01-same-block",
+      "title": "SAME BLOCK",
+      "template": "day-1-to-100",
+      "audio": "cinematic-rise.mp3",
+      "voice": "eleven",
+      "top_label": "DOER",
+      "bottom_label": "OVERTHINKER",
+      "metaphor": "stone-wheel",
+      "punchline": [
+        "PLANS DON'T SHAPE STONE.",
+        "REPS DO."
+      ],
+      "end_card": "COACHFLOW",
+      "scenes": [
+        {
+          "text": "Same obstacle. One hundred days. Watch what separates the doer from the overthinker.",
+          "caption": "Same obstacle. 100 days.",
+          "day_start": 1,
+          "day_end": 22
+        },
+        {
+          "text": "The overthinker spends months drawing the perfect plan on paper... while the doer shows up ugly, chips away one corner at a time, and lets momentum shape the stone.",
+          "caption": "Plans don't move weight. Daily reps do.",
+          "day_start": 23,
+          "day_end": 95
+        },
+        {
+          "text": "Plans don't shape stone. Reps do.",
+          "caption": "PLANS DON'T SHAPE STONE. REPS DO.",
+          "day_start": 96,
+          "day_end": 100,
+          "hold": 0.8
+        }
+      ],
+      "caption": "Day 1 vs Day 100. Which side are you on? 🪨⚡",
+      "hashtags": [
+        "#mindset",
+        "#overthinking",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#shorts"
+      ],
+      "youtube_title": "Doer vs Overthinker: Day 1 to Day 100"
+    },
+    {
+      "id": "starter-02-perfectionism-vs-consistency",
+      "title": "SUCCESS",
+      "template": "side-by-side-stack",
+      "audio": "cinematic-rise.mp3",
+      "voice": "eleven",
+      "left_label": "PERFECTIONISM",
+      "right_label": "CONSISTENCY",
+      "punchline": [
+        "IMPERFECT REPS",
+        "STILL STACK."
+      ],
+      "end_card": "COACHFLOW",
+      "scenes": [
+        {
+          "text": "You don't need to be perfect. You just need to be consistent.",
+          "caption": "Perfectionism vs Consistency.",
+          "day_start": 1,
+          "day_end": 30
+        },
+        {
+          "text": "Perfectionism waits until every piece is spotless and barely moves... while consistency stacks messy, imperfect reps every single day.",
+          "caption": "Messy reps beat zero reps.",
+          "day_start": 31,
+          "day_end": 90
+        },
+        {
+          "text": "Imperfect reps still stack to the top.",
+          "caption": "IMPERFECT REPS STILL STACK.",
+          "day_start": 91,
+          "day_end": 100,
+          "hold": 0.8
+        }
+      ],
+      "caption": "Stop waiting for the perfect start. 🧱",
+      "hashtags": [
+        "#consistency",
+        "#perfectionism",
+        "#mindset",
+        "#discipline",
+        "#shorts"
+      ],
+      "youtube_title": "Perfectionism vs Consistency"
+    },
+    {
+      "id": "starter-03-compound-discipline",
+      "title": "DISCIPLINE",
+      "template": "timeline-evolution",
+      "audio": "cinematic-rise.mp3",
+      "voice": "eleven",
+      "rows": [
+        "TODAY",
+        "IN A WEEK",
+        "IN A MONTH",
+        "IN A YEAR"
+      ],
+      "punchline": [
+        "CONSISTENCY TURNS",
+        "EFFORT INTO SPEED."
+      ],
+      "end_card": "COACHFLOW",
+      "scenes": [
+        {
+          "text": "Day one feels heavy because you are pushing a square.",
+          "caption": "Day 1 always feels heavy.",
+          "day_start": 1,
+          "day_end": 25
+        },
+        {
+          "text": "In a week, the edges soften. In a month, it starts to roll. In a year, the weight that used to stop you carries you forward.",
+          "caption": "Weeks soften it. Months roll it.",
+          "day_start": 26,
+          "day_end": 85
+        },
+        {
+          "text": "Consistency turns effort into speed.",
+          "caption": "CONSISTENCY TURNS EFFORT INTO SPEED.",
+          "day_start": 86,
+          "day_end": 100,
+          "hold": 0.8
+        }
+      ],
+      "caption": "Keep pushing. The shape changes before the results show. ⚡",
+      "hashtags": [
+        "#discipline",
+        "#consistency",
+        "#growthmindset",
+        "#shorts"
+      ],
+      "youtube_title": "Discipline: Today vs In a Year"
+    },
+    {
+      "id": "starter-04-silent-treatment",
+      "title": "SILENT TREATMENT",
+      "template": "dark-psych-breakdown",
+      "audio": "cinematic-rise.mp3",
+      "voice": "eleven",
+      "top_label": "MANIPULATOR",
+      "bottom_label": "CALM RESPONSE",
+      "tactic": "silence",
+      "punchline": [
+        "SILENCE ISN'T PEACE.",
+        "IT'S LEVERAGE."
+      ],
+      "end_card": "COACHFLOW",
+      "scenes": [
+        {
+          "text": "When someone punishes you with silence, it isn't because they need space.",
+          "caption": "Silence as punishment.",
+          "day_start": 1,
+          "day_end": 25
+        },
+        {
+          "text": "It's a control tactic designed to make you chase, apologize first, and accept blame you never earned. Don't chase the quiet—match it calmly and focus on your own lane.",
+          "caption": "Don't chase the quiet.",
+          "day_start": 26,
+          "day_end": 85
+        },
+        {
+          "text": "The moment you stop begging for a reply, their leverage disappears.",
+          "caption": "SILENCE ISN'T PEACE. IT'S LEVERAGE.",
+          "day_start": 86,
+          "day_end": 100,
+          "hold": 0.8
+        }
+      ],
+      "caption": "Notice the difference between needing space and using silence as control. 🧠",
+      "hashtags": [
+        "#darkpsychology",
+        "#manipulation",
+        "#boundaries",
+        "#shorts"
+      ],
+      "youtube_title": "The Silent Treatment: The Dark Psychology Behind It"
+    },
+    {
+      "id": "starter-05-false-urgency",
+      "title": "FALSE URGENCY",
+      "template": "dark-psych-breakdown",
+      "audio": "cinematic-rise.mp3",
+      "voice": "eleven",
+      "top_label": "PRESSURE",
+      "bottom_label": "BOUNDARY",
+      "tactic": "pressure",
+      "punchline": [
+        "REAL RESPECT NEVER",
+        "RUSHES YOUR MIND."
+      ],
+      "end_card": "COACHFLOW",
+      "scenes": [
+        {
+          "text": "Watch out for anyone who demands an answer right now.",
+          "caption": "Why manipulators rush you.",
+          "day_start": 1,
+          "day_end": 25
+        },
+        {
+          "text": "False urgency shuts down logical thinking so you say yes out of pressure instead of clarity. Slow the room down with one sentence: I'll think about it and let you know tomorrow.",
+          "caption": "Slow the room down.",
+          "day_start": 26,
+          "day_end": 85
+        },
+        {
+          "text": "Real respect never rushes your boundaries.",
+          "caption": "REAL RESPECT NEVER RUSHES YOUR BOUNDARIES.",
+          "day_start": 86,
+          "day_end": 100,
+          "hold": 0.8
+        }
+      ],
+      "caption": "If they get angry when you ask for time to think, you have your answer. 🎯",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#shorts"
+      ],
+      "youtube_title": "False Urgency: The Dark Psychology Behind It"
+    }
+  ]
+}

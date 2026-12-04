@@ -1,0 +1,143 @@
+{
+  "note": "Reference examples for each template (structure only — write fresh scripts for real videos).",
+  "videos": [
+    {
+      "id": "sample-split-01",
+      "template": "split-comparison",
+      "audio": "ambient3.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "Nobody talks about this... with avoidants."
+        },
+        {
+          "text": "It looks like... they don't care.",
+          "left": {
+            "caption": "Cold. Distant. Busy.",
+            "icon": "phone"
+          },
+          "right": {
+            "caption": "Scared of needing you",
+            "icon": "cracked-heart"
+          },
+          "emphasis": [
+            "care."
+          ]
+        },
+        {
+          "text": "Really... they never learned safety.",
+          "left": {
+            "caption": "Pulling away",
+            "icon": "closed-door"
+          },
+          "right": {
+            "caption": "Protecting themselves",
+            "icon": "shield"
+          },
+          "key": true,
+          "emphasis": [
+            "safety."
+          ]
+        },
+        {
+          "text": "Understand them... and still choose you.",
+          "emphasis": [
+            "you."
+          ]
+        }
+      ],
+      "caption": "x",
+      "hashtags": [
+        "#x"
+      ]
+    },
+    {
+      "id": "sample-signs-01",
+      "template": "three-signs-list",
+      "audio": "ambient1.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "3 signs you're emotionally tired..."
+        },
+        {
+          "text": "Small things... feel heavy.",
+          "icon": "battery-low",
+          "caption": "Small tasks feel huge"
+        },
+        {
+          "text": "Replies... feel like work.",
+          "icon": "message-bubble",
+          "caption": "You leave texts on read"
+        },
+        {
+          "text": "And sleep... doesn't fix it.",
+          "icon": "bed",
+          "caption": "Rest doesn't restore you",
+          "key": true
+        }
+      ],
+      "caption": "x",
+      "hashtags": [
+        "#x"
+      ]
+    },
+    {
+      "id": "sample-unsent-01",
+      "template": "unsent-note",
+      "audio": "ambient5.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "I don't hate you..."
+        },
+        {
+          "text": "I just... stopped hoping.",
+          "key": true,
+          "emphasis": [
+            "hoping."
+          ]
+        },
+        {
+          "text": "I hope you're happy... I'm learning to be.",
+          "emphasis": [
+            "learning"
+          ]
+        }
+      ],
+      "caption": "x",
+      "hashtags": [
+        "#x"
+      ]
+    },
+    {
+      "id": "sample-loop-01",
+      "template": "seamless-loop-diagram",
+      "audio": "ambient2.mp3",
+      "voice": "ava",
+      "scenes": [
+        {
+          "text": "You overthink...",
+          "node": "overthink"
+        },
+        {
+          "text": "so you pull away...",
+          "node": "pull away"
+        },
+        {
+          "text": "then you feel alone...",
+          "node": "feel alone",
+          "key": true
+        },
+        {
+          "text": "so you overthink.",
+          "node": "spiral"
+        }
+      ],
+      "caption": "x",
+      "hashtags": [
+        "#x"
+      ]
+    }
+  ]
+}
