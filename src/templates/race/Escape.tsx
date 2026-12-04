@@ -10,7 +10,7 @@ import type { LayoutKit, Sfx } from "./kit";
 // sprint right along two levels of an industrial tunnel (an upper catwalk at y 820 and the floor at y 1176) while a red wall of
 // smoke and embers — THE WAVE — rolls in from the left. The camera tracks the chase (the tunnel scrolls past); the panicking
 // runner falls back into the wave, the overdriven one burns out and the wave swallows them, the fake-out leader trips — and
-// the underdog, last at frame 0 while the others flash "TOO SLOW", overtakes everyone and makes the EXIT gate.
+// the underdog, last at frame 0 while the others flash a money taunt ("PAYDAY!"), overtakes everyone and makes the EXIT gate.
 // Every runner's position = the chase's base (the camera) + their own offset, so the whole pack always stays in the x 120–920
 // column at the wide shot; name pills ("FEAR 7 M": metres ahead of the wave) ride above the heads.
 const V = 230, SCALE = 0.8, UPPER = 820, LOWER = GROUND, M = 40; // px per second · runner scale · lane floors · px per metre
@@ -32,7 +32,7 @@ const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
       const run = (u: number) => 120 + 90 * easeOut(u / (0.6 * out)) - 40 * smooth((u - 0.6 * out) / (0.4 * out));
       return t < out ? run(t) : run(out) - V * (t - out);
     }
-    case "surge": { // the fake-out leader: out front from frame 0 ("TOO SLOW"), trips, lies where it fell
+    case "surge": { // the fake-out leader: out front from frame 0 (taunting "CASH FLOW!"), trips, lies where it fell
       const run = (u: number) => 290 - 14 * Math.sin(u * 1.3);
       return t < out ? run(t) : run(out) + 30 * easeOut((t - out) / 0.4) - V * (Math.min(t, fin) - out);
     }

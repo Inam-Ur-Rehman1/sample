@@ -12,7 +12,7 @@ import type { LayoutKit, Sfx } from "./kit";
 // Zone B framing: the face rises from the floor (y 1176) to the summit flag (y ~420), routes stay inside x 120–920.
 // (Authored on the earlier 1440-high face; X / Y map it onto Zone B.) Creative Director (user, 2026-12-04): each climber's
 // name pill + live % rides above their head, the camera follows the pack up the face (×1.1) and pushes in ×1.32 on every
-// fall; the comeback winner starts last while the leaders flash "TOO SLOW".
+// fall; the comeback winner starts last while the leaders flash a money taunt ("EASY MONEY").
 const X = (x: number) => x - 20, Y = (y: number) => Math.round(540 + (y - 560) * 0.716);
 const SCALE = 0.66, SUMMIT = { x: X(540), y: Y(520) }, FALSE_PEAK = { x: X(716), y: Y(842) };
 const ROUTES = [

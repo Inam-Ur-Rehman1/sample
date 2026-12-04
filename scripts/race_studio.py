@@ -29,7 +29,9 @@ SECONDS = (18.0, 23.0)
 PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
 PROMPT_MIN = 56  # px: the smallest size the one-line end prompt may set at (zones.ts promptLayout floor)
 UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
-TAUNT = "TOO SLOW"
+# the early leader's taunt at the last-placed underdog (Stickman Finance, user 2026-12-04 — was the mindset "TOO SLOW").
+# Picked from the cast's names (crc32), never drawn from the slot's random stream, so every slot keeps its cast and beats.
+TAUNTS = ("EASY MONEY", "PAYDAY!", "CASH FLOW!")
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
 # (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the 4-hour runs just rotate
 # across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
@@ -145,9 +147,9 @@ CALLOUTS = {  # 2–3 word finance callouts on every fail close-up
 BUBBLES = {
     "quit_early": ["Treat myself", "Next month", "Just this once", "I deserve it"],
     "quit_late": ["He was lucky", "Rich parents", "Just lucky", "Easy for him"],
-    "surge": ["Watch this", "New car!", "Too slow", "Catch me"],
+    "surge": ["Watch this", "New car!", "Cha-ching!", "Catch me"],
     "falsepeak": ["Made it!", "Retire now?", "Too easy"],
-    "rookie": ["First paycheck", "Thanks, mentor", "Investing now"],
+    "rookie": ["TEACH ME!", "INVESTING NOW!", "DEBT FREE!"],  # the rope rescue: DAY 1 as the winner pulls it up (3 lines = same draws)
     "react": ["NO WAY", "WHO IS THAT?", "IMPOSSIBLE", "WAIT, WHAT?"],  # the beaten racers react to the winner ("HOW?!" first)
     "winner": ["COMPOUNDING"],  # the winner's tag line on the last time jump
 }
@@ -309,9 +311,11 @@ def _j(rnd, x, a=0.3):
 
 
 def _taunts(racers, rnd, who):
-    """Underdog twist: the racers in `who` (in order) flash "TOO SLOW" at the last-placed winner — 0.4 s, then 2.3 s."""
+    """Underdog twist: the racers in `who` (in order) flash a money taunt (TAUNTS) at the last-placed winner — 0.4 s, then
+    2.3 s. Two different taunts, picked from the names: no draw from `rnd`, so the rest of the video stays as it was."""
+    h = zlib.crc32("|".join(x["name"] for x in racers).encode())
     for k, x in enumerate(who[:2]):
-        x.setdefault("bubbles", []).insert(0, {"at": [0.4, 2.3][k], "text": TAUNT})
+        x.setdefault("bubbles", []).insert(0, {"at": [0.4, 2.3][k], "text": TAUNTS[(h + k) % len(TAUNTS)]})
 
 
 # Stickman Finance (2026-12-04): rope 2.4 → 2.2 s so every layout lands in the requested 19–20 s (TARGET_SECONDS)
@@ -553,9 +557,9 @@ def check(video, used, safety, mode="fresh"):
         f["structure"].append(f"runtime {r['seconds']} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
     if r["seconds"] - r["prompt_at"] > 1.0 + 1e-9:  # tight loop: the prompt lands, then the video cuts back to frame 0
         f["structure"].append(f"the end prompt holds {r['seconds'] - r['prompt_at']:.1f} s (max 1.0 s)")
-    # underdog twist: the winner starts last while the others flash "TOO SLOW" in the first seconds
-    if lay in UNDERDOG and (r.get("twist") != "underdog" or not any(b["text"] == TAUNT and b["at"] <= 2.5 for x in racers if not x.get("winner") for b in x.get("bubbles", []))):
-        f["structure"].append("no underdog twist (the winner starts last while the others flash TOO SLOW)")
+    # underdog twist: the winner starts last while the others flash a money taunt (TAUNTS) in the first seconds
+    if lay in UNDERDOG and (r.get("twist") != "underdog" or not any(b["text"] in TAUNTS and b["at"] <= 2.5 for x in racers if not x.get("winner") for b in x.get("bubbles", []))):
+        f["structure"].append("no underdog twist (the winner starts last while the others flash a money taunt)")
     if video.get("voice") != "none":
         f["structure"].append("race videos have no voiceover (voice: none)")
     # plot-twist pacing (user, 2026-12-03): a twist (fail, time jump, false peak, finish, prompt) at least every 6 s

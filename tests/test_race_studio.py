@@ -686,12 +686,12 @@ class CreativeDirectorTests(unittest.TestCase):
             for k in range(6):
                 r = sample(layout, k)[0]["race"]
                 self.assertEqual(r.get("twist"), "underdog")
-                taunts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", []) if b["text"] == "TOO SLOW"]
+                taunts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", []) if b["text"] in rs.TAUNTS]
                 self.assertTrue(taunts and min(b["at"] for b in taunts) <= 1.0, (layout, taunts))
         video = sample("rope-climb-race")[0]
         bad = json.loads(json.dumps(video))
         for x in bad["race"]["racers"]:
-            x["bubbles"] = [b for b in x.get("bubbles", []) if b["text"] != "TOO SLOW"]
+            x["bubbles"] = [b for b in x.get("bubbles", []) if b["text"] not in rs.TAUNTS]
         self.assertTrue(any("underdog" in m for m in rs.check(bad, [], gen.safety_failures)["structure"]))
         self.assertIn('if (x.winner && r.twist === "underdog") return 0.03', read(f"{RACE_DIR}/Rope.tsx"))  # last on the ropes
         self.assertIn("steady: 1.2", read(f"{RACE_DIR}/Pullup.tsx"))  # fewest reps at frame 0
@@ -1021,6 +1021,46 @@ class StickmanFinanceTests(unittest.TestCase):
         self.assertEqual(money["full"], "$24,000")
         self.assertEqual(money["w"], [1000, 31623, 1000000])  # $1,000 → $1,000,000 up the climb
 
+    def test_finance_taunts_and_rescue_bubbles(self):
+        # user, 2026-12-04: no mindset leftovers — the early leader taunts with money ("EASY MONEY", "PAYDAY!", "CASH FLOW!")
+        # and the rescued DAY 1 racer says "TEACH ME!" / "INVESTING NOW!" / "DEBT FREE!" as the rope winner pulls it up
+        self.assertEqual(rs.TAUNTS, ("EASY MONEY", "PAYDAY!", "CASH FLOW!"))
+        self.assertEqual(rs.BUBBLES["rookie"], ["TEACH ME!", "INVESTING NOW!", "DEBT FREE!"])
+        lines = [*rs.TAUNTS, *(b for v in rs.BUBBLES.values() for b in v)]
+        for old in ("TOO SLOW", "MENTOR"):
+            self.assertFalse([b for b in lines if old in b.upper()], old)
+        seen = set()
+        for layout in rs.UNDERDOG:
+            for k in range(8):
+                video = sample(layout, k)[0]
+                r = video["race"]
+                taunts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", []) if b["text"] in rs.TAUNTS]
+                self.assertTrue(taunts and min(b["at"] for b in taunts) <= 1.0, (layout, k))
+                self.assertEqual(len({b["text"] for b in taunts}), len(taunts), (layout, k))  # two taunters, two different lines
+                seen |= {b["text"] for b in taunts}
+                if layout == "rope-climb-race":
+                    rookie = next(x for x in r["racers"] if x.get("role") == "rookie")
+                    self.assertIn(rookie["bubbles"][0]["text"], rs.BUBBLES["rookie"])
+                bad = {k2: v for k2, v in rs.check(video, [], gen.race_safety_failures).items() if v}
+                self.assertFalse(bad, (layout, k, bad))  # every line fits its bubble and passes the finance safety gate
+        self.assertEqual(seen, set(rs.TAUNTS))  # each taunt turns up across the casts
+
+    def test_rescued_racer_keeps_its_own_net_worth(self):
+        # user, 2026-12-04: when the rope winner pulls DAY 1 up, DAY 1's pill keeps its own earned value (+25 % over the pull)
+        # instead of riding the rope to $1M — only the winner reaches $1M
+        got = node("money.ts", "const own = m.netWorth(0.08 + 0.92 * 0.3);"
+                               " return { own, k0: m.rescuedWorth(own, 0), k5: m.rescuedWorth(own, 0.5), k1: m.rescuedWorth(own, 1),"
+                               " over: m.rescuedWorth(own, 3), bump: m.RESCUE_BUMP, top: m.TOP_CASH };")
+        self.assertAlmostEqual(got["k0"], got["own"])
+        self.assertAlmostEqual(got["k1"], got["own"] * got["bump"])
+        self.assertAlmostEqual(got["over"], got["k1"])  # the pull progress is clamped
+        self.assertTrue(got["own"] < got["k5"] < got["k1"] < got["top"] / 50, got)  # a small bump, nowhere near $1M
+        rope = read(f"{RACE_DIR}/Rope.tsx")
+        self.assertIn('if (r.racers[i].role !== "rookie") return netWorth(pctAt(r, i, f) / 100);', rope)  # the winner still hits $1M
+        self.assertIn("rescuedWorth(netWorth(pctAt(r, i, Math.min(f, start)) / 100)", rope)  # frozen as the pull starts
+        self.assertIn("cash(stepped(worthAt(r, i, f)))", rope)
+        self.assertIn("popAgeOf((t) => popKey(r, i, t), f)", rope)  # no 25 % pops on the way up the rope
+
     def test_layouts_show_dollars_and_years(self):
         self.assertIn("isCash(r) ? `${shownLabel(r, f)} BILLS`", read(f"{RACE_DIR}/Barbell.tsx"))
         pull = read(f"{RACE_DIR}/Pullup.tsx")
@@ -1056,7 +1096,14 @@ class StickmanFinanceTests(unittest.TestCase):
         self.assertIsNot(gen.RACE_UNSAFE["financial-promise"], gen.UNSAFE["financial-promise"])  # the voiced format keeps its own rule
 
     def test_history_starts_fresh(self):
-        self.assertEqual(json.loads(read("history/used-topics.json"))["used"], [])
+        # the finance history started empty on 2026-12-04 (the template's mindset entries were cleared); since then only the
+        # daily runs add to it, so every entry is a finance race from 2026-12-04 on, cast only from the finance trait library
+        used = json.loads(read("history/used-topics.json"))["used"]
+        names = {n for v in rs.TRAITS.values() for n in v} | {"???"}
+        for e in used:
+            self.assertIn(e.get("layout"), rs.LAYOUTS, e)
+            self.assertGreaterEqual(e.get("date", ""), "2026-12-04", e)
+            self.assertLessEqual(set(e["key"].split(":", 1)[1].split("|", 1)[0].split("+")), names, e)
 
     def test_no_youtube_upload_in_actions(self):
         for wf in (ROOT / ".github" / "workflows").glob("*.yml"):

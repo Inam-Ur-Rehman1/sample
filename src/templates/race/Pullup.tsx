@@ -11,7 +11,7 @@ import type { LayoutKit, Sfx } from "./kit";
 // Zone B framing: the bar at y 600 spans the column (posts at x 150 / 890), the racers hang from it (feet ~y 1080) and drop
 // to the floor at y 1176 when they let go. No floor labels (user, 2026-12-04): the names and live rep counters sit in the
 // Zone A scoreboard, in lane order, beside the live DAY. Underdog twist: the steady one starts with the fewest reps while
-// the others flash "TOO SLOW", then the time jumps carry it past them.
+// the others flash a money taunt ("PAYDAY!"), then the time jumps carry it past them.
 const BAR_Y = 600, SCALE = 1.22, XS = lanes(3, 250), POSTS = [150, 890];
 const RIG_Y = 440; // the lighting truss just inside Zone B (its lamps hang to y 498, above the counters)
 const PER_DAY: Record<string, number> = { steady: 20, burnout: 45, quitter: 8 };

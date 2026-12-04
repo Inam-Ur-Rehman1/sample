@@ -22,7 +22,10 @@ camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from 
   "$", 55 ladders $1–5K → $20–30K, pops every $1,000, live line "$24,000 BILLS"); pull-up = **YEAR 1 → 5 → 10 → 30** ("5 / 10 /
   30 YEARS LATER" cards, `events[].year`) with live net worth (the investor compounds +27 %/yr, starts last, wins late).
 - **Callouts / bubbles:** "BOUGHT A CAR", "INFLATION HIT", "BROKE AGAIN", "LIFESTYLE CREEP", "PAPER GAINS" (the false peak),
-  "OUT OF CASH"…; the pull-up winner says "COMPOUNDING" after the last jump.
+  "OUT OF CASH"…; the pull-up winner says "COMPOUNDING" after the last jump. The early leader taunts the underdog with
+  "EASY MONEY" / "PAYDAY!" / "CASH FLOW!" (`TAUNTS`, picked from the cast's names — no extra random draw, so a slot's cast and
+  beats are unchanged); the rope's rescued DAY 1 racer says "TEACH ME!" / "INVESTING NOW!" / "DEBT FREE!" and keeps its own
+  net worth (+25 % `RESCUE_BUMP` over the pull, `rescuedWorth` in `money.ts`) — only the winner reaches $1M (user, 2026-12-04).
 - **Props** (`PROPS` in `spec.ts`, drawn in `fx.tsx`): leaking red coins on SPENDER / IMPULSE / SHOPPING / LIFESTYLE (`LeakCoins`,
   pouring faster before the fail) · debt chain + iron ball on DEBT / LOANS / CREDIT CARD / BILLS (`DebtChain`) · glowing
   green-gold aura + sparkles on INVESTOR / COMPOUND / INDEX FUND / DIVIDENDS / ASSETS / REAL ESTATE (`GoldSparkle`) · crown +
@@ -232,7 +235,8 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
 3. **Signature props** (`PROPS`): gold crown on EGO / PRIDE (it tumbles off at the fail) · headband on DISCIPLINE / GRIT /
    CONSISTENCY · red aura + sparks + trembling limbs on OBSESSION / ANGER / OVERDRIVE (`rageOf`: 0.3 from frame 0, building
    to 1 before the burnout, 0 after). **Underdog twist** (`twist: "underdog"`, pull-up / rope / mountain / escape): the
-   winner starts last while a rival says "TOO SLOW" by 1.0 s, then overtakes. **`escape-chase`** layout (`Escape.tsx`).
+   winner starts last while a rival taunts it by 1.0 s (finance: "EASY MONEY" / "PAYDAY!" /
+   "CASH FLOW!" = `TAUNTS`; the mindset line was "TOO SLOW"), then overtakes. **`escape-chase`** layout (`Escape.tsx`).
 4. **Hook, audio, loop:** frame 0 mid-action with the bet / scoreboard and a **0.00 s synth hit** (`OPEN_HIT` deep-hit +
    the track's opening stab, no fade-in). Before every DAYS LATER jump the music drops out for **0.3 s** (`JUMP_GAP`) and
    slams back with a bass drop + boom, then a higher-energy layer (octave saw 8ths + open hats) per jump. The one-line prompt

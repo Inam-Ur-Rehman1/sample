@@ -37,7 +37,7 @@ export type RaceSpec = {
   music?: { seed?: number; track?: string }; // track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
   sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
-  twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
+  twist?: "underdog"; // the winner starts last while the others flash a money taunt ("EASY MONEY", "PAYDAY!", "CASH FLOW!"), then overtakes
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
