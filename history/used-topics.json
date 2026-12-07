@@ -19,6 +19,27 @@
       "date": "2026-12-04",
       "slot": "20261204-08",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:COMPOUND+HUSTLER+SAVER+SIDE HUSTLE+WINDFALL",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "HUSTLER",
+        "WINDFALL",
+        "COMPOUND",
+        "SAVER",
+        "SIDE HUSTLE"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-hustler-windfall-compound-20261207-04",
+      "date": "2026-12-07",
+      "slot": "20261207-04",
+      "source": "daily"
     }
   ]
 }
