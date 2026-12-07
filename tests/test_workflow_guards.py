@@ -172,9 +172,10 @@ class DriveDeliveryScriptTests(unittest.TestCase):
     def test_switch_to_15_minutes_keeps_pending_videos(self):
         """useFastDelivery only swaps the trigger: the render waiting right now is still delivered (setup would skip it)."""
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}
-        out = self.run_harness("fast", files, [self.artifact(1)])
-        self.assertEqual(out["triggers"], ["deliverDailyVideo every 15min"])
-        self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
+        for when in ("2026-12-03T13:45:00Z", "2020-01-01T00:00:00Z"):  # the harness clock is pinned: any date gives the same run
+            out = self.run_harness("fast", files, [self.artifact(1, when=when)])
+            self.assertEqual(out["triggers"], ["deliverDailyVideo every 15min"])
+            self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]], when)
 
     def test_a_slot_github_missed_is_started_once(self):
         """GitHub's cron never fired: the 15-minute check starts the slot's render itself — once, on main."""

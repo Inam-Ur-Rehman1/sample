@@ -31,7 +31,7 @@ Read the relevant note before building anything new. These are study notes; buil
 - Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = built as `escape-chase` (2026-12-04).
 - Race Creative Director upgrade (user, 2026-12-04, new videos only): head pills on moving races / Zone A scoreboard on
   stationary ones (no floor tags) · camera follow + 1.32× fail push-ins on moving races · crown / headband / red aura props
-  · underdog twist ("TOO SLOW") · 0.00 s synth hit · 0.3 s music drop + slam on time jumps · ≤ 1.0 s prompt, 18–26 s
+  · underdog twist (finance taunts "EASY MONEY" / "PAYDAY!" / "CASH FLOW!"; was "TOO SLOW") · 0.00 s synth hit · 0.3 s music drop + slam on time jumps · ≤ 1.0 s prompt, 18–26 s
   tight loop (no end fade). CLAUDE.md "Creative Director upgrade".
 - Race micro-drama (strain, Impact, HOW?! payoffs, rain → snow/embers → GoldenSpot, ≤ 5 px shake, 122–131 BPM): CLAUDE.md. Never re-render delivered / uploaded videos.
 - Race 9:16 eye-tracking layout (user, 2026-12-03): Zone A y 200–380 HUD (live line + 2–4 word bet, 20 px apart) · Zone B
