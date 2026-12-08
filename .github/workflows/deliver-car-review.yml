@@ -1,0 +1,36 @@
+name: Deliver the signed-off Car video (one-off)
+
+# Owner, 2026-12-08 (in chat to Claude Code): send the signed-off 66.0 s narrated Car video to the stickman-finance-studio
+# Drive folder. This re-packages the exact files Codex QA'd and the owner signed off — run 48048900266, artifact
+# 16163696215, head f1c85fc — as a "daily-video-…" artifact, which the Drive delivery Apps Script collects (licence line
+# commercial:starter, .json sidecar, .mp4). Nothing is rendered or voiced (no credits). Runs only on a push to this
+# one-off branch, never on main.
+on:
+  push:
+    branches: [deliver/car-review]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the signed-off review artifact (run 48048900266)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48048900266 --repo "${{ github.repository }}" -n status-trap-review -D review
+      - name: Package the delivery pair (.mp4 + .json + licence line)
+        run: |
+          mkdir out
+          cp review/output/status-trap-car.mp4 review/output/status-trap-car.json out/
+          grep -E '^status-trap-car commercial:' review/output/voice-licence.txt > out/voice-licence.txt
+          cat out/voice-licence.txt
+          python3 -c "import json;m=json.load(open('out/status-trap-car.json'));assert set(m)=={'title','description','tags','pinned_comment'} and len(m['tags'])==5;print(m['title'])"
+          sha256sum out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-video-status-trap-car
+          path: out/
+          retention-days: 7
