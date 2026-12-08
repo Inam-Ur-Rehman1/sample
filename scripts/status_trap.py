@@ -73,7 +73,7 @@ CAR = {
         (28.50, 34.20, "Then the next bill lands. Looking ahead and staying ahead are different things."),
         (35.20, 41.10, "Now it's the new car and the used car. Watch their hands, not the keys."),
         (42.00, 47.90, "The new car's reps get shorter. Another bill lands, and the bar goes down."),
-        (49.00, 54.70, "The used car is still lifting the stack it started with. Nothing flashy. Just another rep."),
+        (48.60, 54.70, "The used car is still lifting the stack it started with. Nothing flashy. Just another rep."),
         (55.10, 59.70, "That's the turn. The smallest show in the room is still moving."),
         (60.30, 64.90, "Used Car finishes. Which lane would you pick?"),
     ],
@@ -273,6 +273,7 @@ def voice_eleven(video, name):
         prev = old.get(cue)
         if prev and prev.get("text") == c["text"] and prev.get("tag") == tag and str(prev.get("licence", "")).startswith("commercial:") and dst.exists():
             print(f"  cue {cue}: reused take ({prev['seconds']:.2f} s / {window:.2f} s)")
+            clips[cue] = {**prev, "at": c["at"], "end": c["end"]}
             if prev["seconds"] > window + 0.02:
                 sys.exit(f"cue {cue}: the cached take runs {prev['seconds']:.2f} s, longer than its {window:.2f} s window. Nothing was rendered.")
             continue
