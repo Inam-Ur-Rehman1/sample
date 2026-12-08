@@ -1338,7 +1338,7 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         ins = [(x["at"], x["racer"], x["kind"]) for x in self.r["inserts"]]
         self.assertIn((27.0, 3, "stall"), ins)
         shorts = [x["at"] for x in self.r["inserts"] if x["kind"] == "short"]
-        self.assertEqual(shorts, [43.0, 45.3, 46.4])
+        self.assertEqual(shorts, [43.0, 44.95, 45.8])
         self.assertTrue(all(42.0 <= t <= 46.75 for t in shorts) and (44.0, 0, "plate") in ins and self.r["racers"][0]["out"] == 47.0)
         self.assertIn((43.6, 1, "rep"), ins)
         bb = read(f"{RACE_DIR}/Barbell.tsx")

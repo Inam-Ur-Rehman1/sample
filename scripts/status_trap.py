@@ -61,8 +61,8 @@ CAR = {
         {"at": 43.0, "racer": 0, "kind": "short"},  # "The new car's reps get shorter." — three partial reps, each shallower …
         {"at": 43.6, "racer": 1, "kind": "rep"},    # … while USED CAR does one steady full rep beside it
         {"at": 44.0, "racer": 0, "kind": "plate"},  # "Another bill lands, and the bar goes down."
-        {"at": 45.3, "racer": 0, "kind": "short"},
-        {"at": 46.4, "racer": 0, "kind": "short"},
+        {"at": 44.95, "racer": 0, "kind": "short"},  # starts after the 44.0 s bill has landed
+        {"at": 45.80, "racer": 0, "kind": "short"},  # last lockout before the 47 s fail push-in (Codex QA)
         {"at": 53.5, "racer": 1, "kind": "rep"},    # USED CAR: "Nothing flashy. Just another rep."
     ],
     "counter": {"from": 5000, "to": 30000, "unit": "$"},
