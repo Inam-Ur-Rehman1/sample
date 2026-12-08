@@ -226,8 +226,8 @@ export const rageOf = (r: RaceSpec, i: number, f: number) => {
 // the beat keeps driving between lines. The master (render-all.mjs) brings the whole mix to -14 LUFS.
 export const NARRATION = 1, DUCK = 0.3, DUCK_IN_S = 0.12, DUCK_OUT_S = 0.3;
 // long format: an SFX that lands in the first SFX_CLEAR_S of a spoken line (where the line names its racer: "Lease…",
-// "One Percent…") plays at SFX_CLEAR of its level, so the name stays clear over the impact (Codex QA, 2026-12-08)
-export const SFX_CLEAR = 0.4, SFX_CLEAR_S = 0.7;
+// "One Percent…") plays at SFX_CLEAR of its level (0.4 masked the end of "Lease" on d4cc133), so the name stays clear over the impact (Codex QA, 2026-12-08)
+export const SFX_CLEAR = 0.2, SFX_CLEAR_S = 0.7;
 export const sfxClear = (r: { format?: string; narration?: { at: number }[] }, tick: number) => {
   if (r.format !== "long") return 1;
   const t = tick / TICK;
