@@ -34,6 +34,22 @@ export const gripAt = (r: RaceSpec, i: number, f: number) => {
 };
 const strainAt = (r: RaceSpec, f: number) => clamp((kgAt(r, f) - (r.counter?.from ?? 60)) / ((r.counter?.to ?? 240) - (r.counter?.from ?? 60)));
 const plateAt = (r: RaceSpec, f: number) => 24 + 30 * strainAt(r, f); // the plates grow with the weight
+// Long format (Codex QA of b26e6e3, 2026-12-08): each bar keeps the stack it started with — only the bill plates that land on it
+// (FEE_GROW px each) make it heavier, so USED CAR visibly lifts its frame-0 load to the end while the hub's bills pile rises.
+// Daily videos keep the shared, growing plates.
+const baseLoad = (r: RaceSpec, f: number) => (r.format === "long" ? plateAt(r, 0) : plateAt(r, f));
+// a "rep" insert (long format): one full dip-and-press — the bar comes down to the chin and is pressed back to lockout over
+// REP_LEN ticks, finishing on the insert tick (the gold ring pulses at that lockout)
+export const REP_LEN = 30;
+export const repDip = (r: RaceSpec, i: number, f: number) => {
+  let d = 0;
+  for (const x of r.inserts ?? []) {
+    if (x.kind !== "rep" || x.racer !== i) continue;
+    const u = (f - (fr(x.at) - REP_LEN)) / REP_LEN;
+    if (u > 0 && u < 1) d = Math.max(d, 0.5 - 0.5 * Math.cos(2 * Math.PI * u));
+  }
+  return d;
+};
 // feet planted on the floor whatever the knees do
 const plant = (p: Pose): Pose => { const j = joints(p); return { ...p, y: p.y + GROUND - Math.max(j.lF.ft[1], j.lB.ft[1]) }; };
 
@@ -61,12 +77,13 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   const jx = Math.sin(f * 1.9 + i * 2.1) * trem;
   const win = racer.winner && f >= fr(r.finish) ? smooth((f - fr(r.finish)) / 10) : 0;
   const dip = openDip(i, f);
-  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip;
+  const rep = repDip(r, i, f);
+  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip + 0.45 * rep;
   let pose: Pose;
   if (after < 0) {
-    const arm = 158 - 16 * strain - 20 * pre + 18 * win - 34 * dip;
+    const arm = lerp(158 - 16 * strain - 20 * pre + 18 * win - 34 * dip, 60, rep), elbow = lerp(10 - 6 * win, 130, rep);
     pose = plant({ x: x0 + jx, y: standY(GROUND, SCALE), scale: SCALE, torso: Math.sin(f / 7 + i) * 2 * strain,
-      head: -6 + 10 * pre, armF: [arm, 10 - 6 * win], armB: [-arm, -10 + 6 * win], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
+      head: -6 + 10 * pre, armF: [arm, elbow], armB: [-arm, -elbow], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
   } else {
     const k = smooth(after / 16);
     pose = plant({ x: x0, y: standY(GROUND, SCALE), scale: SCALE, torso: lerp(0, 24, k), head: lerp(0, 26, k),
@@ -77,7 +94,7 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   let bar = { x: hands.x, y: hands.y, rot: (j.aF.h[1] - j.aB.h[1]) * 0.15 + Math.sin(f * 1.3 + i) * 5 * dip };
   if (after >= 0) {
     // the bar drops: gravity to the floor in 11 ticks, a small bounce, then it rests on its plates (slightly tilted)
-    const y0 = lifter(r, i, out - 1).bar.y, floor = GROUND - plateAt(r, out), t = Math.min(after, 11) / 11;
+    const y0 = lifter(r, i, out - 1).bar.y, floor = GROUND - baseLoad(r, out) - FEE_GROW * feesOf(r, i, out), t = Math.min(after, 11) / 11;
     const fall = y0 + (floor - y0) * t * t, bounce = after > 11 && after < 17 ? -Math.sin(((after - 11) / 6) * Math.PI) * 22 : 0;
     bar = { x: x0 + (after > 11 ? 12 : (after / 11) * 12), y: after >= 11 ? floor + bounce : fall, rot: lerp(0, i % 2 ? 6 : -6, clamp(after / 11)) };
   }
@@ -105,7 +122,7 @@ const dropping = (r: RaceSpec, i: number, f: number) => (r.inserts ?? []).filter
 
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick();
-  const plate = plateAt(r, f), fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
+  const plate = baseLoad(r, f), fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
   const lifts = r.racers.map((_, i) => lifter(r, i, f));
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   return (

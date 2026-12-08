@@ -1313,6 +1313,23 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         self.assertIn("at={long ? promptAt - PROMPT_LEAD : promptAt}", studio)
         self.assertIn("mask > 0 &&", studio)
 
+    def test_codex_qa_used_car_keeps_its_stack_and_does_a_full_rep(self):
+        # Codex QA of b26e6e3: the 49–54.7 s cue says USED CAR still lifts the stack it started with and does another rep —
+        # in the long format a bar only gets heavier from the bill plates that land on it, and the rep insert is a full dip-and-press
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn('const baseLoad = (r: RaceSpec, f: number) => (r.format === "long" ? plateAt(r, 0) : plateAt(r, f));', bb)
+        self.assertIn("const plate = baseLoad(r, f),", bb)  # every bar on screen
+        self.assertIn("floor = GROUND - baseLoad(r, out) - FEE_GROW * feesOf(r, i, out),", bb)  # a dropped bar rests on its own plates
+        self.assertIn("export const REP_LEN = 30;", bb)
+        self.assertIn("0.5 - 0.5 * Math.cos(2 * Math.PI * u)", bb)  # down to the chin and back up, ending on the insert tick
+        self.assertIn("lerp(10 - 6 * win, 130, rep)", bb)  # the elbows bend, hands stay on the bar
+        used = [x for x in self.r["inserts"] if x["racer"] == 1]
+        self.assertEqual([(x["at"], x["kind"]) for x in used], [(53.5, "rep")])  # USED CAR gets no bill plate, one clean rep
+        # the rep's 1 s cycle (52.5–53.5 s) lies inside the cue that announces it and clear of every fail and the finish
+        cue = next(c for c in self.r["narration"] if c["at"] <= 53.0 <= c["end"])
+        self.assertIn("rep", cue["text"])
+        self.assertTrue(all(abs(x.get("out", 99) - 53.0) > 4 for x in self.r["racers"]) and self.r["finish"] - 53.5 >= 4)
+
     def test_music_ducks_under_every_spoken_line(self):
         got = node("spec.ts", "const c = [{ at: 1, end: 3 }]; const fps = 60;"
                                      " return { before: m.duckAt(c, 0, fps), ramp: m.duckAt(c, Math.round(0.94 * fps), fps), mid: m.duckAt(c, 2 * fps, fps),"

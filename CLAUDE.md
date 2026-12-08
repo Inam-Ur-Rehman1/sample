@@ -80,7 +80,8 @@ after QA passes, outside the :00–:25 render windows).
   (`LEAD_GRIP` 98 %, `LEAD_POW` 4 in `spec.ts`) and crosses below the steady winner at the reversal (≈ 37 s); every fail
   close-up masks the scene below y 1280 (`CAPTION_MASK_TOP`, 20 px above the callout band) through the callout's hold
   (`captionMask`); the HUD clears and the prompt pops in `PROMPT_LEAD` (0.2 s) before `prompt_at`, so the line reads alone
-  for the whole 0.9 s hold (`hudHide`).
+  for the whole 0.9 s hold (`hudHide`). Each long-format bar keeps its frame-0 load and grows only by the bill plates that land on it
+  (`baseLoad` in `Barbell.tsx`), and a `rep` insert is one full dip-and-press (`repDip`, `REP_LEN` 1 s, ending on the insert).
 - **Mix:** the music ducks to `DUCK` 0.3 under every line (`duckAt` in `spec.ts`, 0.12 s in / 0.3 s out); the master stays
   -14 LUFS. `render-all.mjs` masters in a measure-and-retry loop (all videos): 0.5 s lookahead pad before loudnorm +
   the -4 dBFS limiter, then ebur128 on the finished AAC; while it is outside -14 ± 0.5 LUFS or above -1.2 dBFS true peak it
