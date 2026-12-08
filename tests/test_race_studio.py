@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1359,12 +1360,39 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         src = (ROOT / "scripts" / "status_trap.py").read_text(encoding="utf-8")
         self.assertIn("'mock:placeholder' if voice == 'mock'", src)  # never commercial: → the Drive delivery refuses it
         self.assertIn("needs the owner's go-ahead", src)  # no ElevenLabs spend from this script
-        for wf in (ROOT / ".github" / "workflows").glob("status-trap*.yml"):
-            text = wf.read_text(encoding="utf-8")
+        wfs = {wf.name: wf.read_text(encoding="utf-8") for wf in (ROOT / ".github" / "workflows").glob("status-trap*.yml")}
+        self.assertEqual(sorted(wfs), ["status-trap-fixture.yml", "status-trap-review.yml"])
+        for name, text in wfs.items():
             names = re.findall(r"^\s+name: (\S+)$", text, re.M)
-            self.assertIn("status-trap-fixture", names)
             self.assertFalse([n for n in names if n.startswith("daily-video")])  # never the artifact the Drive delivery collects
-            self.assertNotIn("ELEVENLABS_API_KEY", text)
+        self.assertIn("status-trap-fixture", re.findall(r"^\s+name: (\S+)$", wfs["status-trap-fixture.yml"], re.M))
+        self.assertNotIn("ELEVENLABS_API_KEY", wfs["status-trap-fixture.yml"])  # the PR fixture stays mock-voiced
+
+    def test_real_voice_review_spends_credits_only_on_the_owner_approval(self):
+        text = read(".github/workflows/status-trap-review.yml")
+        on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]
+        self.assertIn("types: [labeled]", on)
+        self.assertNotIn("push", on)
+        self.assertNotIn("schedule", on)
+        self.assertIn("github.event.label.name == 'car-voice-review'", text)
+        steps = text.split("      - name: ")
+        with_key = [x for x in steps if "ELEVENLABS_API_KEY" in x]
+        self.assertEqual(len(with_key), 1)
+        self.assertIn("status_trap.py voice --eleven", with_key[0])
+        self.assertIn("name: status-trap-review", text)
+        self.assertIn("actions/cache/save@v4", text)  # paid takes are kept even when a later step fails
+        self.assertTrue(st.approved("car", {st.APPROVAL_ENV: "car"}))
+        self.assertFalse(st.approved("car", {}))
+        self.assertFalse(st.approved("car", {st.APPROVAL_ENV: "phone"}))
+        with mock.patch.dict(os.environ, {st.APPROVAL_ENV: ""}), mock.patch.object(st, "_voice_mod") as gv:
+            with self.assertRaises(SystemExit) as e:
+                st.voice_eleven(self.video, "car")
+        gv.assert_not_called()  # no approval → no API module, no request
+        self.assertIn("Nothing was voiced", str(e.exception.code))
+        order = st.voice_order(self.r["narration"])
+        rate = lambda k: len(self.r["narration"][k]["text"].split()) / (self.r["narration"][k]["end"] - self.r["narration"][k]["at"])
+        self.assertEqual(rate(order[0]), max(rate(k) for k in order))  # the densest cue is voiced (and checked) first
+        self.assertEqual(sorted(order), list(range(len(self.r["narration"]))))
 
 
 if __name__ == "__main__":

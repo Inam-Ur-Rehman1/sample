@@ -14,7 +14,10 @@ Nothing here touches history/used-topics.json, the 4-hour runs, Google Drive or 
 The mock voice is a speech-shaped placeholder (a voiced buzz through moving formants, one syllable train per word) that
 fills each cue window, so cue timing, ducking and the final loudness can be proven without spending ElevenLabs credits.
 Its licence line is "mock:placeholder" — never "commercial:" — so the Drive delivery can never take a mock-voiced file.
-Voicing the real lines (voice "eleven") needs the owner's go-ahead for credits.
+Voicing the real lines (voice "eleven") needs the owner's go-ahead for credits: `voice --eleven` runs only when
+STATUS_TRAP_VOICE_APPROVED names the scenario (set by the owner-approved review workflow, status-trap-review.yml), checks the
+paid plan, voices the densest cue first (so a read that can't fit its window is caught after one take), reuses every take
+whose text / voice / model / settings are unchanged, never speeds a read up, and stops before rendering if a take overruns.
 """
 import argparse
 import importlib.util
@@ -212,6 +215,91 @@ def voice_mock(video):
     return 0
 
 
+# ── the real voice (owner-approved review cut only) ─────────────────────────────────────────────────────────────────
+VOICE_PAD_IN = 0.02  # lead-in kept before the first word: cue 1 at 0.25 s → the first word lands at ≈ 0.27 s (gate: 0.20–0.30 s)
+APPROVAL_ENV = "STATUS_TRAP_VOICE_APPROVED"
+
+
+def _voice_mod():
+    spec = importlib.util.spec_from_file_location("gv", ROOT / "scripts" / "generate-voice.py")
+    gv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gv)
+    return gv
+
+
+def approved(name, env=None):
+    """True only when the review workflow's approval names this scenario (e.g. "car")."""
+    env = __import__("os").environ if env is None else env
+    return name in [x.strip().lower() for x in str(env.get(APPROVAL_ENV, "")).split(",") if x.strip()]
+
+
+def voice_order(narration):
+    """Cue indices, densest (words per second of window) first: an overrun shows up after the fewest paid takes."""
+    rate = lambda k: len(narration[k]["text"].split()) / (narration[k]["end"] - narration[k]["at"])  # noqa: E731
+    return sorted(range(len(narration)), key=lambda k: (-rate(k), k))
+
+
+def voice_eleven(video, name):
+    """Voices every cue with ElevenLabs (paid plan verified first), reusing unchanged takes from the manifest; trims only
+    dead air (VOICE_PAD_IN before the first word), applies the studio finish and stops if a take runs past its cue window."""
+    import os
+    if not approved(name):
+        sys.exit(f"voice --eleven spends ElevenLabs credits and needs the owner's go-ahead: it runs only with {APPROVAL_ENV}={name} "
+                 "(set by the owner-approved review workflow). Nothing was voiced.")
+    key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not key:
+        sys.exit("ELEVENLABS_API_KEY is not set — the review workflow passes it from GitHub Secrets. Nothing was voiced.")
+    gv = _voice_mod()
+    import voice_align as va
+    licence, note = gv.check_licence(key)  # stops on a free plan / inactive subscription / unreadable plan
+    sc = SCENARIOS[name]
+    voice_id = sc.get("voice_id") or os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or gv.ELEVEN_DEFAULT
+    vname, model, mname = gv.describe(voice_id, os.environ.get("ELEVENLABS_MODEL_ID", "").strip() or gv.ELEVEN_MODEL, key)
+    settings = gv.eleven_settings(model)
+    tag = f"eleven|{voice_id}|{model}|{json.dumps(settings, sort_keys=True)}|{va.STUDIO_VERSION}|pad{VOICE_PAD_IN}"
+    print(f"voice: {vname} ({voice_id}) · {mname} · {settings} · {note}")
+    folder = ROOT / "public" / "voiceovers" / video["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    mpath = folder / "manifest.json"
+    old = {c["cue"]: c for c in json.loads(mpath.read_text(encoding="utf-8")).get("clips", [])} if mpath.exists() else {}
+    narr, clips, spent = video["race"]["narration"], dict(old), 0
+
+    def save():
+        mpath.write_text(json.dumps({"video": video["id"], "clips": [clips[k] for k in sorted(clips)]}, indent=2) + "\n", encoding="utf-8")
+
+    for k in voice_order(narr):
+        c, cue = narr[k], k + 1
+        dst, window = ROOT / "public" / c["file"], round(c["end"] - c["at"], 3)
+        prev = old.get(cue)
+        if prev and prev.get("text") == c["text"] and prev.get("tag") == tag and str(prev.get("licence", "")).startswith("commercial:") and dst.exists():
+            print(f"  cue {cue}: reused take ({prev['seconds']:.2f} s / {window:.2f} s)")
+            if prev["seconds"] > window + 0.02:
+                sys.exit(f"cue {cue}: the cached take runs {prev['seconds']:.2f} s, longer than its {window:.2f} s window. Nothing was rendered.")
+            continue
+        raw = folder / f"{cue:02d}.raw.mp3"
+        gv.eleven_synth(c["text"], voice_id, model, str(raw), key)
+        spent += len(c["text"])
+        dur, starts = va.trim_and_time(str(raw), str(dst), c["text"], pad_in=VOICE_PAD_IN)
+        raw.unlink()
+        clips[cue] = {"cue": cue, "file": c["file"], "at": c["at"], "end": c["end"], "seconds": dur, "text": c["text"],
+                      "first_word_s": round(c["at"] + (starts[0] if starts else VOICE_PAD_IN), 3), "voice": vname,
+                      "tag": tag, "licence": licence}
+        save()
+        print(f"  cue {cue}: voiced {dur:.2f} s / {window:.2f} s window ({len(c['text'].split())} words)")
+        if dur > window + 0.02:  # the read is never sped up: the line needs fewer words — stop before spending more
+            sys.exit(f"cue {cue} runs {dur:.2f} s, longer than its {window:.2f} s window: the line needs fewer words (a script change "
+                     f"for Codex) or a quicker narrator, never a faster read. {spent} characters sent this run; voiced takes are "
+                     "cached for reuse; nothing was rendered.")
+    clips = {k: v for k, v in clips.items() if k <= len(narr)}
+    save()
+    (ROOT / "output").mkdir(exist_ok=True)
+    (ROOT / "output" / "voice-licence.txt").write_text(
+        "# Owner-approved review cut (status-trap) — a workflow artifact for QA, never a daily-video-N delivery.\n"
+        f"{video['id']} {licence}\n", encoding="utf-8")
+    print(f"real voice: {len(narr)} cues ({spent} characters sent to ElevenLabs this run; the rest reused) · {vname} · {licence}")
+    return 0
+
+
 # ── verify the rendered fixture ──────────────────────────────────────────────────────────────────────────────────────
 def probe(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)], capture_output=True, text=True, check=True)
@@ -283,6 +371,15 @@ def verify(mp4):
                 fails.append(f"cue {k + 1}: clip {c['file']} missing")
             elif got > c["end"] - c["at"] + 0.08:
                 fails.append(f"cue {k + 1}: clip runs {got:.2f} s, longer than its {c['end'] - c['at']:.2f} s window")
+        if video["voice"] == "eleven":  # the real voice: every take licensed, the first word at 0.20–0.30 s
+            man = ROOT / "public" / "voiceovers" / video["id"] / "manifest.json"
+            clips = json.loads(man.read_text(encoding="utf-8")).get("clips", []) if man.exists() else []
+            if len(clips) != len(r["narration"]) or not all(str(x.get("licence", "")).startswith("commercial:") for x in clips):
+                fails.append("real voice: not every cue has a commercially licensed take")
+            fw = clips[0].get("first_word_s") if clips else None
+            cues.append({"first_word_s": fw, "narrator": clips[0].get("voice") if clips else None})
+            if fw is None or not 0.2 <= fw <= 0.3:
+                fails.append(f"first word at {fw} s (want 0.20–0.30 s)")
         tail, _ = loudness(mp4, r["prompt_at"], r["seconds"] - r["prompt_at"] - 0.05)
         cues.append({"prompt_window_lufs": tail})
     got = [(name, still(mp4, t, name)) for t, name in stills_plan(r)]
@@ -310,11 +407,15 @@ if __name__ == "__main__":
     ap.add_argument("step", choices=["plan", "voice", "verify"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--mock", action="store_true", help="voice: placeholder clips (no API call, no credits)")
+    ap.add_argument("--eleven", action="store_true", help="plan / voice: the real ElevenLabs voice (owner-approved review cut only)")
     a = ap.parse_args()
     if a.step == "plan":
-        sys.exit(plan(a.arg or "car"))
+        sys.exit(plan(a.arg or "car", "eleven" if a.eleven else "mock"))
     if a.step == "voice":
+        planned = json.loads((OUT / "plan.json").read_text(encoding="utf-8"))
+        if a.eleven:
+            sys.exit(voice_eleven(planned, next(k for k, sc in SCENARIOS.items() if sc["id"] == planned["id"])))
         if not a.mock:
-            sys.exit("Only --mock is wired: voicing the real lines spends ElevenLabs credits and needs the owner's go-ahead.")
-        sys.exit(voice_mock(json.loads((OUT / "plan.json").read_text(encoding="utf-8"))))
+            sys.exit("Pick --mock (placeholder, no credits) or --eleven (real voice: spends ElevenLabs credits and needs the owner's go-ahead).")
+        sys.exit(voice_mock(planned))
     sys.exit(verify(a.arg))
