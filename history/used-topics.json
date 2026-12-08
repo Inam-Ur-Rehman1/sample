@@ -141,6 +141,26 @@
       "date": "2026-12-08",
       "slot": "20261208-00",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:1%+CREDIT CARD+OVERTIME+WINDFALL|sand",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "1%",
+        "CREDIT CARD",
+        "OVERTIME",
+        "WINDFALL"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "crimson",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-1-credit-card-overtime-20261208-04",
+      "date": "2026-12-08",
+      "slot": "20261208-04",
+      "source": "daily"
     }
   ]
 }
