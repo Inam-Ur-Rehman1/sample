@@ -583,7 +583,7 @@ class RaceCompositionTests(unittest.TestCase):
             self.assertNotRegex(txt.upper(), r"FOLLOW\s+FOR\s+MORE", f.name)
             self.assertNotIn("EndCard", txt, f.name)
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
-        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} />", studio)
+        self.assertIn("<EndPrompt text={r.end_prompt} at={long ? promptAt - PROMPT_LEAD : promptAt} />", studio)  # daily: at prompt_at
         self.assertNotRegex(read(f"{RACE_DIR}/fx.tsx").split("export const EndPrompt", 1)[1].split("};", 1)[0], r"until|f >")
 
     def test_frame_0_shows_the_bet_competitors_and_live_counters(self):
@@ -830,7 +830,8 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         self.assertIn("packSfx(r,", studio)
         render = read("scripts/render-all.mjs")
         self.assertIn("alimiter=limit=${limit.toFixed(3)}", render)  # AAC peaks stay ≤ -1 dBFS …
-        self.assertIn("let limit = 0.63;", render)  # … from a -4 dBFS ceiling, lowered only if the true peak still overshoots
+        self.assertIn("let set = { limit: 0.63, gain: 0 }", render)  # … from a -4 dBFS ceiling, re-mastered while loudness or peak is off
+        self.assertIn("inSpec(m)", render)
         self.assertIn("atrim=start=${PAD_S}", render)  # the lookahead pad is trimmed off again
         script = read("scripts/generate-elevenlabs-music.py")
         for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
@@ -1268,6 +1269,49 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         self.assertTrue(any("without a twist" in m for m in rs.check(flat, [], gen.race_safety_failures)["structure"]))
         # plan_resets keeps its 4 gap-filling passes for the daily videos
         self.assertIn("def plan_resets(r, lead, seed=(), rounds=4):", (ROOT / "scripts" / "race_studio.py").read_text(encoding="utf-8"))
+
+    def test_codex_qa_opening_lead_crosses_over_at_the_reversal(self):
+        # Codex QA (2026-12-08): the opening line says the newest car leads — the board has to agree at 0.25 s and 6.75 s,
+        # then cross over to USED CAR at the reversal (35.2–42 s), before NEW CAR racks at 47 s
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30;"
+                   " const grip = (i, s) => { const x = r.racers[i];"
+                   "   if (x.out === undefined) return 90 - 52 * Math.pow(Math.min(1, s / r.finish), 1.2);"
+                   "   const lead = m.isLongLead(r, i), g0 = lead ? m.LEAD_GRIP : [88, 82, 85, 79][i % 4];"
+                   "   return s >= x.out ? 0 : g0 * (1 - Math.pow(Math.min(1, s / x.out), lead ? m.LEAD_POW : 1.6)); };"
+                   " let cross = null; for (let s = 0; s < 47; s += 0.05) if (cross === null && grip(1, s) > grip(0, s)) cross = s;"
+                   " return { a: [grip(0, 0.25), grip(1, 0.25)], b: [grip(0, 6.75), grip(1, 6.75)], cross,"
+                   "   others: [0.25, 6.75].map((s) => Math.max(grip(2, s), grip(3, s))), lead: r.racers.map((_, i) => m.isLongLead(r, i)) };")
+        self.assertEqual(got["lead"], [True, False, False, False])
+        for new, used in (got["a"], got["b"]):
+            self.assertGreaterEqual(new - used, 5)  # a readable lead (whole % on the board)
+        self.assertTrue(all(o < 98 - 5 for o in got["others"]))
+        self.assertTrue(35.2 <= got["cross"] <= 42.0, got["cross"])
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("lead ? LEAD_GRIP : [88, 82, 85, 79][i % 4]", bb)
+        self.assertIn("lead ? LEAD_POW : 1.6", bb)
+        daily, _, _ = sample("barbell-elimination")  # the daily board is unchanged
+        self.assertFalse(node("spec.ts", f"const r = {json.dumps(daily['race'])}; return r.racers.some((_, i) => m.isLongLead(r, i));"))
+
+    def test_codex_qa_caption_mask_and_clean_prompt_hold(self):
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30, p = Math.round(r.prompt_at * T);"
+                   " const mask = (s) => m.captionMask(r, s * T);"
+                   " return { fails: [15, 31, 47].map((o) => [mask(o - 0.2), mask(o + 0.07), mask(o + 0.6), mask(o + 1.2)]),"
+                   "   quiet: [mask(5), mask(24), mask(40), mask(58), mask(65.5)],"
+                   "   hud: [m.hudHide(true, p - m.PROMPT_LEAD - m.HUD_FADE, p), m.hudHide(true, p - m.PROMPT_LEAD, p), m.hudHide(true, p, p)],"
+                   "   daily: [m.hudHide(false, p, p), m.hudHide(false, p + 4, p), m.captionMask({ ...r, format: undefined }, 15.07 * T)],"
+                   "   top: m.CAPTION_MASK_TOP, lead: m.PROMPT_LEAD };")
+        for k in got["fails"]:  # solid from just before the callout's entrance through its hold
+            self.assertTrue(all(v == 1 for v in k), k)
+        self.assertEqual(got["quiet"], [0, 0, 0, 0, 0])  # no mask outside the fail beats
+        self.assertEqual(got["top"], 1280)  # 20 px above the Zone C callout band (y 1300)
+        self.assertEqual(got["hud"], [0, 1, 1])  # the HUD is gone before the prompt pops in …
+        self.assertLessEqual(got["lead"], 6)  # … ≤ 0.2 s ahead of prompt_at, so the line reads alone from prompt_at to the end
+        self.assertEqual(got["daily"], [0, 1, 0])  # daily videos keep their old ending and have no mask
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("at={long ? promptAt - PROMPT_LEAD : promptAt}", studio)
+        self.assertIn("mask > 0 &&", studio)
 
     def test_music_ducks_under_every_spoken_line(self):
         got = node("spec.ts", "const c = [{ at: 1, end: 3 }]; const fps = 60;"

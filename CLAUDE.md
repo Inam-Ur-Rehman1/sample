@@ -76,8 +76,15 @@ after QA passes, outside the :00–:25 render windows).
 - **Spec fields:** `format: "long"`, `narration: [{at, end, text, file}]` (clips in `public/`), `inserts: [{at, racer, kind}]`
   — `plate` drops a crimson bill plate onto that lifter's bar (the plates stay bigger, a clank + small shake), `rep` pulses a
   gold ring on a clean rep. NEW CAR carries a swinging car key (`carkey` prop).
+- **Codex QA fixes (2026-12-08, long format only — daily videos unchanged):** the surge racer (NEW CAR) leads the board from frame 0
+  (`LEAD_GRIP` 98 %, `LEAD_POW` 4 in `spec.ts`) and crosses below the steady winner at the reversal (≈ 37 s); every fail
+  close-up masks the scene below y 1280 (`CAPTION_MASK_TOP`, 20 px above the callout band) through the callout's hold
+  (`captionMask`); the HUD clears and the prompt pops in `PROMPT_LEAD` (0.2 s) before `prompt_at`, so the line reads alone
+  for the whole 0.9 s hold (`hudHide`).
 - **Mix:** the music ducks to `DUCK` 0.3 under every line (`duckAt` in `spec.ts`, 0.12 s in / 0.3 s out); the master stays
-  -14 LUFS. Long fixtures use the procedural synth (the cached ElevenLabs tracks are 30 s).
+  -14 LUFS. `render-all.mjs` masters in a measure-and-retry loop (all videos): 0.5 s lookahead pad before loudnorm +
+  the -4 dBFS limiter, then ebur128 on the finished AAC; while it is outside -14 ± 0.5 LUFS or above -1.2 dBFS true peak it
+  re-masters with the gain corrected and the ceiling lowered (≤ 4 passes), so loudness and peak pass in the same encode. Long fixtures use the procedural synth (the cached ElevenLabs tracks are 30 s).
 - **Voice:** `voice --mock` writes a speech-shaped placeholder per cue (no API, no credits; licence `mock:placeholder`, which
   the Drive delivery refuses). Voicing the real lines with ElevenLabs spends credits — ask the owner first.
 

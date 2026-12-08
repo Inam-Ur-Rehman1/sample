@@ -2,7 +2,7 @@ import React from "react";
 import { joints, standY, type Pose } from "../viral/rig";
 import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
 import { cash } from "./money";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
+import { ACCENTS, LEAD_GRIP, LEAD_POW, STAGE_MID, TICK, isLongLead, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -27,8 +27,10 @@ const shownLabel = (r: RaceSpec, f: number, compact = false) => (isCash(r) ? cas
 export const gripAt = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], t = f / TICK;
   if (x.out === undefined) return 90 - 52 * Math.pow(clamp(t / r.finish), 1.2);
-  const g0 = [88, 82, 85, 79][i % 4];
-  return t >= x.out ? 0 : g0 * (1 - Math.pow(clamp(t / x.out), 1.6));
+  // long format (Codex QA, 2026-12-08): the status-reward surge (NEW CAR) genuinely leads — 98 % from frame 0, holding until
+  // the recurring bills bite, so the board crosses over to the steady winner at the reversal (≈ 37 s of the 66 s Car fixture)
+  const lead = isLongLead(r, i), g0 = lead ? LEAD_GRIP : [88, 82, 85, 79][i % 4];
+  return t >= x.out ? 0 : g0 * (1 - Math.pow(clamp(t / x.out), lead ? LEAD_POW : 1.6));
 };
 const strainAt = (r: RaceSpec, f: number) => clamp((kgAt(r, f) - (r.counter?.from ?? 60)) / ((r.counter?.to ?? 240) - (r.counter?.from ?? 60)));
 const plateAt = (r: RaceSpec, f: number) => 24 + 30 * strainAt(r, f); // the plates grow with the weight

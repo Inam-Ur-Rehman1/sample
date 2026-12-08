@@ -231,3 +231,27 @@ export const duckAt = (cues: { at: number; end: number }[] | undefined, frame: n
   return 1 - (1 - DUCK) * k;
 };
 export const impactsOf = (r: RaceSpec) => [...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)), ...(r.events ?? []).map((e) => fr(e.at))];
+
+// Long format (Codex QA of the Car fixture, 2026-12-08) — the daily videos are unchanged:
+// · the ending: the HUD clears PROMPT_LEAD ticks before prompt_at and the prompt pops in on that tick, so from prompt_at to the
+//   last frame (0.9 s) the line reads alone, with no outgoing scoreboard behind it;
+// · each fail close-up masks the magnified legs / props under Zone C (solid from CAPTION_MASK_TOP, 20 px above the callout
+//   band at y 1300, a soft 40 px edge above it) from the push-in through the callout's hold.
+export const PROMPT_LEAD = 6, HUD_FADE = 5, CAPTION_MASK_TOP = 1280;
+export const hudHide = (long: boolean, f: number, promptAt: number) =>
+  long ? clamp((f - (promptAt - PROMPT_LEAD - HUD_FADE)) / HUD_FADE) : clamp((f - promptAt) / 4);
+export const captionMask = (r: { format?: string; racers: { out?: number; callout?: string }[] }, f: number) => {
+  if (r.format !== "long") return 0;
+  let k = 0;
+  for (const x of r.racers) {
+    if (x.out === undefined || !x.callout) continue;
+    const t = fr(x.out), end = t + 2 + 34 + 6; // the Callout: at out + 2, held 34 ticks, out over 6
+    k = Math.max(k, Math.min(clamp((f - (t - KEY.close - 6)) / 6), clamp((end + 6 - f) / 6)));
+  }
+  return k;
+};
+
+// long format: the status-reward surge (NEW CAR in the Car fixture) genuinely leads the barbell board — LEAD_GRIP % from frame 0,
+// holding (power LEAD_POW) until the recurring bills bite, so the board crosses over to the steady winner at the reversal
+export const LEAD_GRIP = 98, LEAD_POW = 4;
+export const isLongLead = (r: RaceSpec, i: number) => r.format === "long" && r.racers[i].role === "surge" && r.racers[i].out !== undefined;
