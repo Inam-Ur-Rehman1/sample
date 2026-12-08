@@ -3,7 +3,7 @@ import { joints, standY, type Pose } from "../viral/rig";
 import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
 import { cash } from "./money";
 import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
-import { GROUND, lanes, mute } from "./zones";
+import { GROUND, OFF_WHITE, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // barbell-elimination: 4 colour-coded lifters hold a barbell overhead while the weight ticks 60 KG → 240 KG; each one
@@ -82,17 +82,24 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   return { pose, bar, after, pre, win };
 };
 
-const Bar: React.FC<{ x: number; y: number; rot: number; plate: number }> = ({ x, y, rot, plate }) => (
+// `fees` = bill plates that landed on this bar (long format inserts): each makes the plates bigger and the inner one crimson
+const Bar: React.FC<{ x: number; y: number; rot: number; plate: number; fees?: number }> = ({ x, y, rot, plate, fees = 0 }) => (
   <g transform={`rotate(${rot} ${x} ${y})`}>
     <rect x={x - BAR_HALF - 20} y={y - 6} width={(BAR_HALF + 20) * 2} height={12} rx={5} fill="#d3d6dc" stroke="#3b3f45" strokeWidth={2} />
     {[-1, 1].map((s) => (
       <g key={s}>
-        <rect x={x + s * (BAR_HALF - 4) - 10} y={y - plate} width={20} height={plate * 2} rx={5} fill="#25272c" stroke="#9aa0a9" strokeWidth={2.5} />
+        <rect x={x + s * (BAR_HALF - 4) - 10} y={y - plate} width={20} height={plate * 2} rx={5} fill={fees > 0 ? "#5b1414" : "#25272c"} stroke={fees > 0 ? `rgb(${ACCENTS.crimson})` : "#9aa0a9"} strokeWidth={2.5} />
         <rect x={x + s * (BAR_HALF + 11) - 7} y={y - plate * 0.72} width={14} height={plate * 1.44} rx={3} fill="#33363c" stroke="#767b84" strokeWidth={2} />
+        {fees > 0 && plate > 30 && <text x={x + s * (BAR_HALF - 4)} y={y + 7} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={18} fill={OFF_WHITE}>$</text>}
       </g>
     ))}
   </g>
 );
+// long format (status-trap, 2026-12-08): a bill plate drops onto lifter i's bar at each "plate" insert — 10 ticks from above, then
+// it stays (the plates grow by FEE_GROW px each); a "rep" insert pulses a gold ring on the bar. Daily videos have no inserts.
+const FEE_DROP = 10, FEE_GROW = 7;
+const feesOf = (r: RaceSpec, i: number, f: number) => (r.inserts ?? []).filter((x) => x.kind === "plate" && x.racer === i && f >= fr(x.at)).length;
+const dropping = (r: RaceSpec, i: number, f: number) => (r.inserts ?? []).filter((x) => x.kind === "plate" && x.racer === i && f >= fr(x.at) - FEE_DROP && f < fr(x.at));
 
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick();
@@ -127,10 +134,19 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const L = lifts[i], out = L.after >= 0;
         return (
           <g key={i}>
-            {out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
+            {out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate + FEE_GROW * feesOf(r, i, fr(x.out!))} fees={feesOf(r, i, fr(x.out!))} />}
             <Racer pose={L.pose} color={colorOf(x)} mystery={x.mystery} focus={accentOf(i)} groundY={GROUND} glow={out ? (fo.i === i ? 0.6 : 0) : 0.8 + 0.6 * L.win}
               dim={out ? lerp(1, 0.55, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? L.after : -1} />
-            {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
+            {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate + FEE_GROW * feesOf(r, i, f)} fees={feesOf(r, i, f)} />}
+            {!out && dropping(r, i, f).map((d, k) => {
+              const u = clamp((f - (fr(d.at) - FEE_DROP)) / FEE_DROP), yy = L.bar.y - 300 * (1 - u * u);
+              return [-1, 1].map((s) => <rect key={`${k}${s}`} x={L.bar.x + s * (BAR_HALF - 4) - 11} y={yy - plate - FEE_GROW} width={22} height={(plate + FEE_GROW) * 2} rx={5}
+                fill="#5b1414" stroke={`rgb(${ACCENTS.crimson})`} strokeWidth={3} opacity={0.4 + 0.6 * u} />);
+            })}
+            {(r.inserts ?? []).filter((d) => d.racer === i && d.kind === "plate").map((d, k) => <Impact key={`fee${k}`} x={L.bar.x} y={L.bar.y} at={fr(d.at)} size={0.45} />)}
+            {(r.inserts ?? []).filter((d) => d.racer === i && d.kind === "rep" && f >= fr(d.at) && f < fr(d.at) + 24).map((d, k) => (
+              <circle key={`rep${k}`} cx={L.bar.x} cy={L.bar.y} r={lerp(40, 150, easeOut((f - fr(d.at)) / 18))} fill="none" stroke={rgba(ACCENTS.gold, 0.85)} strokeWidth={5} opacity={1 - clamp((f - fr(d.at)) / 24)} />
+            ))}
             {out && <Impact x={XS[i]} y={lifter(r, i, fr(x.out!) - 1).bar.y} at={fr(x.out!)} size={1.05} />}
             {out && <Smoke x={XS[i]} y={GROUND - 10} at={fr(x.out!) + 11} seed={i + 3} scale={1.25} />}
           </g>
@@ -174,7 +190,8 @@ export const barbell: LayoutKit = {
     };
   },
   // the opening catch (one jolt as the drop ripples through), then for each fail the snap and the bar hitting the floor
-  impacts: (r) => [openCatchTick(1), ...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11])],
+  impacts: (r) => [openCatchTick(1), ...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11]),
+    ...(r.inserts ?? []).filter((d) => d.kind === "plate").map((d) => fr(d.at))],
   sfx: (r) => {
     const out: Sfx[] = [];
     let last = shownKg(r, 0);
@@ -185,6 +202,9 @@ export const barbell: LayoutKit = {
       out.push({ name: "air-whoosh", at: t - 34, volume: 0.35 }, { name: "day100-drop", at: t, volume: 0.8 }, { name: "clank", at: t + 11, volume: 0.85 }, { name: "crash", at: t + 11, volume: 0.75 });
     });
     r.racers.forEach((_, i) => out.push({ name: "clank", at: openCatchTick(i), volume: 0.45 })); // the opening catch rattles the plates
+    (r.inserts ?? []).forEach((d) => out.push(...(d.kind === "plate"
+      ? [{ name: "air-whoosh", at: fr(d.at) - FEE_DROP, volume: 0.3 }, { name: "clank", at: fr(d.at), volume: 0.8 }]
+      : [{ name: "rep", at: fr(d.at), volume: 0.75 }])));
     out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.8 });
     return out;
   },

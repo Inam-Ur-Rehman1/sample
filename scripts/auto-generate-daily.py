@@ -886,7 +886,9 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         vid = f"{race_studio.SHORT[layout]}-{race_studio.slug('-'.join(cast))}-{slot}"
         video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": track or f"race/{vid}.mp3", "slot": slot,
                  "title": spec["header"], "race": spec, "seo_title": title, "hook": hook, "cta": cta, "pinned_comment": pin,
-                 "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
+                 "scenes": [], "caption": hook}
+        video["tags"] = race_studio.scenario_tags(spec)  # 3 core + 2 scenario tags (audit, 2026-12-08)
+        video["hashtags"] = race_studio.hashtags(video["tags"]).split()
         video["upload_meta"] = upload_meta.build(video)
         video["description"] = video["upload_meta"]["description"]
         res = race_studio.check(video, hist_used, race_safety_failures, mode)

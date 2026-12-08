@@ -4,7 +4,7 @@ import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
 import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
-import { STAGE_MID, TICK, cameraAt, camStyle, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { NARRATION, STAGE_MID, TICK, cameraAt, camStyle, clamp, duckAt, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
@@ -42,8 +42,8 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
   }
   return 1;
 };
-export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
-  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
+export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; narration?: { at: number; end: number }[] }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckAt(r.narration, frame, fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 
 const P2 = (v: number) => v.toFixed(3);
@@ -114,6 +114,15 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       <EndPrompt text={r.end_prompt} at={promptAt} />
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
+      {/* long format: the voiceover, one clip per cue (the music ducks under each, see duckAt) */}
+      {(r.narration ?? []).map((c, i) => {
+        const from = Math.round(c.at * fps);
+        return from < durationInFrames ? (
+          <Sequence key={`vo${i}`} from={from} layout="none" durationInFrames={Math.min(durationInFrames - from, Math.round((c.end - c.at + 0.6) * fps))}>
+            <Audio src={staticFile(c.file)} volume={NARRATION} />
+          </Sequence>
+        ) : null;
+      })}
       {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
