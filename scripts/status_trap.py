@@ -70,7 +70,7 @@ CAR = {
         (7.15, 13.75, "They started with the same stack. Then the little extras start landing, one plate at a time."),
         (14.70, 20.60, "Lease racks the bar first. The payment on the sign wasn't the whole stack."),
         (21.30, 27.60, "One Percent adds another plate. From the outside, that still looks like winning."),
-        (28.50, 34.80, "Then the next bill lands. Looking ahead and staying ahead are different things."),
+        (28.50, 34.70, "Then the next bill lands. Looking ahead and staying ahead are different things."),
         (35.20, 41.10, "Now it's the new car and the used car. Watch their hands, not the keys."),
         (42.00, 47.90, "The new car's reps get shorter. Another bill lands, and the bar goes down."),
         (48.60, 54.70, "The used car is still lifting the stack it started with. Nothing flashy. Just another rep."),
