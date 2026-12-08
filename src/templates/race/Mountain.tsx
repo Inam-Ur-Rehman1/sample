@@ -1,9 +1,9 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { pillBoxes, pillGone, RaceBubbles, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick, type CamState } from "./fx";
 import { cash, netWorth, stepped } from "./money";
-import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
+import { ACCENTS, cameraAt, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, OFF_WHITE, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // mountain-climb-race: 3–4 colour-coded climbers race up a dark stormy face with live % counters. The leader hits a
@@ -105,10 +105,14 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const cap = capAt(r, f), w = winnerIndex(r), won = f >= fr(r.finish), fo = focusAt(r, f);
   const flash = Math.max(0, ...strikes(r).map((s) => (f >= s && f < s + 8 ? 1 - (f - s) / 8 : 0)));
   const stormX = r.racers.findIndex((x) => x.role === "storm");
-  const states = r.racers.map((_, i) => state(r, i, f)), heads = states.map((s) => joints(s.pose).head);
+  const states = r.racers.map((_, i) => state(r, i, f));
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   // climbers converge on the summit: the pills stack instead of touching (eased over neighbouring ticks)
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f, useCam());
+  const cam = useCam();
+  const pillsAt = (t: number) => r.racers.map((_, k) => pillIn(r, k, t));
+  // the camera at any tick (no shake): a speech bubble picks one spot for its whole line from it (fx.bubblePlan)
+  const camAt = (t: number): CamState => ({ ...cameraAt(r, t, (k, tt) => mountain.pos(r, k, tt), (tt) => mountain.wide(r, tt), mountain.world?.(r)), sx: 0, sy: 0 });
+  const pills = pillsAt(f), lift = pillLifts(pillsAt, f, cam), boxes = pillBoxes(pills, lift, cam);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs>
@@ -160,7 +164,6 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
               prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1} />
             {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} size={0.7} />; })()}
             {s.out && x.role !== "surge" && <Smoke x={j.hip[0]} y={j.hip[1] + 40} at={fr(x.out!) + 4} seed={i + 2} scale={0.8} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={heads[i][0] > 600 ? -1 : 1} />)}
           </g>
         );
       })}
@@ -168,6 +171,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={pctOf(r, i, f)}
           color={x.color} focus={accentOf(i)} out={states[i].out} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].out ? undefined : popAgeOf((t) => Math.floor(progress(r, i, x, t) * 4), f)} />
       ))}
+      {/* speech bubbles over the name pills: a pill never covers a line (fx.RaceBubbles) */}
+      <RaceBubbles r={r} pills={pills} lift={lift} shown={boxes} pillsAt={pillsAt} camAt={camAt} lean={(i, hx) => (hx > 600 ? -1 : 1)} />
       {flash > 0 && <rect x={0} y={-400} width={1080} height={2600} fill="#dfe8ff" opacity={0.35 * flash} />}
       {won && w >= 0 && <circle cx={SUMMIT.x} cy={SUMMIT.y - 60} r={lerp(40, 160, easeOut((f - fr(r.finish)) / 24))} fill="none" stroke={rgba(ACCENTS.gold, 0.75)} strokeWidth={4} opacity={1 - clamp((f - fr(r.finish)) / 40)} />}
     </svg>

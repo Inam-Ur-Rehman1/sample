@@ -1061,6 +1061,48 @@ class StickmanFinanceTests(unittest.TestCase):
         self.assertIn("cash(stepped(worthAt(r, i, f)))", rope)
         self.assertIn("popAgeOf((t) => popKey(r, i, t), f)", rope)  # no 25 % pops on the way up the rope
 
+    def test_speech_bubbles_never_sit_under_a_pill(self):
+        # 2026-12-04: a taunt high on the escape catwalk was pushed down by the Zone B clamp and half covered by its own head
+        # pill. A moving race's bubble now takes a spot clear of every pill — above its pill, beside it or beside the head —
+        # keeps that one spot for its whole line, and is drawn over the pills
+        got = node("zones.ts", "const id = (x, y) => ({ x, y }), box = (x, y) => ({ x: x + 30, y: y - 58 - 24, w: 200, h: 58 });"
+                               " const own1 = { x: 400, y: 800, w: 220, h: 32 }, own2 = { x: 560, y: 440, w: 220, h: 32 },"
+                               " other = { x: 260, y: 446, w: 220, h: 32 }, edge = { x: 790, y: 560, w: 180, h: 32 };"
+                               " const spots = m.bubbleSpots(box(600, own2.y - 4), 1, 600, own2, id, 1);"
+                               " return { open: m.placeBubble(box(450, own1.y - 4), 1, 450, own1, id, 1, [own1]),"
+                               " spots, free: spots.map((s) => m.spotFree(s, own2, [own2, other])),"
+                               " top: m.placeBubble(box(600, own2.y - 4), 1, 600, own2, id, 1, [own2, other]),"
+                               " kept: m.placeBubble(box(450, own1.y - 4), 1, 450, own1, id, 1, [own1], 3),"
+                               " edge: m.bubbleSpots(box(880, 600), 1, 880, edge, id, 1).map((s) => s.ok),"
+                               " still: m.bubbleSpots(box(450, 700), 1, 450, null, id, 1).length };")
+        self.assertEqual((got["open"]["k"], got["open"]["tail"]), (0, "down"))  # room above: the bubble keeps its place
+        self.assertEqual([s["k"] for s in got["spots"]], [0, 1, 2, 3, 4])
+        for s in got["spots"]:  # every spot is nudged into Zone B and the x 120–920 column
+            self.assertTrue(126 <= s["x"] and s["x"] + s["w"] <= 914 and 426 <= s["y"] and s["y"] + s["h"] <= 1274, s)
+        self.assertEqual(got["free"], [False, False, False, True, False])  # above: pushed onto its pill; beside: onto a pill
+        top = got["top"]
+        self.assertEqual((top["k"], top["tail"]), (3, "left"))  # beside the head, under the pill, its tail at the head
+        for b in ({"x": 560, "y": 440, "w": 220, "h": 32}, {"x": 260, "y": 446, "w": 220, "h": 32}):
+            apart = max(b["x"] - (top["x"] + top["w"]), top["x"] - (b["x"] + b["w"]), b["y"] - (top["y"] + top["h"]), top["y"] - (b["y"] + b["h"]))
+            self.assertGreaterEqual(apart, 8, (top, b))
+        self.assertEqual(got["kept"]["k"], 3)  # a line keeps its spot even where another one is free
+        self.assertEqual(got["edge"], [True, True, True, False, True])  # beside the head but nudged onto it: not taken
+        self.assertEqual(got["still"], 1)  # no pill (barbell, pull-up): only the spot above
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        plan = fx.split("export const bubblePlan", 1)[1].split("\n};", 1)[0]
+        for part in ("t += 2", "t > at + hold ? 0.5 : 1", "free.indexOf(Math.max(...free))", "memo.set(key, plan)"):
+            self.assertIn(part, plan)  # one spot per line: the one free on the most ticks (every 1/15 s), memoized
+        rb = fx.split("export const RaceBubbles", 1)[1].split("\n};", 1)[0]
+        self.assertIn("bubblePlan(r, bb.text, i, at, pillsAt, camAt", rb)
+        self.assertIn("spot={plan.k}", rb)
+        for f in ("Rope.tsx", "Mountain.tsx", "Escape.tsx"):
+            src = read(f"{RACE_DIR}/{f}")
+            self.assertNotIn("<Bubble ", src, f)  # a moving race's bubbles all go through RaceBubbles ...
+            self.assertEqual(src.count("<RaceBubbles "), 1, f)
+            self.assertGreater(src.index("<RaceBubbles "), src.index("<HeadPill "), f)  # ... drawn over the pills
+            self.assertIn("shown={boxes} pillsAt={pillsAt} camAt={camAt}", src, f)
+        self.assertIn("fade={(i) => runs[i].gone}", read(f"{RACE_DIR}/Escape.tsx"))  # fades with a runner the wave takes
+
     def test_layouts_show_dollars_and_years(self):
         self.assertIn("isCash(r) ? `${shownLabel(r, f)} BILLS`", read(f"{RACE_DIR}/Barbell.tsx"))
         pull = read(f"{RACE_DIR}/Pullup.tsx")

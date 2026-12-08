@@ -1,9 +1,9 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { pillBoxes, pillGone, RaceBubbles, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useCam, useTick, type CamState } from "./fx";
 import { cash, netWorth, rescuedWorth, stepped } from "./money";
-import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
+import { ACCENTS, cameraAt, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, lanes, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race: 4–5 colour-coded climbers race up vertical ropes to the checkered finish beam. The surgers shoot ahead
@@ -100,8 +100,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const rookie = r.racers.findIndex((x) => x.role === "rookie");
   const states = r.racers.map((_, i) => state(r, i, f)), Wj = joints(states[w].pose);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  const heads = states.map((s) => joints(s.pose).head);
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f, useCam());
+  const cam = useCam();
+  const pillsAt = (t: number) => r.racers.map((_, k) => pillIn(r, k, t));
+  // the camera at any tick (no shake): a speech bubble picks one spot for its whole line from it (fx.bubblePlan)
+  const camAt = (t: number): CamState => ({ ...cameraAt(r, t, (k, tt) => rope.pos(r, k, tt), (tt) => rope.wide(r, tt), rope.world?.(r)), sx: 0, sy: 0 });
+  const pills = pillsAt(f), lift = pillLifts(pillsAt, f, cam), boxes = pillBoxes(pills, lift, cam);
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -146,7 +149,6 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} size={0.75} />; })()}
             {out && <Impact x={XS[i]} y={GROUND - 20} at={fr(x.out!) + 14} size={0.9} />}
             {out && <Smoke x={XS[i] + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.1} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={XS[i] > 600 ? -1 : 1} />)}
           </g>
         );
       })}
@@ -155,6 +157,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={worthOf(r, i, f)}
           color={x.color} focus={accentOf(i)} out={states[i].after >= 0} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].after >= 0 ? undefined : popAgeOf((t) => popKey(r, i, t), f)} />
       ))}
+      {/* speech bubbles over the name pills: a pill never covers a line (fx.RaceBubbles) */}
+      <RaceBubbles r={r} pills={pills} lift={lift} shown={boxes} pillsAt={pillsAt} camAt={camAt} lean={(i) => (XS[i] > 600 ? -1 : 1)} />
     </svg>
   );
 };

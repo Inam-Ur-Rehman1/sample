@@ -230,7 +230,11 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
    (`pillShift`, 2026-12-04), so a pill pushed in from the frame edge never covers a neighbour — pills of off-screen or cleared-away racers (`hidden`)
    take no room, and the eased lifts get a final `stackPills(pills, from)` settle pass so no two visible pills ever touch
    (finance test render, 2026-12-04) — the focal racer's pill never moves; an out pill
-   fades 1 s after the fail and returns dimmed after the finish). *Stationary* challenges (`barbell-elimination`,
+   fades 1 s after the fail and returns dimmed after the finish). **Speech bubbles** on moving races (2026-12-04: a catwalk
+   taunt was half under its own pill) are drawn over the pills (`RaceBubbles`) and keep ONE spot per line — above the pill,
+   beside it, or beside the head with a side tail (`bubbleSpots` / `spotFree` in `zones.ts`): the spot clear of every pill
+   (≥ 8 px) on the most ticks of the line, sampled every 1/15 s (`bubblePlan` in `fx.tsx`), so a pill never covers a taunt
+   and a bubble never jumps mid-line. *Stationary* challenges (`barbell-elimination`,
    `pullup-bar-endurance`) use the Zone A **`Scoreboard`** (`BOARD` / `boardLayout` in `zones.ts`): the bet as a one-line
    title (44 → 30 px) over a row (y 262–358, inside the 240–360 band) of a hub (KG / DAY) + one cell per racer (colour bar,
    name 22 → 16 px, live grip % / reps, OUT in crimson, gold on the winner). No floor labels anywhere.

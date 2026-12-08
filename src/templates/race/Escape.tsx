@@ -1,9 +1,9 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { pillBoxes, pillGone, RaceBubbles, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick, type CamState } from "./fx";
 import { cash } from "./money";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
+import { ACCENTS, cameraAt, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, hasCrown, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, OFF_WHITE, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // escape-chase (user, 2026-12-04: the "Who Escapes?" survival chase — mechanics only, original art): four colour-coded runners
@@ -178,7 +178,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish), EX = exitX(r);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const runs = r.racers.map((_, i) => run(r, i, f));
-  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt / TICK)), f, cam);
+  const pillsAt = (tt: number) => r.racers.map((_, k) => pillIn(r, k, tt / TICK));
+  // the camera at any tick (no shake): a speech bubble picks one spot for its whole line from it (fx.bubblePlan)
+  const camAt = (t: number): CamState => ({ ...cameraAt(r, t, (k, tt) => escape.pos(r, k, tt), (tt) => escape.wide(r, tt), escape.world?.(r)), sx: 0, sy: 0 });
+  const pills = pillsAt(f), lift = pillLifts(pillsAt, f, cam), boxes = pillBoxes(pills, lift, cam);
   const front = base(r, t) + waveOff(t);
   const x0 = cam.x - 700, x1 = cam.x + 700; // draw the repeating tunnel only around the camera
   const every = (step: number, off = 0) => { const a: number[] = []; for (let x = Math.floor((x0 - off) / step) * step + off; x < x1; x += step) a.push(x); return a; };
@@ -240,7 +243,6 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
               strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1} />
             {s.out && <Impact x={j.hip[0]} y={j.hip[1]} at={fr(x.out!)} size={0.8} />}
             {down && <Smoke x={j.hip[0]} y={s.lane - 6} at={fr(x.out!) + 8} seed={i + 4} scale={0.9} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={j.head[0] - cam.x > 0 ? -1 : 1} />)}
           </g>
         );
       })}
@@ -255,6 +257,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           color={x.color} focus={accentOf(i)} out={runs[i].out} gone={Math.max(runs[i].gone, engulfAt(r, i) !== undefined && t >= engulfAt(r, i)! ? 1 : pillGone(x.out, r.finish, t))}
           popAge={runs[i].out ? undefined : popAgeOf((tt) => metres(r, i, tt / TICK), f)} />
       ))}
+      {/* speech bubbles over the name pills: a pill never covers a line (fx.RaceBubbles) */}
+      <RaceBubbles r={r} pills={pills} lift={lift} shown={boxes} pillsAt={pillsAt} camAt={camAt} lean={(i, hx, c) => (hx - c.x > 0 ? -1 : 1)} fade={(i) => runs[i].gone} />
       {won > 0 && <circle cx={base(r, r.finish) + 230} cy={GROUND - 200} r={lerp(60, 230, easeOut((t - r.finish) / 0.8))} fill="none" stroke={rgba(ACCENTS.gold, 0.8)} strokeWidth={5} opacity={1 - clamp((t - r.finish) / 1.3)} />}
     </svg>
   );

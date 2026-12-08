@@ -5,8 +5,8 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
-import { BOARD, COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
+import { ACCENTS, STAGE_MID, TICK, clamp, fr, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
+import { BOARD, COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, bubbleSpots, pillWidth, placeBubble, promptLayout, spotFree, stackPills, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
 export const measure = (t: string, s: number, tr?: number) => textWidth(t, s, tr);
@@ -309,23 +309,28 @@ export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1): Box
   return { x: x + side * 30 - (side < 0 ? w : 0), y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
 };
 export const bubbleOn = (f: number, at: number, hold = 48) => f >= at && f <= at + hold + 8;
-export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1 }> = ({ x, y, text, at, hold = 48, side = 1 }) => {
+// `own` / `avoid` / `spot` (moving races, via RaceBubbles): the speaker's head pill, every pill drawn this frame and the spot
+// the line keeps (zones.bubbleSpots: above the pill, beside it or beside the head, with a side tail); without them a bubble
+// keeps its place above the anchor
+export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1; own?: Box | null; avoid?: (Box | null)[]; spot?: number }> = ({ x, y, text, at, hold = 48, side = 1, own = null, avoid = [], spot }) => {
   const f = useTick();
   const cam = useCam();
   if (!bubbleOn(f, at, hold)) return null;
   const s = pop(f - at, { damping: 11, stiffness: 190 });
   const out = f > at + hold ? 1 - (f - at - hold) / 8 : 1;
-  const b = bubbleBox(x, y, text, side);
-  // nudge the bubble (in scene units) so its screen box stays inside Zone B and the column
-  const p0 = toScreen(cam, b.x, b.y), p1 = toScreen(cam, b.x + b.w, b.y + b.h);
-  const dx = (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / cam.z;
-  const dy = (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / cam.z;
-  const bx = b.x + dx, by = b.y + dy, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
+  const b = placeBubble(bubbleBox(x, y, text, side), side, x, own, (sx, sy) => toScreen(cam, sx, sy), cam.z, avoid, spot);
+  const bx = b.x, by = b.y, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24), cy = by + b.h / 2;
+  // the tail: down to the anchor above the pill, or sideways at the pill / the head when the bubble moved beside it
+  const beside = b.tail !== "down" && !!b.tip, right = b.tail === "right";
+  const tip: [number, number] = beside && b.tip ? b.tip : [x + side * 8, y - 4];
+  const ex = right ? bx + b.w - 2 : bx + 2, [ox, oy] = beside ? tip : [x, Math.max(y, by + b.h + 24)];
   return (
-    <g opacity={clamp(out)} transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * s}) translate(${-x} ${-y})`}>
-      <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+    <g opacity={clamp(out)} transform={`translate(${ox} ${oy}) scale(${0.6 + 0.4 * s}) translate(${-ox} ${-oy})`}>
+      <path d={beside ? `M ${ex} ${cy - 11} L ${tip[0]} ${tip[1]} L ${ex} ${cy + 11} Z` : `M ${tx - 14} ${by + b.h - 2} L ${tip[0]} ${tip[1]} L ${tx + 14} ${by + b.h - 2} Z`}
+        fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
       <rect x={bx} y={by} width={b.w} height={b.h} rx={18} fill={OFF_WHITE} stroke="#111" strokeWidth={3} />
-      <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />
+      {beside ? <rect x={right ? bx + b.w - 5 : bx + 1} y={cy - 10} width={4} height={20} fill={OFF_WHITE} />
+        : <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />}
       <text x={bx + b.w / 2} y={by + b.h / 2 + BUBBLE.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={BUBBLE.size} fill="#111">{text}</text>
     </g>
   );
@@ -625,4 +630,63 @@ export const pillLifts = (pills: (t: number) => PillIn[], f: number, cam?: CamSt
   // never below the stacking this very tick needs, then settled so no two visible pills touch while the easing catches up
   const cur = placed(f), now = stackPills(cur);
   return stackPills(cur, (acc ?? []).map((a, i) => Math.max(a / n, now[i])));
+};
+// the scene box of a head pill (after the column clamp and the stacking lift), and of every pill HeadPill draws this frame
+// (null when the pill is cleared away or off screen) — what a speech bubble must not land on
+export const pillBox = (p: PillIn, lift: number, cam: CamState): Box => {
+  const x = p.x + pillShift(cam, p.x, p.w);
+  return { x: x - p.w / 2, y: p.headTop - PILL.above - PILL_H - lift, w: p.w, h: PILL_H };
+};
+export const pillBoxes = (pills: PillIn[], lift: number[], cam: CamState): (Box | null)[] => pills.map((p, i) => {
+  if (p.hidden) return null;
+  const box = pillBox(p, lift[i] ?? 0, cam);
+  return zoneFade(cam, box) > 0.01 ? box : null;
+});
+// a moving race's speech bubble: the side it leans to (`lean`, on its first tick) and ONE spot (zones.bubbleSpots' k) for
+// its whole line — the one free on the most ticks of it (ties: the lower k, so above the pill wins) — so it never jumps while
+// it talks, however the camera and the pills move. `pillsAt(t)` / `camAt(t)` = the head pills / the camera (no shake) at
+// tick t, `lean(x, cam)` = the side a bubble over head x leans to. Pure, memoized per race.
+const plans = new WeakMap<object, Map<string, { side: 1 | -1; k: number }>>();
+export const bubblePlan = (r: object, text: string, i: number, at: number, pillsAt: (t: number) => PillIn[],
+  camAt: (t: number) => CamState, lean: (x: number, cam: CamState) => 1 | -1, hold = 48) => {
+  const memo = plans.get(r) ?? new Map<string, { side: 1 | -1; k: number }>(), key = `${i}|${at}|${text}`;
+  plans.set(r, memo);
+  const hit = memo.get(key);
+  if (hit) return hit;
+  let side: 1 | -1 = 1;
+  const free = [0, 0, 0, 0, 0];
+  for (let t = at; t <= at + hold + 8; t += 2) { // every 1/15 s of the line (+ its fade-out, which counts half)
+    const cam = camAt(t), pills = pillsAt(t), lift = pillLifts(pillsAt, t, cam), p = pills[i], own = pillBox(p, lift[i], cam);
+    if (t === at) side = lean(p.x, cam);
+    const shown = pillBoxes(pills, lift, cam);
+    for (const s of bubbleSpots(bubbleBox(p.x, own.y - 4, text, side), side, p.x, own, (sx, sy) => toScreen(cam, sx, sy), cam.z))
+      if (spotFree(s, own, shown)) free[s.k] += t > at + hold ? 0.5 : 1;
+  }
+  const plan = { side, k: free.indexOf(Math.max(...free)) };
+  memo.set(key, plan);
+  return plan;
+};
+// a moving race's speech bubbles, drawn after (over) the head pills so a pill never covers a line; each keeps the one spot
+// bubblePlan picked for it. `lean(i, x, cam)` = the side racer i's bubble leans to, `fade(i)` = how far racer i has faded
+// out of the scene (the escape wave), `shown` = the pills drawn this frame (pillBoxes)
+type Speaker = { bubbles?: { at: number; text: string }[] };
+export const RaceBubbles: React.FC<{ r: { racers: Speaker[] }; pills: PillIn[]; lift: number[]; shown: (Box | null)[];
+  pillsAt: (t: number) => PillIn[]; camAt: (t: number) => CamState; lean: (i: number, x: number, cam: CamState) => 1 | -1;
+  fade?: (i: number) => number }> = ({ r, pills, lift, shown, pillsAt, camAt, lean, fade = () => 0 }) => {
+  const f = useTick(), cam = useCam();
+  return (
+    <g>
+      {r.racers.map((x, i) => (x.bubbles ?? []).map((bb, k) => {
+        const at = fr(bb.at), gone = fade(i);
+        if (!bubbleOn(f, at) || gone >= 1) return null;
+        const plan = bubblePlan(r, bb.text, i, at, pillsAt, camAt, (hx, c) => lean(i, hx, c));
+        return (
+          <g key={`${i}-${k}`} opacity={1 - gone}>
+            <Bubble x={pills[i].x} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={at} side={plan.side} spot={plan.k}
+              own={pillBox(pills[i], lift[i], cam)} avoid={shown} />
+          </g>
+        );
+      }))}
+    </g>
+  );
 };
