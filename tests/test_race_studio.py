@@ -1121,15 +1121,50 @@ class StickmanFinanceTests(unittest.TestCase):
                 self.assertAlmostEqual(r["seconds"] - r["prompt_at"], rs.PROMPT_HOLD)  # held 0.9 s, then the loop to frame 0
                 self.assertTrue(rs.TARGET_SECONDS[0] <= r["seconds"] <= rs.TARGET_SECONDS[1], (layout, r["seconds"]))  # 19–20 s
 
-    def test_titles_read_like_finance_debates(self):
-        seen = []
+    def test_titles_lead_with_dollar_stakes_and_the_3_way_contrast(self):
+        # user, 2026-12-04: bias the titles toward concrete dollar stakes ("$1,000 vs $1M") next to the 3-way archetype
+        # contrast, and only with amounts the video shows (honest metadata, no promised returns)
+        both = {}
         for layout in rs.LAYOUTS:
-            for k in range(6):
-                t = sample(layout, k)[0]["upload_meta"]["title"]
+            hits = 0
+            for k in range(12):
+                video = sample(layout, k)[0]
+                t = video["upload_meta"]["title"]
                 self.assertTrue(len(t) < 65 and t.endswith(" #shorts"), t)
-                seen.append(t)
-        self.assertTrue(any("$1,000" in t or "$1M" in t for t in seen), seen)
-        self.assertTrue(any(" vs " in t for t in seen), seen)
+                self.assertNotRegex(t.lower(), r"/ ?mo\b|per month|a month|a year|/ ?yr\b")  # no monthly / yearly amounts
+                amounts = rs.AMOUNT.findall(t)
+                self.assertTrue(set(amounts) <= rs.title_amounts(video["race"]), (t, rs.title_amounts(video["race"])))
+                hits += bool(amounts) and t.count(" vs ") >= 2
+            both[layout] = hits / 12
+        for layout, share in both.items():  # escape keeps half its titles on the hazard ("Who Outruns Inflation?")
+            self.assertGreaterEqual(share, 0.25 if layout == "escape-chase" else 0.75, both)
+        self.assertGreaterEqual(sum(both.values()) / len(both), 0.7, both)
+
+    def test_title_amounts_must_be_on_screen(self):
+        video = sample("pullup-bar-endurance")[0]
+        self.assertFalse(rs.check(video, [], gen.race_safety_failures)["honest_metadata"])
+        for bad in ("Saver vs Spender vs Investor: $100/mo vs $1M", "Saver vs Spender vs Investor: $1 vs $1,000"):
+            video["seo_title"] = bad  # amounts no pull-up shows
+            self.assertTrue(rs.check(video, [], gen.race_safety_failures)["honest_metadata"], bad)
+        self.assertEqual(rs.title_amounts({"layout": "barbell-elimination", "counter": {"from": 3000, "to": 24000}}), {"$3,000", "$24,000"})
+        self.assertEqual(rs.title_amounts({"layout": "escape-chase"}), {"$0"})
+        self.assertEqual(rs.AMOUNT.findall("A vs B: $1,000 vs $1M, $24,000 and $0"), ["$1,000", "$1M", "$24,000", "$0"])
+
+    def test_descriptions_and_pins_only_name_amounts_the_video_shows(self):
+        # the "$1,000 test" pin belongs to the $1,000 → $1M climbs, never to the bills pile (barbell) or the escape
+        for layout in rs.LAYOUTS:
+            pins = rs.pins_for(layout)
+            self.assertEqual(any("$1,000" in p for p in pins), layout in rs.NET_WORTH, (layout, pins))
+            self.assertTrue(set(pins) <= set(rs.PINS) and len(pins) >= 4, pins)
+            for k in range(12):
+                video = sample(layout, k)[0]
+                shown = rs.title_amounts(video["race"])
+                for text in (video["upload_meta"]["description"], video["upload_meta"]["pinned_comment"]):
+                    self.assertTrue(set(rs.AMOUNT.findall(text)) <= shown, (layout, text, shown))
+        video = next(v for v in (sample("barbell-elimination", k)[0] for k in range(12)) if v["race"]["counter"]["from"] != 1000)
+        self.assertFalse(rs.check(video, [], gen.race_safety_failures)["honest_metadata"])
+        video["pinned_comment"] = "Who did you pick to win the $1,000 test?"  # a barbell shows only its bills pile, not $1,000
+        self.assertTrue(rs.check(video, [], gen.race_safety_failures)["honest_metadata"])
 
     def test_race_safety_allows_amounts_but_not_promises(self):
         self.assertFalse(gen.race_safety_failures("Poor vs Rich vs 1%: $1,000 Test"))

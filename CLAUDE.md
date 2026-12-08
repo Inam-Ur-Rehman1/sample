@@ -36,9 +36,14 @@ camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from 
   compounding endurance · barbell = holding the mounting bills (the ??? holds).
 - **End:** every video ends on "WHICH ONE ARE YOU?" or "SPEND, SAVE, OR INVEST?" (one line, ≥ 56 px = `PROMPT_MIN`, held
   0.9 s), then loops into frame 0.
-- **SEO:** finance titles < 65 chars incl. " #shorts" ("Promotion vs Flex vs Compound: $1,000 Test", "Who Can Carry $23,000 in
-  Bills?"), 2-line description ending "#shorts #finance #personalfinance #moneymindset #stickman", tags exactly `shorts,
-  finance, personalfinance, moneymindset, stickman`, a money-debate pinned comment.
+- **SEO:** finance titles < 65 chars incl. " #shorts", led by **concrete dollar stakes next to the 3-way contrast** (user,
+  2026-12-04: "Flex vs Promotion vs Compound: $1,000 vs $1M", "Loans vs Debt vs Spender: $27,000 in Bills", "Windfall vs
+  Impulse vs Dividends: Who Hits $0 First?"; `TITLES` in `race_studio.py`, ≈ 89 % of titles carry both). Every amount in the title,
+  description and pinned comment must be one the video shows (`title_amounts`, checked as `honest_metadata`): the $1,000 →
+  $1M climb (rope, mountain, the pull-up's net worth), the bills pile (barbell), a runner's $0 cushion (escape) — so no
+  "$100/mo" lines (no video shows a monthly amount, and they read as promised returns), and the "$1,000 test" pin only on
+  the climbs (`pins_for`). 2-line description ending "#shorts #finance #personalfinance #moneymindset
+  #stickman", tags exactly `shorts, finance, personalfinance, moneymindset, stickman`, a money-debate pinned comment.
 - **Safety:** race text may show plain dollar amounts (`race_safety_failures` in `auto-generate-daily.py`), but every promise /
   scheme phrase stays banned (get rich quick, passive income, make money, earn $N, guaranteed returns, risk-free, crypto,
   forex, millionaire, stock tips…). Never give financial advice or promise returns in any text.

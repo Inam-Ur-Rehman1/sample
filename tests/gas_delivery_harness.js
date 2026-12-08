@@ -33,19 +33,28 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(gsFile, "utf8"), ctx);
 const realNow = Date.now;
+// every scenario runs on a fixed clock, never the real one: the script ignores renders older than 26 h (MAX_AGE_HOURS), so
+// on the real clock the sample artifacts aged out a day after they were written (2026-12-04 15:45 UTC the "fast" test began
+// to fail, and with it every daily run's test step). The clock = the newest artifact's own time + 1 h.
+const artifactClock = () => {
+  const a = JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0];
+  return (a ? Date.parse(a.created_at) : realNow()) + 3600e3;
+};
 if (scenario === "fresh-day") {
   // pretend setup ran yesterday (nothing marked) and the newest artifact is today's render
-  ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3;
+  ctx.Date.now = artifactClock;
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "setup") {
+  ctx.Date.now = artifactClock; // a fresh artifact: only setup's marking keeps it from being sent
   vm.runInContext("setup(); deliverDailyVideo();", ctx);
 } else if (["missed-slot", "slot-started", "read-only-token"].includes(scenario)) {
   ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z"); // 20 min into the 08 UTC slot
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "fast") {
+  ctx.Date.now = artifactClock;
   vm.runInContext("useFastDelivery(); deliverDailyVideo();", ctx);
 } else {
-  ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3;
+  ctx.Date.now = artifactClock;
   vm.runInContext("deliverDailyVideo();", ctx);
 }
 Date.now = realNow;
