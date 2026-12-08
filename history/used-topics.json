@@ -121,6 +121,26 @@
       "date": "2026-12-07",
       "slot": "20261207-20",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:COMPOUND+HUSTLER+SIDE HUSTLE+SPENDER",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "COMPOUND",
+        "SIDE HUSTLE",
+        "SPENDER",
+        "HUSTLER"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-compound-side-hustle-spender-20261208-00",
+      "date": "2026-12-08",
+      "slot": "20261208-00",
+      "source": "daily"
     }
   ]
 }
