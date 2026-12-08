@@ -4,7 +4,7 @@ import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
 import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
-import { CAPTION_MASK_TOP, NARRATION, PROMPT_LEAD, STAGE_MID, TICK, cameraAt, camStyle, captionMask, clamp, duckAt, fr, hudHide, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { CAPTION_MASK_TOP, NARRATION, PROMPT_LEAD, STAGE_MID, TICK, cameraAt, camStyle, captionMask, clamp, duckAt, fr, hudHide, sfxClear, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
@@ -127,7 +127,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
           </Sequence>
         ) : null;
       })}
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume * sfxClear(r, s.at)} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

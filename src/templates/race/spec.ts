@@ -46,8 +46,10 @@ export type RaceSpec = {
 };
 // one spoken line: on screen-time `at` → `end` (seconds), the clip in public/ (`file`), its words (`text`, for the checks)
 export type NarrationCue = { at: number; end: number; text: string; file: string };
-// "plate" = a bill plate drops onto racer `racer`'s bar (heavier from then on); "rep" = a clean rep pulses gold on it
-export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" };
+// "plate" = a bill plate drops onto racer `racer`'s bar (heavier from then on); "rep" = a clean rep pulses gold on it;
+// "stall" = the bar sinks to shoulder height by `at` and stays stuck there until the racer fails; "short" = a partial rep
+// ending at `at` — each later "short" of the same racer is shallower, so the reps visibly get shorter (Codex QA, 2026-12-08)
+export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
 
@@ -223,6 +225,14 @@ export const rageOf = (r: RaceSpec, i: number, f: number) => {
 // easing down over DUCK_IN_S before the first word and back up over DUCK_OUT_S after the last, so the read stays clear while
 // the beat keeps driving between lines. The master (render-all.mjs) brings the whole mix to -14 LUFS.
 export const NARRATION = 1, DUCK = 0.3, DUCK_IN_S = 0.12, DUCK_OUT_S = 0.3;
+// long format: an SFX that lands in the first SFX_CLEAR_S of a spoken line (where the line names its racer: "Lease…",
+// "One Percent…") plays at SFX_CLEAR of its level, so the name stays clear over the impact (Codex QA, 2026-12-08)
+export const SFX_CLEAR = 0.4, SFX_CLEAR_S = 0.7;
+export const sfxClear = (r: { format?: string; narration?: { at: number }[] }, tick: number) => {
+  if (r.format !== "long") return 1;
+  const t = tick / TICK;
+  return (r.narration ?? []).some((c) => t >= c.at - 0.1 && t <= c.at + SFX_CLEAR_S) ? SFX_CLEAR : 1;
+};
 export const duckAt = (cues: { at: number; end: number }[] | undefined, frame: number, fps: number) => {
   if (!cues?.length) return 1;
   const t = frame / fps;

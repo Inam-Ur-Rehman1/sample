@@ -50,6 +50,20 @@ export const repDip = (r: RaceSpec, i: number, f: number) => {
   }
   return d;
 };
+// "stall": the bar sinks to shoulder height over STALL_IN ticks, reaching it on the insert tick, and stays stuck there
+export const STALL_IN = 15, STALL_ARM = 56, STALL_ELBOW = 136; // arm / elbow angles that rack the bar at the shoulders
+export const stallAt = (r: RaceSpec, i: number, f: number) =>
+  Math.max(0, ...(r.inserts ?? []).filter((x) => x.kind === "stall" && x.racer === i).map((x) => smooth((f - (fr(x.at) - STALL_IN)) / STALL_IN)));
+// "short": a partial rep over SHORT_LEN ticks ending on the insert tick; the k-th short of a racer dips SHORT_DEPTHS[k]
+export const SHORT_LEN = 24, SHORT_DEPTHS = [0.55, 0.38, 0.22];
+export const shortDip = (r: RaceSpec, i: number, f: number) => {
+  let d = 0;
+  (r.inserts ?? []).filter((x) => x.kind === "short" && x.racer === i).forEach((x, k) => {
+    const u = (f - (fr(x.at) - SHORT_LEN)) / SHORT_LEN;
+    if (u > 0 && u < 1) d = Math.max(d, SHORT_DEPTHS[Math.min(k, SHORT_DEPTHS.length - 1)] * (0.5 - 0.5 * Math.cos(2 * Math.PI * u)));
+  });
+  return d;
+};
 // feet planted on the floor whatever the knees do
 const plant = (p: Pose): Pose => { const j = joints(p); return { ...p, y: p.y + GROUND - Math.max(j.lF.ft[1], j.lB.ft[1]) }; };
 
@@ -77,11 +91,12 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   const jx = Math.sin(f * 1.9 + i * 2.1) * trem;
   const win = racer.winner && f >= fr(r.finish) ? smooth((f - fr(r.finish)) / 10) : 0;
   const dip = openDip(i, f);
-  const rep = repDip(r, i, f);
-  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip + 0.45 * rep;
+  const rep = Math.max(repDip(r, i, f), shortDip(r, i, f)), stall = stallAt(r, i, f);
+  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip + 0.45 * Math.max(rep, stall);
   let pose: Pose;
   if (after < 0) {
-    const arm = lerp(158 - 16 * strain - 20 * pre + 18 * win - 34 * dip, 60, rep), elbow = lerp(10 - 6 * win, 130, rep);
+    const arm = lerp(lerp(158 - 16 * strain - 20 * pre + 18 * win - 34 * dip, 60, rep), STALL_ARM, stall),
+      elbow = lerp(lerp(10 - 6 * win, 130, rep), STALL_ELBOW, stall);
     pose = plant({ x: x0 + jx, y: standY(GROUND, SCALE), scale: SCALE, torso: Math.sin(f / 7 + i) * 2 * strain,
       head: -6 + 10 * pre, armF: [arm, elbow], armB: [-arm, -elbow], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
   } else {
@@ -223,7 +238,9 @@ export const barbell: LayoutKit = {
     r.racers.forEach((_, i) => out.push({ name: "clank", at: openCatchTick(i), volume: 0.45 })); // the opening catch rattles the plates
     (r.inserts ?? []).forEach((d) => out.push(...(d.kind === "plate"
       ? [{ name: "air-whoosh", at: fr(d.at) - FEE_DROP, volume: 0.3 }, { name: "clank", at: fr(d.at), volume: 0.8 }]
-      : [{ name: "rep", at: fr(d.at), volume: 0.75 }])));
+      : d.kind === "rep" ? [{ name: "rep", at: fr(d.at), volume: 0.75 }]
+      : d.kind === "short" ? [{ name: "rep", at: fr(d.at), volume: 0.35 }]
+      : [{ name: "clank", at: fr(d.at) - 4, volume: 0.4 }]))); // stall: the plates rattle as the bar sinks onto the shoulders
     out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.8 });
     return out;
   },

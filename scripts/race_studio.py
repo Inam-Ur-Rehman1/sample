@@ -693,8 +693,8 @@ def check(video, used, safety, mode="fresh"):
     if not long and r.get("inserts"):
         f["structure"].append("inserts are a long-format beat")
     for d in r.get("inserts", []):
-        if d.get("kind") not in ("plate", "rep") or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
-            f["structure"].append(f"insert {d} needs kind plate / rep, a racer and a time before the finish")
+        if d.get("kind") not in ("plate", "rep", "stall", "short") or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
+            f["structure"].append(f"insert {d} needs kind plate / rep / stall / short, a racer and a time before the finish")
         elif racers[d["racer"]].get("out") is not None and d["at"] >= racers[d["racer"]]["out"]:
             f["structure"].append(f"insert at {d['at']} s lands on {racers[d['racer']]['name']} after they are out")
     # pattern resets (user, 2026-12-03): one at least every 4 s, one around 40 % and one around 80 % of the runtime

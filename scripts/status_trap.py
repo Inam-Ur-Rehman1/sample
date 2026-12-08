@@ -56,8 +56,13 @@ CAR = {
         {"at": 11.0, "racer": 2, "kind": "plate"},  # top-down: the fee plate lands in LEASE's tray
         {"at": 19.0, "racer": 0, "kind": "plate"},  # NEW CAR still out front, carrying more
         {"at": 23.0, "racer": 3, "kind": "plate"},  # ONE PERCENT stacks a second invoice
+        {"at": 27.0, "racer": 3, "kind": "stall"},  # ONE PERCENT's bar sinks to shoulder height and stays stuck (Codex QA)
         {"at": 39.0, "racer": 0, "kind": "plate"},  # NEW CAR turns over a second statement
+        {"at": 43.0, "racer": 0, "kind": "short"},  # "The new car's reps get shorter." — three partial reps, each shallower …
+        {"at": 43.6, "racer": 1, "kind": "rep"},    # … while USED CAR does one steady full rep beside it
         {"at": 44.0, "racer": 0, "kind": "plate"},  # "Another bill lands, and the bar goes down."
+        {"at": 45.3, "racer": 0, "kind": "short"},
+        {"at": 46.4, "racer": 0, "kind": "short"},
         {"at": 53.5, "racer": 1, "kind": "rep"},    # USED CAR: "Nothing flashy. Just another rep."
     ],
     "counter": {"from": 5000, "to": 30000, "unit": "$"},
@@ -113,7 +118,8 @@ def build(sc, voice="mock"):
             "music": {"seed": zlib.crc32(vid.encode())}}
     # a push-in onto every insert, landing as the plate does; then the planner fills any stretch > 4 s and the 40 / 80 % marks
     z = rs.TEASE_Z
-    seed = [{"at": round(d["at"] - rs.KEYS["reset_in"] / rs.TICK, 2), "focus": d["racer"], "z": z} for d in race["inserts"]]
+    seed = [{"at": round(d["at"] - rs.KEYS["reset_in"] / rs.TICK, 2), "focus": d["racer"], "z": z} for d in race["inserts"]
+            if d["kind"] in ("plate", "rep") and not 40.0 <= d["at"] <= 46.0]  # the 42–46 s comparison reads in the wide shot
     rs.plan_resets(race, lead, seed=seed, rounds=40)
     m = sc["meta"]
     video = {"id": vid, "template": "race", "format": "race-long", "voice": voice, "palette": sc["palette"], "audio": f"race/{vid}.mp3",

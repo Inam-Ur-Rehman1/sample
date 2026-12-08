@@ -1325,11 +1325,33 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         self.assertIn("0.5 - 0.5 * Math.cos(2 * Math.PI * u)", bb)  # down to the chin and back up, ending on the insert tick
         self.assertIn("lerp(10 - 6 * win, 130, rep)", bb)  # the elbows bend, hands stay on the bar
         used = [x for x in self.r["inserts"] if x["racer"] == 1]
-        self.assertEqual([(x["at"], x["kind"]) for x in used], [(53.5, "rep")])  # USED CAR gets no bill plate, one clean rep
-        # the rep's 1 s cycle (52.5–53.5 s) lies inside the cue that announces it and clear of every fail and the finish
+        # USED CAR gets no bill plate: one steady rep beside NEW CAR's short ones (43.6 s), then the payoff rep (53.5 s)
+        self.assertEqual([(x["at"], x["kind"]) for x in used], [(43.6, "rep"), (53.5, "rep")])
+        # the payoff rep's 1 s cycle (52.5–53.5 s) lies inside the cue that announces it and clear of every fail and the finish
         cue = next(c for c in self.r["narration"] if c["at"] <= 53.0 <= c["end"])
         self.assertIn("rep", cue["text"])
         self.assertTrue(all(abs(x.get("out", 99) - 53.0) > 4 for x in self.r["racers"]) and self.r["finish"] - 53.5 >= 4)
+
+    def test_codex_qa_mid_video_beats_read_on_mute(self):
+        # Codex QA of 97efcc4: ONE PERCENT stalls at shoulder height at 27 s; at 42–46 s NEW CAR's reps get visibly shorter
+        # while USED CAR does one steady rep; the name at the start of a line stays clear over the impact under it
+        ins = [(x["at"], x["racer"], x["kind"]) for x in self.r["inserts"]]
+        self.assertIn((27.0, 3, "stall"), ins)
+        shorts = [x["at"] for x in self.r["inserts"] if x["kind"] == "short"]
+        self.assertEqual(shorts, [43.0, 45.3, 46.4])
+        self.assertTrue(all(42.0 <= t <= 46.75 for t in shorts) and (44.0, 0, "plate") in ins and self.r["racers"][0]["out"] == 47.0)
+        self.assertIn((43.6, 1, "rep"), ins)
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("SHORT_DEPTHS = [0.55, 0.38, 0.22]", bb)  # each later short attempt is shallower
+        self.assertIn("STALL_ARM = 56, STALL_ELBOW = 136", bb)  # a fixed shoulder rack, held until the fail
+        self.assertIn("lerp(lerp(158 - 16 * strain", bb)
+        # no push-in onto the 42–46 s comparison: it has to read in the wide shot, without zoom
+        self.assertFalse([x for x in self.r["resets"] if 40.0 <= x["at"] <= 46.0])
+        got = node("spec.ts", "const r = { format: 'long', narration: [{ at: 14.7 }] };"
+                               " return { lease: m.sfxClear(r, 15 * 30), later: m.sfxClear(r, 16 * 30), daily: m.sfxClear({ narration: [{ at: 14.7 }] }, 15 * 30), k: m.SFX_CLEAR };")
+        self.assertEqual((got["lease"], got["later"], got["daily"]), (got["k"], 1, 1))
+        self.assertIn("volume={s.volume * sfxClear(r, s.at)}", read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertFalse(rs.check(self.video, [], st._gen().race_safety_failures)["structure"])
 
     def test_music_ducks_under_every_spoken_line(self):
         got = node("spec.ts", "const c = [{ at: 1, end: 3 }]; const fps = 60;"
