@@ -8,7 +8,7 @@ name: Status Trap fixture (66 s narrated)
 # says mock:placeholder, which the delivery refuses anyway. No history entry, no Drive, no YouTube.
 on:
   pull_request:
-    paths: ["scripts/status_trap.py", ".github/workflows/status-trap-fixture.yml"]
+    paths: ["scripts/status_trap.py", "scripts/render-all.mjs", ".github/workflows/status-trap-fixture.yml"]
   workflow_dispatch:
     inputs:
       scenario:

@@ -828,7 +828,10 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         self.assertIn("MUSIC_FADE_S = 0.5, JUMP_GAP_S = 0.3", studio)
         self.assertIn("musicVolume(r, t, durationInFrames, fps)", studio)
         self.assertIn("packSfx(r,", studio)
-        self.assertIn("alimiter=limit=0.63", read("scripts/render-all.mjs"))  # AAC peaks stay ≤ -1 dBFS
+        render = read("scripts/render-all.mjs")
+        self.assertIn("alimiter=limit=${limit.toFixed(3)}", render)  # AAC peaks stay ≤ -1 dBFS …
+        self.assertIn("let limit = 0.63;", render)  # … from a -4 dBFS ceiling, lowered only if the true peak still overshoots
+        self.assertIn("atrim=start=${PAD_S}", render)  # the lookahead pad is trimmed off again
         script = read("scripts/generate-elevenlabs-music.py")
         for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
             self.assertIn(part, script)
