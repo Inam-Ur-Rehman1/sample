@@ -90,17 +90,52 @@ CAR = {
         "pinned_comment": "Would you pick a newer car or a smaller payment?",
     },
 }
-SCENARIOS = {"car": CAR}  # Phone (rope) and Status Trap (mountain) follow once the Car fixture is approved
+# ── the daily long-format queue (owner, 2026-12-08: 1 min+ narrated videos every 4 hours; Codex writes every script) ─────
+# One JSON file per script in config/long-scripts/ (same fields as CAR, plus "layout"), taken in file-name order. Its ten
+# takes are voiced once in the PR (long-scripts-review.yml, label "long-voice") and committed under
+# public/voiceovers/long/<id>/, so a 4-hour run never calls ElevenLabs: it renders the next *ready* script (every take
+# licensed and inside its cue window), or the usual short race when none is ready.
+QUEUE_DIR = ROOT / "config" / "long-scripts"
+LONG_LAYOUTS = ("barbell-elimination",)  # phase 1; rope / mountain / escape / pull-up follow in later PRs
+QUEUE_KEYS = {"id", "layout", "racers", "inserts", "counter", "header", "end_prompt", "palette", "narration", "meta"}
+
+
+def load_queue(folder=None):
+    """{script id: scenario} for every queued script, in file-name order (a malformed file is an error, not a skip)."""
+    out = {}
+    for f in sorted((folder or QUEUE_DIR).glob("*.json")):
+        sc = json.loads(f.read_text(encoding="utf-8"))
+        missing = QUEUE_KEYS - set(sc)
+        if missing:
+            raise ValueError(f"{f.name}: missing {sorted(missing)}")
+        if sc["layout"] not in LONG_LAYOUTS:
+            raise ValueError(f"{f.name}: layout {sc['layout']} has no long format yet (supported: {', '.join(LONG_LAYOUTS)})")
+        if sc["id"] in out or sc["id"] == CAR["id"]:
+            raise ValueError(f"{f.name}: duplicate script id {sc['id']}")
+        sc["narration"] = [tuple(x) for x in sc["narration"]]
+        sc["queued"] = True
+        out[sc["id"]] = sc
+    return out
+
+
+SCENARIOS = {"car": CAR, **load_queue()}  # Phone (rope) and Status Trap (mountain) stay on hold
 
 
 def _gen():
-    spec = importlib.util.spec_from_file_location("gen", ROOT / "scripts" / "auto-generate-daily.py")
+    spec = importlib.util.spec_from_file_location("gen", Path(__file__).resolve().parent / "auto-generate-daily.py")
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     return gen
 
 
-def clip_path(vid, k):
+def voice_dir(video):
+    """The folder holding a video's takes + manifest (public/voiceovers/<id>/ or, for queued scripts, …/long/<id>/)."""
+    return ROOT / "public" / Path(video["race"]["narration"][0]["file"]).parent
+
+
+def clip_path(vid, k, queued=False):
+    if queued:
+        return f"voiceovers/long/{vid}/{k + 1:02d}.mp3"
     return f"voiceovers/{vid}/{k + 1:02d}.mp3"
 
 
@@ -111,10 +146,10 @@ def build(sc, voice="mock"):
     for x, c in zip(racers, rs._distinct_colors([x["name"] for x in racers])):
         x["color"] = c
     lead = next(i for i, x in enumerate(racers) if x.get("role") == "surge")
-    race = {"layout": "barbell-elimination", "format": "long", "racers": racers, "counter": dict(sc["counter"]), "finish": FINISH,
-            "prompt_at": PROMPT_AT, "seconds": SECONDS, "header": sc["header"], "end_prompt": sc["end_prompt"],
+    race = {"layout": sc.get("layout", "barbell-elimination"), "format": "long", "racers": racers, "counter": dict(sc["counter"]), "finish": sc.get("finish", FINISH),
+            "prompt_at": sc.get("prompt_at", PROMPT_AT), "seconds": sc.get("seconds", SECONDS), "header": sc["header"], "end_prompt": sc["end_prompt"],
             "inserts": [dict(d) for d in sc["inserts"]],
-            "narration": [{"at": a, "end": b, "text": t, "file": clip_path(vid, k)} for k, (a, b, t) in enumerate(sc["narration"])],
+            "narration": [{"at": a, "end": b, "text": t, "file": clip_path(vid, k, sc.get("queued", False))} for k, (a, b, t) in enumerate(sc["narration"])],
             "music": {"seed": zlib.crc32(vid.encode())}}
     # a push-in onto every insert, landing as the plate does; then the planner fills any stretch > 4 s and the 40 / 80 % marks
     z = rs.TEASE_Z
@@ -216,7 +251,7 @@ def voice_mock(video):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ar", "48000", "-b:a", "128k", str(mp3)], check=True)
         wav.unlink()
         manifest.append({"cue": k + 1, "file": c["file"], "at": c["at"], "end": c["end"], "seconds": dur, "text": c["text"], "licence": "mock:placeholder"})
-    (ROOT / "public" / "voiceovers" / video["id"] / "manifest.json").write_text(json.dumps({"video": video["id"], "clips": manifest}, indent=2) + "\n", encoding="utf-8")
+    (voice_dir(video) / "manifest.json").write_text(json.dumps({"video": video["id"], "clips": manifest}, indent=2) + "\n", encoding="utf-8")
     print(f"mock voice: {len(manifest)} clips → public/voiceovers/{video['id']}/ (placeholder, licence mock:placeholder)")
     return 0
 
@@ -234,9 +269,81 @@ def _voice_mod():
 
 
 def approved(name, env=None):
-    """True only when the review workflow's approval names this scenario (e.g. "car")."""
+    """True only when the review workflow's approval names this scenario (e.g. "car"), or says "queue" for a queued script
+    (the owner approved voicing every Codex-written daily script, 2026-12-08)."""
     env = __import__("os").environ if env is None else env
-    return name in [x.strip().lower() for x in str(env.get(APPROVAL_ENV, "")).split(",") if x.strip()]
+    ok = [x.strip().lower() for x in str(env.get(APPROVAL_ENV, "")).split(",") if x.strip()]
+    return name.lower() in ok or ("queue" in ok and SCENARIOS.get(name, {}).get("queued", False))
+
+
+def ready(video):
+    """(True, "") when every cue has a commercially licensed take of exactly its text that fits its window; else the reason."""
+    man = voice_dir(video) / "manifest.json"
+    if not man.exists():
+        return False, "not voiced yet"
+    clips = {c["cue"]: c for c in json.loads(man.read_text(encoding="utf-8")).get("clips", [])}
+    for k, c in enumerate(video["race"]["narration"]):
+        got = clips.get(k + 1)
+        if not got or got.get("text") != c["text"]:
+            return False, f"cue {k + 1}: no take of the current line"
+        if not str(got.get("licence", "")).startswith("commercial:"):
+            return False, f"cue {k + 1}: take not commercially licensed"
+        if not (ROOT / "public" / c["file"]).exists():
+            return False, f"cue {k + 1}: {c['file']} missing"
+        if got["seconds"] > c["end"] - c["at"] + 0.02:
+            return False, f"cue {k + 1}: take runs {got['seconds']:.2f} s, longer than its window"
+    return True, ""
+
+
+def licence_of(video):
+    """The narration licence recorded with the takes (e.g. commercial:starter)."""
+    man = json.loads((voice_dir(video) / "manifest.json").read_text(encoding="utf-8"))
+    return sorted({c["licence"] for c in man["clips"]})[0]
+
+
+def voice_queue():
+    """Voices every queued script that isn't ready yet (credits only for new or changed lines; ready ones are skipped)."""
+    done = 0
+    for sid, sc in SCENARIOS.items():
+        if not sc.get("queued"):
+            continue
+        video = build(sc, "eleven")
+        ok, why = ready(video)
+        if ok:
+            print(f"{sid}: ready (all takes reused)")
+            continue
+        bad = {k: v for k, v in gate(video).items() if v}
+        if bad:
+            sys.exit(f"{sid}: fails the long-format gate before any voicing: {json.dumps(bad, ensure_ascii=False)}")
+        print(f"{sid}: {why} → voicing")
+        voice_eleven(video, sid)
+        done += 1
+    print(f"voice-queue: {done} script(s) voiced")
+    return 0
+
+
+def review_queue(used=()):
+    """scripts.json with every queued script not used by a daily run yet (each ready), for the review render + verify."""
+    vids = []
+    for sid, sc in SCENARIOS.items():
+        if not sc.get("queued") or f"long:{sid}" in used:
+            continue
+        video = build(sc, "eleven")
+        ok, why = ready(video)
+        if not ok:
+            sys.exit(f"{sid}: {why}")
+        vids.append(video)
+    if not vids:
+        print("review-queue: nothing to review")
+        return 0
+    (ROOT / "scripts.json").write_text(json.dumps({"videos": vids}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (ROOT / "output").mkdir(exist_ok=True)
+    (ROOT / "output" / "voice-licence.txt").write_text(
+        "# Long-script review cuts — QA artifacts, never a daily-video-N delivery.\n"
+        + "".join(f"{v['id']} {licence_of(v)}\n" for v in vids), encoding="utf-8")
+    print("review-queue: " + ", ".join(v["id"] for v in vids))
+    return 0
 
 
 def voice_order(narration):
@@ -264,7 +371,7 @@ def voice_eleven(video, name):
     settings = gv.eleven_settings(model)
     tag = f"eleven|{voice_id}|{model}|{json.dumps(settings, sort_keys=True)}|{va.STUDIO_VERSION}|pad{VOICE_PAD_IN}"
     print(f"voice: {vname} ({voice_id}) · {mname} · {settings} · {note}")
-    folder = ROOT / "public" / "voiceovers" / video["id"]
+    folder = voice_dir(video)
     folder.mkdir(parents=True, exist_ok=True)
     mpath = folder / "manifest.json"
     old = {c["cue"]: c for c in json.loads(mpath.read_text(encoding="utf-8")).get("clips", [])} if mpath.exists() else {}
@@ -342,7 +449,8 @@ def stills_plan(r):
 def verify(mp4):
     mp4 = Path(mp4)
     OUT.mkdir(parents=True, exist_ok=True)
-    video = json.loads((OUT / "plan.json").read_text(encoding="utf-8"))
+    listed = json.loads((ROOT / "scripts.json").read_text(encoding="utf-8")).get("videos", []) if (ROOT / "scripts.json").exists() else []
+    video = next((v for v in listed if v["id"] == mp4.stem), None) or json.loads((OUT / "plan.json").read_text(encoding="utf-8"))
     r = video["race"]
     info = probe(mp4)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
@@ -379,7 +487,7 @@ def verify(mp4):
             elif got > c["end"] - c["at"] + 0.08:
                 fails.append(f"cue {k + 1}: clip runs {got:.2f} s, longer than its {c['end'] - c['at']:.2f} s window")
         if video["voice"] == "eleven":  # the real voice: every take licensed, the first word at 0.20–0.30 s
-            man = ROOT / "public" / "voiceovers" / video["id"] / "manifest.json"
+            man = voice_dir(video) / "manifest.json"
             clips = json.loads(man.read_text(encoding="utf-8")).get("clips", []) if man.exists() else []
             if len(clips) != len(r["narration"]) or not all(str(x.get("licence", "")).startswith("commercial:") for x in clips):
                 fails.append("real voice: not every cue has a commercially licensed take")
@@ -411,17 +519,23 @@ def verify(mp4):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["plan", "voice", "verify"])
+    ap.add_argument("step", choices=["plan", "voice", "verify", "voice-queue", "review-queue"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--mock", action="store_true", help="voice: placeholder clips (no API call, no credits)")
     ap.add_argument("--eleven", action="store_true", help="plan / voice: the real ElevenLabs voice (owner-approved review cut only)")
     a = ap.parse_args()
+    if a.step == "voice-queue":
+        sys.exit(voice_queue())
+    if a.step == "review-queue":
+        hist = ROOT / "history" / "used-topics.json"
+        used = {h.get("key") for h in json.loads(hist.read_text(encoding="utf-8")).get("used", [])} if hist.exists() else set()
+        sys.exit(review_queue(used))
     if a.step == "plan":
         sys.exit(plan(a.arg or "car", "eleven" if a.eleven else "mock"))
     if a.step == "voice":
         planned = json.loads((OUT / "plan.json").read_text(encoding="utf-8"))
         if a.eleven:
-            sys.exit(voice_eleven(planned, next(k for k, sc in SCENARIOS.items() if sc["id"] == planned["id"])))
+            sys.exit(voice_eleven(planned, next(k for k, sc in SCENARIOS.items() if sc["id"] == planned["id"])))  # noqa: E501
         if not a.mock:
             sys.exit("Pick --mock (placeholder, no credits) or --eleven (real voice: spends ElevenLabs credits and needs the owner's go-ahead).")
         sys.exit(voice_mock(planned))

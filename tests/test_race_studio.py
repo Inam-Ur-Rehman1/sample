@@ -1353,6 +1353,49 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         self.assertIn("volume={s.volume * sfxClear(r, s.at)}", read(f"{RACE_DIR}/RaceStudio.tsx"))
         self.assertFalse(rs.check(self.video, [], st._gen().race_safety_failures)["structure"])
 
+    def test_codex_qa_opening_lead_crosses_over_at_the_reversal(self):
+        # Codex QA (2026-12-08): the opening line says the newest car leads — the board has to agree at 0.25 s and 6.75 s,
+        # then cross over to USED CAR at the reversal (35.2–42 s), before NEW CAR racks at 47 s
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30;"
+                   " const grip = (i, s) => { const x = r.racers[i];"
+                   "   if (x.out === undefined) return 90 - 52 * Math.pow(Math.min(1, s / r.finish), 1.2);"
+                   "   const lead = m.isLongLead(r, i), g0 = lead ? m.LEAD_GRIP : [88, 82, 85, 79][i % 4];"
+                   "   return s >= x.out ? 0 : g0 * (1 - Math.pow(Math.min(1, s / x.out), lead ? m.LEAD_POW : 1.6)); };"
+                   " let cross = null; for (let s = 0; s < 47; s += 0.05) if (cross === null && grip(1, s) > grip(0, s)) cross = s;"
+                   " return { a: [grip(0, 0.25), grip(1, 0.25)], b: [grip(0, 6.75), grip(1, 6.75)], cross,"
+                   "   others: [0.25, 6.75].map((s) => Math.max(grip(2, s), grip(3, s))), lead: r.racers.map((_, i) => m.isLongLead(r, i)) };")
+        self.assertEqual(got["lead"], [True, False, False, False])
+        for new, used in (got["a"], got["b"]):
+            self.assertGreaterEqual(new - used, 5)  # a readable lead (whole % on the board)
+        self.assertTrue(all(o < 98 - 5 for o in got["others"]))
+        self.assertTrue(35.2 <= got["cross"] <= 42.0, got["cross"])
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("lead ? LEAD_GRIP : [88, 82, 85, 79][i % 4]", bb)
+        self.assertIn("lead ? LEAD_POW : 1.6", bb)
+        daily, _, _ = sample("barbell-elimination")  # the daily board is unchanged
+        self.assertFalse(node("spec.ts", f"const r = {json.dumps(daily['race'])}; return r.racers.some((_, i) => m.isLongLead(r, i));"))
+
+    def test_codex_qa_caption_mask_and_clean_prompt_hold(self):
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30, p = Math.round(r.prompt_at * T);"
+                   " const mask = (s) => m.captionMask(r, s * T);"
+                   " return { fails: [15, 31, 47].map((o) => [mask(o - 0.2), mask(o + 0.07), mask(o + 0.6), mask(o + 1.2)]),"
+                   "   quiet: [mask(5), mask(24), mask(40), mask(58), mask(65.5)],"
+                   "   hud: [m.hudHide(true, p - m.PROMPT_LEAD - m.HUD_FADE, p), m.hudHide(true, p - m.PROMPT_LEAD, p), m.hudHide(true, p, p)],"
+                   "   daily: [m.hudHide(false, p, p), m.hudHide(false, p + 4, p), m.captionMask({ ...r, format: undefined }, 15.07 * T)],"
+                   "   top: m.CAPTION_MASK_TOP, lead: m.PROMPT_LEAD };")
+        for k in got["fails"]:  # solid from just before the callout's entrance through its hold
+            self.assertTrue(all(v == 1 for v in k), k)
+        self.assertEqual(got["quiet"], [0, 0, 0, 0, 0])  # no mask outside the fail beats
+        self.assertEqual(got["top"], 1280)  # 20 px above the Zone C callout band (y 1300)
+        self.assertEqual(got["hud"], [0, 1, 1])  # the HUD is gone before the prompt pops in …
+        self.assertLessEqual(got["lead"], 6)  # … ≤ 0.2 s ahead of prompt_at, so the line reads alone from prompt_at to the end
+        self.assertEqual(got["daily"], [0, 1, 0])  # daily videos keep their old ending and have no mask
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("at={long ? promptAt - PROMPT_LEAD : promptAt}", studio)
+        self.assertIn("mask > 0 &&", studio)
+
     def test_music_ducks_under_every_spoken_line(self):
         got = node("spec.ts", "const c = [{ at: 1, end: 3 }]; const fps = 60;"
                                      " return { before: m.duckAt(c, 0, fps), ramp: m.duckAt(c, Math.round(0.94 * fps), fps), mid: m.duckAt(c, 2 * fps, fps),"
@@ -1416,6 +1459,140 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         self.assertEqual(rate(order[0]), max(rate(k) for k in order))  # the densest cue is voiced (and checked) first
         self.assertEqual(sorted(order), list(range(len(self.r["narration"]))))
 
+
+
+def queued_script(sid="long-test-01"):
+    """A queue file built from the Car scenario (the schema Codex writes)."""
+    sc = json.loads(json.dumps(st.CAR))
+    sc.update({"id": sid, "layout": "barbell-elimination"})
+    return sc
+
+
+class LongDailyQueueTests(unittest.TestCase):
+    """Owner, 2026-12-08: 1 min+ narrated videos every 4 hours, Codex writes every script, phased (barbell first)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "q").mkdir()
+
+    def write_queue(self, *scripts):
+        for k, sc in enumerate(scripts):
+            (self.tmp / "q" / f"{k:03d}-{sc['id']}.json").write_text(json.dumps(sc), encoding="utf-8")
+        return st.load_queue(self.tmp / "q")
+
+    def clear_queue(self):
+        for f in (self.tmp / "q").glob("*"):
+            f.unlink()
+
+    def voice(self, video, licence="commercial:starter", long_by=0.0):
+        """Fake committed takes under <tmp>/public/voiceovers/long/<id>/ (no audio, no credits)."""
+        clips = []
+        for k, c in enumerate(video["race"]["narration"]):
+            f = self.tmp / "public" / c["file"]
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(b"ID3")
+            clips.append({"cue": k + 1, "file": c["file"], "at": c["at"], "end": c["end"], "text": c["text"], "licence": licence,
+                          "seconds": round(c["end"] - c["at"] - 0.3 + (long_by if k == 3 else 0), 2), "first_word_s": c["at"] + 0.02})
+        (f.parent / "manifest.json").write_text(json.dumps({"video": video["id"], "clips": clips}), encoding="utf-8")
+
+    def test_queue_files_load_in_name_order_and_bad_ones_stop_the_run(self):
+        q = self.write_queue(queued_script("long-b"), queued_script("long-a"))
+        self.assertEqual(list(q), ["long-b", "long-a"])  # file-name order, not id order
+        self.assertTrue(all(sc["queued"] for sc in q.values()))
+        self.assertIsInstance(q["long-a"]["narration"][0], tuple)
+        self.clear_queue()
+        bad = queued_script("long-rope")
+        bad["layout"] = "rope-climb-race"  # phase 1 = barbell only
+        with self.assertRaises(ValueError):
+            self.write_queue(bad)
+        self.clear_queue()
+        broken = queued_script("long-x")
+        del broken["meta"]
+        with self.assertRaises(ValueError):
+            self.write_queue(broken)
+        self.clear_queue()
+        with self.assertRaises(ValueError):
+            self.write_queue(queued_script("same"), queued_script("same"))
+
+    def test_queued_takes_live_in_git_and_are_ready_only_when_licensed_exact_and_inside_their_windows(self):
+        sc = self.write_queue(queued_script())["long-test-01"]
+        video = st.build(sc, "eleven")
+        self.assertTrue(all(c["file"].startswith("voiceovers/long/long-test-01/") for c in video["race"]["narration"]))
+        self.assertNotIn("voiceovers/long", (ROOT / ".gitignore").read_text(encoding="utf-8"))  # committed with the script
+        with mock.patch.object(st, "ROOT", self.tmp):
+            self.assertEqual(st.ready(video), (False, "not voiced yet"))
+            self.voice(video)
+            self.assertEqual(st.ready(video), (True, ""))
+            self.assertEqual(st.licence_of(video), "commercial:starter")
+            self.voice(video, long_by=1.0)
+            self.assertIn("longer than its window", st.ready(video)[1])  # never sped up — Codex trims the line
+            self.voice(video, licence="mock:placeholder")
+            self.assertIn("not commercially licensed", st.ready(video)[1])
+            self.voice(video)
+            changed = json.loads(json.dumps(video))
+            changed["race"]["narration"][2]["text"] += " Again."
+            self.assertIn("cue 3", st.ready(changed)[1])  # an edited line needs a new take
+
+    def test_queue_approval_covers_queued_scripts_only(self):
+        q = self.write_queue(queued_script())
+        with mock.patch.dict(st.SCENARIOS, q):
+            self.assertTrue(st.approved("long-test-01", {st.APPROVAL_ENV: "queue"}))
+            self.assertFalse(st.approved("car", {st.APPROVAL_ENV: "queue"}))  # the fixture keeps its own approval
+            self.assertFalse(st.approved("long-test-01", {}))
+
+    def test_each_slot_takes_the_next_ready_unused_script_else_the_short_race(self):
+        q = self.write_queue(queued_script("long-1"), queued_script("long-2"))
+        with mock.patch.object(st, "ROOT", self.tmp), mock.patch.dict(st.SCENARIOS, q):
+            self.assertIsNone(gen.long_pick([], st))  # nothing voiced → the short race
+            for sid in q:
+                self.voice(st.build(q[sid], "eleven"))
+            video, res, sid = gen.long_pick([], st)
+            self.assertEqual(sid, "long-1")
+            self.assertFalse(any(res.values()), res)
+            self.assertEqual(video["race"]["format"], "long")
+            self.assertEqual(gen.long_pick([{"key": "long:long-1"}], st)[2], "long-2")
+            self.assertIsNone(gen.long_pick([{"key": "long:long-1"}, {"key": "long:long-2"}], st))
+            self.assertEqual(gen.long_pick([{"key": "long:long-1"}], st, only="long-1")[2], "long-1")  # a remake rebuilds it
+            entry = gen.long_entry(video, sid, "20991231-04")
+            self.assertEqual((entry["key"], entry["format"], entry["slot"], entry["source"], entry["winner"]),
+                             ("long:long-1", "race-long", "20991231-04", "daily", "USED CAR"))
+
+    def test_a_long_slot_writes_a_deliverable_pair_with_the_narration_licence(self):
+        q = self.write_queue(queued_script("long-1"))
+        out = self.tmp / "gh-output"
+        with mock.patch.object(st, "ROOT", self.tmp), mock.patch.dict(st.SCENARIOS, q), \
+                mock.patch.object(gen, "ROOT", self.tmp), mock.patch.object(gen, "REPORT", self.tmp / "output" / "compliance.json"), \
+                mock.patch.object(gen, "LICENCE", self.tmp / "output" / "voice-licence.txt"), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": ""}):
+            self.voice(st.build(q["long-1"], "eleven"))
+            video, res, sid = gen.long_pick([], st)
+            gen.write_long(video, res, gen.long_entry(video, sid, "20991231-04"), st)
+        lic = (self.tmp / "output" / "voice-licence.txt").read_text(encoding="utf-8")
+        self.assertRegex(lic, r"(?m)^long-1 commercial:starter$")  # the Drive delivery's ^<id> commercial: rule
+        self.assertTrue((self.tmp / "output" / "long-1.json").exists())  # the sidecar, same base name as the MP4
+        self.assertEqual(json.loads((self.tmp / "scripts.json").read_text(encoding="utf-8"))["videos"][0]["voice"], "eleven")
+        self.assertIn("long=true", out.read_text(encoding="utf-8"))
+        self.assertIn("voiced=false", out.read_text(encoding="utf-8"))  # the 4-hour run never calls ElevenLabs
+
+    def test_workflows_voice_only_in_the_labelled_pr_and_verify_long_daily_videos(self):
+        text = read(".github/workflows/long-scripts-review.yml")
+        on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]
+        self.assertIn("types: [labeled]", on)
+        self.assertNotIn("push", on)
+        self.assertNotIn("schedule", on)
+        self.assertIn("github.event.label.name == 'long-voice'", text)
+        steps = text.split("      - name: ")
+        with_key = [x for x in steps if "ELEVENLABS_API_KEY" in x]
+        self.assertEqual(len(with_key), 1)
+        self.assertIn("status_trap.py voice-queue", with_key[0])
+        self.assertIn("git add public/voiceovers/long", text)
+        self.assertIn("name: long-scripts-review", text)
+        self.assertFalse([n for n in re.findall(r"^\s+name: (\S+)$", text, re.M) if n.startswith("daily-video")])
+        daily = read(".github/workflows/daily-forever-render.yml")
+        self.assertIn("if: steps.pick.outputs.long == 'true'", daily)
+        self.assertIn("status_trap.py verify", daily)
+        pick = [x for x in daily.split("      - name: ") if "auto-generate-daily.py ${{" in x][0]
+        self.assertNotIn("ELEVENLABS", pick)
 
 if __name__ == "__main__":
     unittest.main()

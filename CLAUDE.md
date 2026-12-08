@@ -88,6 +88,19 @@ after QA passes, outside the :00–:25 render windows).
   re-masters with the gain corrected and the ceiling lowered (≤ 4 passes), so loudness and peak pass in the same encode. Long fixtures use the procedural synth (the cached ElevenLabs tracks are 30 s).
 - **Voice:** `voice --mock` writes a speech-shaped placeholder per cue (no API, no credits; licence `mock:placeholder`, which
   the Drive delivery refuses). Voicing the real lines with ElevenLabs spends credits — ask the owner first.
+- **Daily 1 min+ rollout, phase 1 = barbell (owner, 2026-12-08: "1 min plus videos are the plan from now on", same 4-hour
+  schedule; "Codex writes every script"; "Phase it"):** Codex writes one JSON per video in `config/long-scripts/` (the `CAR`
+  fields + `layout`; optional `seconds` / `finish` / `prompt_at`; `load_queue`, file-name order; any layout other than
+  `LONG_LAYOUTS` = `barbell-elimination` is refused). The PR gets the label **`long-voice`** →
+  `.github/workflows/long-scripts-review.yml` voices every line without a licensed take (`voice-queue`, approval token
+  `queue`; unchanged takes reused), **commits the takes** to the PR branch under `public/voiceovers/long/<id>/`, renders a
+  review cut of every unused script (`review-queue`) and verifies each (artifact `long-scripts-review`, never delivered).
+  Codex QAs; the owner merges. Each 4-hour run (`auto-generate-daily.py` → `cmd_long` / `long_pick`) takes the first queued
+  script that is `ready` (every take = its exact text, `commercial:` licence, inside its window) and passes the long gate,
+  history key `long:<id>` (`format: "race-long"`), licence line from the manifest, `long=true` → the workflow runs
+  `status_trap.py verify` before the artifact (no delivery if it fails). It never calls ElevenLabs. An empty queue → the
+  usual short race (`--short` forces it); `--remake-today` rebuilds a long slot from its script. Fewer than 6 unused
+  scripts left → a warning in the run log (ask Codex for more). Rope / mountain / escape / pull-up follow in later phases.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
