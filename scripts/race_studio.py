@@ -26,6 +26,14 @@ MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase")
 STATIONARY_GAP = 3
 BARBELL_GAP = 5
 SECONDS = (18.0, 23.0)
+# Long format (owner, 2026-12-08: Stickman Finance switches to 1 min+ narrated videos — built first as test fixtures by
+# scripts/status_trap.py, never by the 4-hour runs): a race spec with "format": "long" is held to LONG_SECONDS and its own
+# pacing / narration rules below; every 18–23 s daily video keeps the gate above, unchanged.
+LONG_SECONDS = (60.0, 120.0)
+LONG_TWIST_GAP = 8.0  # a fail, an insert (a new consequence), the finish or the prompt at least every 8 s
+VOICE_FIRST = (0.2, 0.3)  # the first spoken word lands 0.20–0.30 s in
+VOICE_CLEAR = 0.2  # the voice ends this long before the prompt, so the one-line question and the loop stay clear
+VOICE_RATE = 3.2  # words per second of a cue window, at most (conversational English is about 2.3–2.8)
 PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
 PROMPT_MIN = 56  # px: the smallest size the one-line end prompt may set at (zones.ts promptLayout floor)
 UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
@@ -106,8 +114,51 @@ CARD_W = 784  # the 800 px column minus a little air
 SLOT_HOURS = 4
 PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
 # High-RPM "Stickman Finance" (user, 2026-12-04): the race mechanics are unchanged; the cast, counters, props and SEO are money
-RACE_TAGS = ["shorts", "finance", "personalfinance", "moneymindset", "stickman"]
-RACE_HASHTAGS = "#shorts #finance #personalfinance #moneymindset #stickman"
+# Tags (Stickman Finance audit, 2026-12-08: every sidecar repeated the same 5): the 3 core tags + 2 scenario tags picked from
+# the layout / hazard and the cast (crc32 — no draw from the slot's random stream, so a slot's cast and beats are unchanged).
+# The description's hashtag line is the same five, in the same order (upload_meta.build_race / validate_race).
+CORE_TAGS = ["shorts", "finance", "stickman"]
+SCENARIO_TAGS = {
+    "barbell-elimination": [("bills", "budgeting"), ("debt", "moneyhabits"), ("bills", "debtfree")],
+    "pullup-bar-endurance": [("compoundinterest", "longterm"), ("investing", "compounding"), ("networth", "moneyhabits")],
+    "rope-climb-race": [("networth", "compounding"), ("investing", "wealthbuilding"), ("saving", "networth")],
+    "mountain-climb-race": [("networth", "investing"), ("compounding", "wealthbuilding"), ("inflation", "networth")],
+    "escape-chase": {"fire": [("inflation", "costofliving")], "flood": [("bills", "budgeting")], "toxic": [("debt", "debtfree")],
+                     "sand": [("taxes", "budgeting")]},
+}
+RACE_TAGS = CORE_TAGS  # legacy name: the fixed part of every race video's tags
+RACE_HASHTAGS = "#shorts #finance #stickman"  # legacy name: the fixed part of the hashtag line
+
+
+def scenario_tags(spec):
+    """The 5 tags of a race video: CORE_TAGS + 2 scenario tags that fit its layout (escape: its hazard), picked from the cast."""
+    opts = SCENARIO_TAGS.get(spec["layout"], [("moneyhabits", "budgeting")])
+    if isinstance(opts, dict):
+        opts = opts.get(spec.get("hazard", "fire"), opts["fire"])
+    h = zlib.crc32("|".join(x["name"] for x in spec["racers"]).encode())
+    return CORE_TAGS + list(opts[h % len(opts)])
+
+
+def hashtags(tags):
+    return " ".join(f"#{t}" for t in tags)
+
+
+# Cast aliases (audit, 2026-12-08: HUSTLER + SIDE HUSTLE were in one 3-way cast): names from the same meaning group never
+# share a cast, whatever their roles or the layout. Matching ignores case and spacing; display names stay as they are.
+ALIAS_GROUPS = [{"HUSTLER", "SIDE HUSTLE"}, {"BIG SALARY", "PAYCHECK"}, {"RAISE", "PROMOTION"}, {"RICH", "1%"}]
+_norm_name = lambda n: " ".join(str(n).upper().split())
+
+
+def alias_clash(names):
+    """The first pair of names in `names` that belong to one meaning group (ALIAS_GROUPS), or None."""
+    seen = {}
+    for n in names:
+        for g, group in enumerate(ALIAS_GROUPS):
+            if _norm_name(n) in group:
+                if g in seen and seen[g] != _norm_name(n):
+                    return seen[g], _norm_name(n)
+                seen[g] = _norm_name(n)
+    return None
 
 COLORS = {  # glowing, colour-coded — every financial mindset / wealth tier has its own hue
     "SPENDER": "255, 72, 86", "DEBT": "205, 60, 60", "IMPULSE": "255, 150, 90", "POOR": "150, 172, 205", "BROKE": "176, 152, 140",
@@ -119,6 +170,8 @@ COLORS = {  # glowing, colour-coded — every financial mindset / wealth tier ha
     "INVESTOR": "74, 222, 128", "COMPOUND": "250, 204, 21", "1%": "255, 214, 120", "INDEX FUND": "80, 222, 255", "DIVIDENDS": "130, 240, 200",
     "ASSETS": "110, 200, 255", "REAL ESTATE": "150, 210, 255",
     "???": "205, 212, 255",
+    # status-trap long-format cast (scripts/status_trap.py, 2026-12-08) — not in TRAITS, so the 4-hour runs never cast them
+    "NEW CAR": "255, 196, 70", "USED CAR": "74, 222, 128", "LEASE": "168, 120, 255", "ONE PERCENT": "255, 118, 58",
 }
 ALTS = ["255, 72, 86", "90, 170, 255", "160, 255, 90", "255, 196, 70", "168, 120, 255", "255, 110, 199", "80, 222, 255", "255, 140, 50"]
 TRAITS = {
@@ -199,8 +252,10 @@ HOOKS = {
     "pullup-bar-endurance": "{Q}, {B} and {W} start with the same paycheck. Watch year 1 to year 30.",
     "rope-climb-race": "{S1} and {S2} spend their $1,000 fast, but the slow start compounds.",
     "mountain-climb-race": "{F} celebrates paper gains while inflation picks off the climbers one by one.",
-    "escape-chase": "{S} sprints ahead while {haz} swallows the slow ones, but the runner in last place isn't done yet.",
+    "escape-chase": "{S} sprints ahead while {haz} {haz_verb} the slow ones, but the runner in last place isn't done yet.",
 }
+# the hazard word agrees with its verb (audit, 2026-12-08: "taxes swallows" → "taxes swallow")
+HAZARD_VERB = {"INFLATION": "swallows", "BILLS": "swallow", "DEBT": "swallows", "TAXES": "swallow"}
 CTAS = ["Spend, save, or invest?", "Which one are you?", "Which one are you right now?"]
 PINS = ["Be honest: spender, saver or investor?", "Which one were you with your first paycheck?", "Spend, save, or invest: which one are you?",
         "Who did you pick to win the $1,000 test?", "Which money habit is the hardest to break?"]
@@ -441,7 +496,7 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             spec = {"finish": fin, "hazard": hz}
             names = {"S": sg, "B": b, "C": c, "W": w, "HAZ": HAZARDS[hz]}
         names_all = [x["name"] for x in racers]
-        if len(set(names_all)) != len(names_all):
+        if len(set(names_all)) != len(names_all) or alias_clash(names_all):
             continue
         if layout not in MOVING and not all(board_fits(n, len(racers)) for n in names_all):
             continue  # a scoreboard cell must hold the name at ≥ 16 px
@@ -489,6 +544,7 @@ def attention_moments(r):
             t = x["out"]
             m += [t - k("pre"), t, t + k("hold"), t + k("pan")]
     m += [e["at"] for e in r.get("events", [])]
+    m += [d["at"] for d in r.get("inserts", [])]  # long format: a new consequence lands
     if r.get("false_peak") is not None:
         m.append(r["false_peak"])
     fin = r["finish"]
@@ -515,11 +571,12 @@ def _reset_free(r, at, resets):
     return all(at >= s["at"] + RESET_LEN or at + RESET_LEN <= s["at"] for s in resets)
 
 
-def plan_resets(r, lead):
+def plan_resets(r, lead, seed=(), rounds=4):
     """The opening tease on the fake-out lead, then a push-in wherever the 40 % / 80 % marks or a > 4 s stretch has no reset
-    (deterministic: no random draws, so a slot's cast and titles stay what the seed gave them)."""
+    (deterministic: no random draws, so a slot's cast and titles stay what the seed gave them). `seed` = resets planned up
+    front (a long video's push-ins onto its inserts), `rounds` = gap-filling passes (a 66 s video needs more than 4)."""
     z = TEASE_Z_MOVING if r.get("layout") in MOVING else TEASE_Z
-    resets = [{"at": TEASE_AT, "focus": lead, "z": z}]
+    resets = sorted([{"at": TEASE_AT, "focus": lead, "z": z}] + [dict(x) for x in seed], key=lambda x: x["at"])
     def focus_after(at):  # the racer the next beat is about: the next to fail, else the winner
         nxt = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if x.get("out") is not None and x["out"] > at)
         return nxt[0][1] if nxt else next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
@@ -538,7 +595,7 @@ def plan_resets(r, lead):
         r["resets"] = resets
         if not any(abs(a - t) <= MARK_TOL for a in attention_moments(r)):
             add_near(t, (t, t - hold))
-    for _ in range(4):  # fill any stretch longer than RESET_GAP
+    for _ in range(rounds):  # fill any stretch longer than RESET_GAP
         r["resets"] = resets
         pts = [0.0] + attention_moments(r) + [r["seconds"]]
         gaps = [(b - a, a, b) for a, b in zip(pts, pts[1:]) if b - a > RESET_GAP]
@@ -552,11 +609,43 @@ def seo(layout, names, rnd):
     fmt = {k: (title_case(v) if isinstance(v, str) else v) for k, v in names.items()}
     fmt["haz"] = str(names.get("HAZ", "inflation")).lower()
     fmt["HAZT"] = str(names.get("HAZ", "inflation")).capitalize()
+    fmt["haz_verb"] = HAZARD_VERB.get(str(names.get("HAZ", "INFLATION")).upper(), "swallows")
     titles = [t.format(**fmt) for t in TITLES[layout]]
     fitting = [t for t in titles if len(t) + len(" #shorts") < 65]
     title = rnd.choice(fitting[:2] or fitting or [titles[-1]])
     hook = HOOKS[layout].format(**fmt)
     return title, hook, rnd.choice(CTAS), rnd.choice(pins_for(layout))  # the last draw: the cast and beats never depend on it
+
+
+def is_long(r):
+    return r.get("format") == "long"
+
+
+def narration_failures(video):
+    """Long format: a timed voiceover — voice "eleven" (licensed ElevenLabs clips) or "mock" (a placeholder track for pipeline
+    tests: its licence line is not commercial:, so the Drive delivery can never take it). Cues are in order, never overlap,
+    the first word lands 0.20–0.30 s in, the voice ends at least 0.2 s before the prompt, each read fits its window
+    (at most 3.2 words/s) and each cue names its clip."""
+    r, f = video["race"], []
+    cues = r.get("narration") or []
+    if video.get("voice") not in ("eleven", "mock"):
+        f.append("a long-format video is narrated: voice eleven (licensed) or mock (test placeholder)")
+    if not cues:
+        return f + ["a long-format video needs its narration cues"]
+    if not VOICE_FIRST[0] <= cues[0]["at"] <= VOICE_FIRST[1]:
+        f.append(f"the first spoken word lands at {cues[0]['at']} s (want {VOICE_FIRST[0]}–{VOICE_FIRST[1]} s)")
+    for k, c in enumerate(cues):
+        if not c.get("text", "").strip() or not str(c.get("file", "")).strip() or c["end"] <= c["at"]:
+            f.append(f"cue {k + 1} needs text, a clip and end > at")
+            continue
+        if k and c["at"] < cues[k - 1]["end"]:
+            f.append(f"cue {k + 1} starts before cue {k} ends")
+        rate = len(c["text"].split()) / (c["end"] - c["at"])
+        if rate > VOICE_RATE + 1e-9:
+            f.append(f"cue {k + 1} needs {rate:.1f} words/s (max {VOICE_RATE}): trim the wording, never speed the read")
+    if cues[-1]["end"] > r["prompt_at"] - VOICE_CLEAR + 1e-9:
+        f.append(f"the voice runs to {cues[-1]['end']} s; it must end by {r['prompt_at'] - VOICE_CLEAR:.1f} s (the prompt and loop stay clear)")
+    return f
 
 
 # ── checks (the race part of the compliance gate) ────────────────────────────────────────────────────────────────────
@@ -582,21 +671,32 @@ def check(video, used, safety, mode="fresh"):
         f["structure"].append("first fail after 2 s, last fail ≥ 3.1 s before the finish (camera: fail → pan → wide → winner)")
     if not (r["finish"] < r["prompt_at"] < r["seconds"]):
         f["structure"].append("finish < debate prompt < end")
-    if not SECONDS[0] <= r["seconds"] <= SECONDS[1]:
-        f["structure"].append(f"runtime {r['seconds']} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
+    long = is_long(r)
+    lo, hi = LONG_SECONDS if long else SECONDS
+    if not lo <= r["seconds"] <= hi:
+        f["structure"].append(f"runtime {r['seconds']} s outside {lo:.0f}–{hi:.0f} s" + (" (long format)" if long else ""))
     if r["seconds"] - r["prompt_at"] > 1.0 + 1e-9:  # tight loop: the prompt lands, then the video cuts back to frame 0
         f["structure"].append(f"the end prompt holds {r['seconds'] - r['prompt_at']:.1f} s (max 1.0 s)")
     # underdog twist: the winner starts last while the others flash a money taunt (TAUNTS) in the first seconds
     if lay in UNDERDOG and (r.get("twist") != "underdog" or not any(b["text"] in TAUNTS and b["at"] <= 2.5 for x in racers if not x.get("winner") for b in x.get("bubbles", []))):
         f["structure"].append("no underdog twist (the winner starts last while the others flash a money taunt)")
-    if video.get("voice") != "none":
+    if long:
+        f["structure"] += narration_failures(video)
+    elif video.get("voice") != "none" or r.get("narration"):
         f["structure"].append("race videos have no voiceover (voice: none)")
     # plot-twist pacing (user, 2026-12-03): a twist (fail, time jump, false peak, finish, prompt) at least every 6 s
     twists = sorted([x["out"] for x in racers if "out" in x] + [e["at"] for e in r.get("events", [])] + [r["finish"], r["prompt_at"]]
-                    + ([r["false_peak"]] if r.get("false_peak") else []))
-    gap = max(b - a for a, b in zip([0.0] + twists, twists))
-    if gap > TWIST_GAP + 1e-9:
-        f["structure"].append(f"{gap:.1f} s without a twist (max {TWIST_GAP:.0f} s)")
+                    + ([r["false_peak"]] if r.get("false_peak") else []) + [d["at"] for d in r.get("inserts", [])])
+    gap, cap = max(b - a for a, b in zip([0.0] + twists, twists)), (LONG_TWIST_GAP if long else TWIST_GAP)
+    if gap > cap + 1e-9:
+        f["structure"].append(f"{gap:.1f} s without a twist (max {cap:.0f} s)")
+    if not long and r.get("inserts"):
+        f["structure"].append("inserts are a long-format beat")
+    for d in r.get("inserts", []):
+        if d.get("kind") not in ("plate", "rep", "stall", "short") or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
+            f["structure"].append(f"insert {d} needs kind plate / rep / stall / short, a racer and a time before the finish")
+        elif racers[d["racer"]].get("out") is not None and d["at"] >= racers[d["racer"]]["out"]:
+            f["structure"].append(f"insert at {d['at']} s lands on {racers[d['racer']]['name']} after they are out")
     # pattern resets (user, 2026-12-03): one at least every 4 s, one around 40 % and one around 80 % of the runtime
     agap = attention_gap(r)
     if agap > RESET_GAP + 1e-9:
@@ -628,8 +728,19 @@ def check(video, used, safety, mode="fresh"):
         f["inauthentic_content"].append(f"winner {w} headlined within the last {WINNER_WINDOW} videos")
     # advertiser-friendly
     txt = " ".join([r["header"], r["end_prompt"], video.get("seo_title", ""), video.get("hook", ""), video.get("pinned_comment", "")]
+                   + [c.get("text", "") for c in r.get("narration", [])]
                    + [x["name"] for x in racers] + [x.get("callout", "") for x in racers] + [b["text"] for x in racers for b in x.get("bubbles", [])])
     f["advertiser_friendly"] += safety(txt)
+    clash = alias_clash([x["name"] for x in racers])
+    if clash:
+        f["inauthentic_content"].append(f"cast pairs two names with one meaning: {clash[0]} + {clash[1]}")
+    # the title's cast is the rendered cast (audit, 2026-12-08): every "A vs B vs C" name is a racer on screen
+    head = video.get("seo_title", "").split(":")[0]
+    if " vs " in head:
+        on_screen = {title_case(x["name"]) for x in racers} | {"???"}
+        for part in head.split(" vs "):
+            if part.strip() not in on_screen:
+                f["honest_metadata"].append(f"title names “{part.strip()}”, who is not in the rendered cast")
     # honest dollar stakes (user, 2026-12-04): every amount in the title, description and pinned comment is one the video shows
     shown = title_amounts(r)
     for field, text in (("title", video.get("seo_title", "")), ("description", video.get("description", "")),

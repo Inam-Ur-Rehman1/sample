@@ -42,8 +42,13 @@ camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from 
   description and pinned comment must be one the video shows (`title_amounts`, checked as `honest_metadata`): the $1,000 →
   $1M climb (rope, mountain, the pull-up's net worth), the bills pile (barbell), a runner's $0 cushion (escape) — so no
   "$100/mo" lines (no video shows a monthly amount, and they read as promised returns), and the "$1,000 test" pin only on
-  the climbs (`pins_for`). 2-line description ending "#shorts #finance #personalfinance #moneymindset
-  #stickman", tags exactly `shorts, finance, personalfinance, moneymindset, stickman`, a money-debate pinned comment.
+  the climbs (`pins_for`). **Tags rotate (audit, 2026-12-08):** `shorts, finance, stickman` + 2 scenario tags
+  (`scenario_tags` / `SCENARIO_TAGS`: by layout, the escape by its hazard, picked from the cast by crc32 — no random draw), and
+  the 2-line description ends with those same five as hashtags in the same order (`upload_meta.build_race` / `validate_race`
+  check both together); a money-debate pinned comment. The title's "A vs B vs C" names are always racers on screen.
+- **Cast aliases (audit, 2026-12-08):** names from one meaning group never share a cast (`ALIAS_GROUPS`: HUSTLER / SIDE
+  HUSTLE, BIG SALARY / PAYCHECK, RAISE / PROMOTION, RICH / 1%; case and spacing ignored) — `build_race` skips them, `check`
+  rejects them. The escape hook's verb agrees with its hazard (`HAZARD_VERB`: "inflation swallows", "bills swallow").
 - **Safety:** race text may show plain dollar amounts (`race_safety_failures` in `auto-generate-daily.py`), but every promise /
   scheme phrase stays banned (get rich quick, passive income, make money, earn $N, guaranteed returns, risk-free, crypto,
   forex, millionaire, stock tips…). Never give financial advice or promise returns in any text.
@@ -53,6 +58,36 @@ camera, 18–23 s gate, compliance gate, Drive delivery, no YouTube upload from 
 - **Test render on every PR:** `.github/workflows/finance-test-render.yml` (typecheck, lint, simulate, full tests, then one
   19–20 s sample on a 2099 slot → `scripts/finance-test-render.py verify`: 1080x1920, 60 fps, h264 bt709 yuv420p, -14 ± 1 LUFS,
   stills; artifact "finance-test-render", never delivered). Tests: `StickmanFinanceTests` in `tests/test_race_studio.py`.
+
+## Long format — 1 min+ narrated videos (owner, 2026-12-08; built as test fixtures first)
+The owner moved Stickman Finance to **60 s+ videos with a spoken voiceover**. The 4-hour runs are unchanged (18–23 s,
+`voice: "none"`) until the fixtures pass QA and the owner approves a rollout. The team brief is the Google Doc "Stickman
+Finance Daily Brief & Viral Log" (Codex writes the beat maps + scripts, Claude Code builds, Codex QAs the PR; merge only
+after QA passes, outside the :00–:25 render windows).
+- **Fixture builder:** `scripts/status_trap.py` (`plan car` → `voice --mock` → `generate-audio-assets.py --race` →
+  `render-all.mjs` → `write-upload-meta.py` → `verify output/status-trap-car.mp4`). CI: `.github/workflows/status-trap-fixture.yml`
+  (artifact `status-trap-fixture`, never `daily-video-N`). Car (barbell, NEW CAR / USED CAR / LEASE / ONE PERCENT → USED CAR)
+  is built; Phone (rope) and Status Trap (mountain) follow once Car is approved.
+- **Gate** (`race_studio.check` when `race.format == "long"`, isolated from the daily rules): 60–120 s (`LONG_SECONDS`), a plot
+  beat (fail / insert / finish / prompt) at least every 8 s (`LONG_TWIST_GAP`), the 4 s attention-reset rule as before
+  (`plan_resets(..., seed=, rounds=40)`), voice `eleven` or `mock`, cues in order and non-overlapping, the first word at
+  0.20–0.30 s, ≤ 3.2 words/s per cue window (trim words, never speed the read), the voice ends ≥ 0.2 s before the prompt.
+  A daily-length video may not carry `narration` or `inserts`.
+- **Spec fields:** `format: "long"`, `narration: [{at, end, text, file}]` (clips in `public/`), `inserts: [{at, racer, kind}]`
+  — `plate` drops a crimson bill plate onto that lifter's bar (the plates stay bigger, a clank + small shake), `rep` pulses a
+  gold ring on a clean rep. NEW CAR carries a swinging car key (`carkey` prop).
+- **Codex QA fixes (2026-12-08, long format only — daily videos unchanged):** the surge racer (NEW CAR) leads the board from frame 0
+  (`LEAD_GRIP` 98 %, `LEAD_POW` 4 in `spec.ts`) and crosses below the steady winner at the reversal (≈ 37 s); every fail
+  close-up masks the scene below y 1280 (`CAPTION_MASK_TOP`, 20 px above the callout band) through the callout's hold
+  (`captionMask`); the HUD clears and the prompt pops in `PROMPT_LEAD` (0.2 s) before `prompt_at`, so the line reads alone
+  for the whole 0.9 s hold (`hudHide`). Each long-format bar keeps its frame-0 load and grows only by the bill plates that land on it
+  (`baseLoad` in `Barbell.tsx`), and a `rep` insert is one full dip-and-press (`repDip`, `REP_LEN` 1 s, ending on the insert). Codex QA of 97efcc4: a `stall` insert racks the bar at the shoulders by its tick and holds it there until the fail (`stallAt`, ONE PERCENT 27 s); `short` inserts are partial reps, each shallower (`SHORT_DEPTHS`; NEW CAR 43.0 / 44.95 / 45.80 s, the last lockout before the fail push-in beside USED CAR's steady 43.6 s rep, no push-in over 40–46 s); an SFX in the first 0.7 s of a line plays at 0.2 (`sfxClear`) so the racer's name stays clear.
+- **Mix:** the music ducks to `DUCK` 0.3 under every line (`duckAt` in `spec.ts`, 0.12 s in / 0.3 s out); the master stays
+  -14 LUFS. `render-all.mjs` masters in a measure-and-retry loop (all videos): 0.5 s lookahead pad before loudnorm +
+  the -4 dBFS limiter, then ebur128 on the finished AAC; while it is outside -14 ± 0.5 LUFS or above -1.2 dBFS true peak it
+  re-masters with the gain corrected and the ceiling lowered (≤ 4 passes), so loudness and peak pass in the same encode. Long fixtures use the procedural synth (the cached ElevenLabs tracks are 30 s).
+- **Voice:** `voice --mock` writes a speech-shaped placeholder per cue (no API, no credits; licence `mock:placeholder`, which
+  the Drive delivery refuses). Voicing the real lines with ElevenLabs spends credits — ask the owner first.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.

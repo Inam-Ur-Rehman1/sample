@@ -38,7 +38,18 @@ export type RaceSpec = {
   sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash a money taunt ("EASY MONEY", "PAYDAY!", "CASH FLOW!"), then overtakes
+  // long format (Stickman Finance, owner 2026-12-08): a 60–120 s narrated race (scripts/status_trap.py), checked by its own gate
+  // (race_studio LONG_SECONDS) — the 18–23 s daily videos never set it
+  format?: "long";
+  narration?: NarrationCue[]; // timed voiceover lines; the music ducks under each one (RaceStudio duckAt)
+  inserts?: RaceInsert[]; // long format: a new consequence lands between the fails (a bill plate on a lifter's bar, a clean rep)
 };
+// one spoken line: on screen-time `at` → `end` (seconds), the clip in public/ (`file`), its words (`text`, for the checks)
+export type NarrationCue = { at: number; end: number; text: string; file: string };
+// "plate" = a bill plate drops onto racer `racer`'s bar (heavier from then on); "rep" = a clean rep pulses gold on it;
+// "stall" = the bar sinks to shoulder height by `at` and stays stuck there until the racer fails; "short" = a partial rep
+// ending at `at` — each later "short" of the same racer is shallower, so the reps visibly get shorter (Codex QA, 2026-12-08)
+export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
 
@@ -190,12 +201,13 @@ export const strainOf = (r: RaceSpec, i: number, f: number) => {
 // chain + ball on DEBT (and loans / credit card / bills), a glowing green-gold aura on INVESTOR / COMPOUND (and the other
 // compounding tiers), a crown + briefcase on 1% ("tycoon"), a crown on RICH, a headband on HUSTLER. The original crown /
 // headband / red aura props stay available.
-export type Prop = "crown" | "headband" | "aura" | "coins" | "chain" | "goldaura" | "tycoon";
+export type Prop = "crown" | "headband" | "aura" | "coins" | "chain" | "goldaura" | "tycoon" | "carkey";
 export const PROPS: Record<string, Prop> = {
   SPENDER: "coins", IMPULSE: "coins", SHOPPING: "coins", LIFESTYLE: "coins",
   DEBT: "chain", LOANS: "chain", "CREDIT CARD": "chain", BILLS: "chain",
   INVESTOR: "goldaura", COMPOUND: "goldaura", "INDEX FUND": "goldaura", DIVIDENDS: "goldaura", ASSETS: "goldaura", "REAL ESTATE": "goldaura",
   "1%": "tycoon", RICH: "crown", HUSTLER: "headband",
+  "NEW CAR": "carkey", // status-trap long format (2026-12-08): a shiny key dangling from the hand, flashing mid-rep
 };
 export const propOf = (name: string): Prop | undefined => PROPS[name];
 export const hasCrown = (name: string) => propOf(name) === "crown" || propOf(name) === "tycoon"; // the head pill sits above it
@@ -209,4 +221,47 @@ export const rageOf = (r: RaceSpec, i: number, f: number) => {
   const out = fr(x.out);
   return f >= out ? 0 : 0.3 + 0.7 * smooth((f - (out - RAGE)) / RAGE);
 };
+// Narration (long format, owner 2026-12-08): each spoken line plays at its cue; the music ducks to DUCK (≈ -10 dB) under it,
+// easing down over DUCK_IN_S before the first word and back up over DUCK_OUT_S after the last, so the read stays clear while
+// the beat keeps driving between lines. The master (render-all.mjs) brings the whole mix to -14 LUFS.
+export const NARRATION = 1, DUCK = 0.3, DUCK_IN_S = 0.12, DUCK_OUT_S = 0.3;
+// long format: an SFX that lands in the first SFX_CLEAR_S of a spoken line (where the line names its racer: "Lease…",
+// "One Percent…") plays at SFX_CLEAR of its level (0.4 masked the end of "Lease" on d4cc133), so the name stays clear over the impact (Codex QA, 2026-12-08)
+export const SFX_CLEAR = 0.2, SFX_CLEAR_S = 0.7;
+export const sfxClear = (r: { format?: string; narration?: { at: number }[] }, tick: number) => {
+  if (r.format !== "long") return 1;
+  const t = tick / TICK;
+  return (r.narration ?? []).some((c) => t >= c.at - 0.1 && t <= c.at + SFX_CLEAR_S) ? SFX_CLEAR : 1;
+};
+export const duckAt = (cues: { at: number; end: number }[] | undefined, frame: number, fps: number) => {
+  if (!cues?.length) return 1;
+  const t = frame / fps;
+  let k = 0;
+  for (const c of cues) k = Math.max(k, Math.min(clamp((t - (c.at - DUCK_IN_S)) / DUCK_IN_S), clamp((c.end + DUCK_OUT_S - t) / DUCK_OUT_S)));
+  return 1 - (1 - DUCK) * k;
+};
 export const impactsOf = (r: RaceSpec) => [...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)), ...(r.events ?? []).map((e) => fr(e.at))];
+
+// Long format (Codex QA of the Car fixture, 2026-12-08) — the daily videos are unchanged:
+// · the ending: the HUD clears PROMPT_LEAD ticks before prompt_at and the prompt pops in on that tick, so from prompt_at to the
+//   last frame (0.9 s) the line reads alone, with no outgoing scoreboard behind it;
+// · each fail close-up masks the magnified legs / props under Zone C (solid from CAPTION_MASK_TOP, 20 px above the callout
+//   band at y 1300, a soft 40 px edge above it) from the push-in through the callout's hold.
+export const PROMPT_LEAD = 6, HUD_FADE = 5, CAPTION_MASK_TOP = 1280;
+export const hudHide = (long: boolean, f: number, promptAt: number) =>
+  long ? clamp((f - (promptAt - PROMPT_LEAD - HUD_FADE)) / HUD_FADE) : clamp((f - promptAt) / 4);
+export const captionMask = (r: { format?: string; racers: { out?: number; callout?: string }[] }, f: number) => {
+  if (r.format !== "long") return 0;
+  let k = 0;
+  for (const x of r.racers) {
+    if (x.out === undefined || !x.callout) continue;
+    const t = fr(x.out), end = t + 2 + 34 + 6; // the Callout: at out + 2, held 34 ticks, out over 6
+    k = Math.max(k, Math.min(clamp((f - (t - KEY.close - 6)) / 6), clamp((end + 6 - f) / 6)));
+  }
+  return k;
+};
+
+// long format: the status-reward surge (NEW CAR in the Car fixture) genuinely leads the barbell board — LEAD_GRIP % from frame 0,
+// holding (power LEAD_POW) until the recurring bills bite, so the board crosses over to the steady winner at the reversal
+export const LEAD_GRIP = 98, LEAD_POW = 4;
+export const isLongLead = (r: RaceSpec, i: number) => r.format === "long" && r.racers[i].role === "surge" && r.racers[i].out !== undefined;

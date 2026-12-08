@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +33,7 @@ def sample(layout, k=0, used=None):
 
 def camera(race, times, pos, wide=(540, 905)):
     """Evaluates the real TypeScript camera (src/templates/race/spec.ts) with Node's type stripping."""
-    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
+    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
           f" const out = {json.dumps(times)}.map((t) => m.cameraAt(r, Math.round(t * 30), (i) => ({{ x: P[i][0], y: P[i][1] }}),"
           f" () => ({{ x: {wide[0]}, y: {wide[1]} }}))); console.log(JSON.stringify(out)); }});")
     r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -204,8 +205,9 @@ class RaceMetadataTests(unittest.TestCase):
                 self.assertNotRegex(m["title"], r"!|\b(?:explained|problem|bias|theory)\b")
                 lines = m["description"].split("\n")
                 self.assertEqual(len(lines), 2)
-                self.assertTrue(lines[1].endswith("#shorts #finance #personalfinance #moneymindset #stickman"))
-                self.assertEqual(m["tags"], ["shorts", "finance", "personalfinance", "moneymindset", "stickman"])
+                self.assertEqual(m["tags"][:3], ["shorts", "finance", "stickman"])  # 3 core + 2 scenario tags (audit, 2026-12-08)
+                self.assertEqual(len(set(m["tags"])), 5)
+                self.assertTrue(lines[1].endswith(" ".join("#" + t for t in m["tags"])))  # the hashtags = the tags, in order
                 self.assertTrue(m["pinned_comment"].endswith("?"))
                 self.assertRegex(m["pinned_comment"].lower(), r"spend|save|invest|money|paycheck|\$1,000")  # a money debate
                 self.assertFalse(gen.race_safety_failures(" ".join([m["title"], m["description"], m["pinned_comment"]])), m)
@@ -261,7 +263,7 @@ class MicroDramaTests(unittest.TestCase):
         r = sample("barbell-elimination")[0]["race"]
         i = next(k for k, x in enumerate(r["racers"]) if "out" in x)
         out = round(r["racers"][i]["out"] * 30)
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               f" console.log(JSON.stringify([{out - 90}, {out - 30}, {out - 1}, {out + 5}].map((f) => m.strainOf(r, {i}, f)))); }});")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stderr)
@@ -317,7 +319,7 @@ class MicroDramaTests(unittest.TestCase):
 def node(module, body):
     """Runs `body` (JS, with the TS module bound to m and an Inter-metrics text measure bound to measure) and returns its JSON."""
     metrics = (ROOT / "src" / "templates" / "viral" / "inter-metrics.json").as_posix()
-    js = (f"import('{(ROOT / RACE_DIR / module).as_posix()}').then(async (m) => {{ const fs = await import('node:fs');"
+    js = (f"import('{(ROOT / RACE_DIR / module).as_uri()}').then(async (m) => {{ const fs = await import('node:fs');"
           f" const M = JSON.parse(fs.readFileSync('{metrics}', 'utf8'));"
           f" const measure = (s, size, tr = 1) => {{ const c = Array.from(s); return c.reduce((a, ch) => a + (M.widths[ch] ?? M.fallback), 0) * size + tr * Math.max(0, c.length - 1); }};"
           f" const out = (() => {{ {body} }})(); console.log(JSON.stringify(out)); }});")
@@ -582,7 +584,7 @@ class RaceCompositionTests(unittest.TestCase):
             self.assertNotRegex(txt.upper(), r"FOLLOW\s+FOR\s+MORE", f.name)
             self.assertNotIn("EndCard", txt, f.name)
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
-        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} />", studio)
+        self.assertIn("<EndPrompt text={r.end_prompt} at={long ? promptAt - PROMPT_LEAD : promptAt} />", studio)  # daily: at prompt_at
         self.assertNotRegex(read(f"{RACE_DIR}/fx.tsx").split("export const EndPrompt", 1)[1].split("};", 1)[0], r"until|f >")
 
     def test_frame_0_shows_the_bet_competitors_and_live_counters(self):
@@ -650,7 +652,7 @@ class CreativeDirectorTests(unittest.TestCase):
             self.assertLess(cams[-1]["z"], 1.15)
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
         r = sample("rope-climb-race", 3)[0]["race"]
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 })).y);"
               " const g = [90, 100, 110].map((f) => m.glide((t) => ({ x: 0, y: t > 100 ? 500 : 0 }), f).y); console.log(JSON.stringify([out, g])); });")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -827,7 +829,11 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         self.assertIn("MUSIC_FADE_S = 0.5, JUMP_GAP_S = 0.3", studio)
         self.assertIn("musicVolume(r, t, durationInFrames, fps)", studio)
         self.assertIn("packSfx(r,", studio)
-        self.assertIn("alimiter=limit=0.63", read("scripts/render-all.mjs"))  # AAC peaks stay ≤ -1 dBFS
+        render = read("scripts/render-all.mjs")
+        self.assertIn("alimiter=limit=${limit.toFixed(3)}", render)  # AAC peaks stay ≤ -1 dBFS …
+        self.assertIn("let set = { limit: 0.63, gain: 0 }", render)  # … from a -4 dBFS ceiling, re-mastered while loudness or peak is off
+        self.assertIn("inSpec(m)", render)
+        self.assertIn("atrim=start=${PAD_S}", render)  # the lookahead pad is trimmed off again
         script = read("scripts/generate-elevenlabs-music.py")
         for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
             self.assertIn(part, script)
@@ -1143,6 +1149,273 @@ class StickmanFinanceTests(unittest.TestCase):
     def test_no_youtube_upload_in_actions(self):
         for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
             self.assertNotRegex(wf.read_text(encoding="utf-8").lower(), r"youtube\.googleapis|upload-youtube|videos\.insert", wf.name)
+
+
+# ── Stickman Finance audit fixes + the 66 s narrated Status Trap fixture (owner, 2026-12-08) ─────────────────────────
+import status_trap as st  # noqa: E402
+
+
+class FinanceAuditFixTests(unittest.TestCase):
+    def test_alias_names_never_share_a_cast(self):
+        # 2026-12-08 audit: HUSTLER + SIDE HUSTLE appeared together in one 3-way mountain cast
+        for pair in (["HUSTLER", "SIDE HUSTLE"], ["BIG SALARY", "PAYCHECK"], ["hustler", " side   hustle "], ["RAISE", "PROMOTION"]):
+            self.assertIsNotNone(rs.alias_clash(pair + ["COMPOUND"]), pair)
+        for ok in (["HUSTLER", "BIG SALARY", "COMPOUND"], ["SAVER", "INVESTOR", "PAYCHECK"], ["NEW CAR", "USED CAR", "LEASE", "ONE PERCENT"]):
+            self.assertIsNone(rs.alias_clash(ok), ok)
+        for layout in rs.LAYOUTS:
+            for k in range(25):
+                video, _, _ = sample(layout, k)
+                self.assertIsNone(rs.alias_clash([x["name"] for x in video["race"]["racers"]]), video["id"])
+        video, _, _ = sample("mountain-climb-race")
+        bad = json.loads(json.dumps(video))
+        bad["race"]["racers"][0]["name"], bad["race"]["racers"][1]["name"] = "HUSTLER", "SIDE HUSTLE"
+        self.assertTrue(rs.check(bad, [], gen.race_safety_failures)["inauthentic_content"])
+
+    def test_title_cast_is_the_rendered_cast(self):
+        for layout in rs.LAYOUTS:
+            for k in range(8):
+                video, _, _ = sample(layout, k)
+                head = video["seo_title"].split(":")[0]
+                names = {rs.title_case(x["name"]) for x in video["race"]["racers"]} | {"???"}
+                if " vs " in head:
+                    self.assertTrue(all(p.strip() in names for p in head.split(" vs ")), (head, names))
+        video, _, _ = sample("rope-climb-race")
+        bad = dict(video, seo_title="Lottery vs Windfall vs Compound: $1,000 vs $1M")
+        if not {"LOTTERY", "WINDFALL", "COMPOUND"} <= {x["name"] for x in video["race"]["racers"]}:
+            self.assertTrue(rs.check(bad, [], gen.race_safety_failures)["honest_metadata"])
+
+    def test_escape_hook_verb_agrees_with_the_hazard(self):
+        want = {"INFLATION": "inflation swallows", "BILLS": "bills swallow", "DEBT": "debt swallows", "TAXES": "taxes swallow"}
+        for haz, phrase in want.items():
+            _, hook, _, _ = rs.seo("escape-chase", {"S": "FLEX", "B": "OVERTIME", "W": "COMPOUND", "C": "BROKE", "HAZ": haz}, __import__("random").Random(1))
+            self.assertIn(f"while {phrase} the slow ones", hook)
+        self.assertNotIn("taxes swallows", " ".join(rs.HOOKS.values()))
+
+    def test_scenario_tags_rotate_and_match_the_hashtags(self):
+        flood = {"layout": "escape-chase", "hazard": "flood", "racers": [{"name": "A"}]}
+        sand = {"layout": "escape-chase", "hazard": "sand", "racers": [{"name": "A"}]}
+        self.assertEqual(rs.scenario_tags(flood), ["shorts", "finance", "stickman", "bills", "budgeting"])
+        self.assertEqual(rs.scenario_tags(sand), ["shorts", "finance", "stickman", "taxes", "budgeting"])
+        self.assertEqual(st.build(st.CAR)["upload_meta"]["tags"], ["shorts", "finance", "stickman", "carpayments", "carbudget"])
+        seen = set()
+        for layout in rs.LAYOUTS:
+            for k in range(10):
+                video, _, _ = sample(layout, k)
+                m = video["upload_meta"]
+                self.assertEqual(set(m), {"title", "description", "tags", "pinned_comment"})  # the 4-key sidecar schema
+                self.assertEqual(m["tags"][:3], ["shorts", "finance", "stickman"])
+                self.assertEqual(len(set(m["tags"])), 5)
+                self.assertTrue(m["description"].split("\n")[1].endswith(" ".join("#" + t for t in m["tags"])))
+                seen.add(tuple(m["tags"]))
+        self.assertGreaterEqual(len(seen), 6)  # no more one tag set on every sidecar
+        m = st.build(st.CAR)["upload_meta"]
+        for bad in (dict(m, tags=["shorts", "finance", "personalfinance", "moneymindset", "stickman"]),
+                    dict(m, tags=["shorts", "finance", "stickman", "carpayments", "carpayments"]),
+                    dict(m, description=m["description"].replace("#carbudget", "#cars"))):
+            self.assertTrue(upload_meta.validate_race(bad), bad)
+
+
+class StatusTrapLongFormatTests(unittest.TestCase):
+    def setUp(self):
+        self.video = st.build(st.CAR)
+        self.r = self.video["race"]
+
+    def test_car_fixture_passes_its_own_long_format_gate(self):
+        res = st.gate(self.video)
+        self.assertFalse({k: v for k, v in res.items() if v}, res)
+        r = self.r
+        self.assertEqual((r["seconds"], r["finish"], r["prompt_at"], r["format"]), (66.0, 60.0, 65.1, "long"))
+        self.assertEqual([x["name"] for x in r["racers"]], ["NEW CAR", "USED CAR", "LEASE", "ONE PERCENT"])
+        self.assertEqual(r["racers"][1].get("winner"), True)
+        self.assertEqual(sorted((x["out"], x["name"], x["callout"]) for x in r["racers"] if "out" in x),
+                         [(15.0, "LEASE", "FEE STACKS"), (31.0, "ONE PERCENT", "PAYMENT PILES UP"), (47.0, "NEW CAR", "PAYMENT TOO HEAVY")])
+        self.assertEqual(r["narration"][0]["at"], 0.25)  # the first word at 0.25 s
+        self.assertEqual(r["narration"][-1]["end"], 64.9)  # the voice ends by 64.9 s: 65.1–66.0 stays clear for the prompt + loop
+        self.assertLessEqual(rs.attention_gap(r), rs.RESET_GAP)  # a framing change at least every 4 s
+        self.assertEqual(self.video["upload_meta"]["title"], "New Car vs Used Car vs Lease vs One Percent #shorts")
+        for x in r["racers"]:  # every rendered name is in the title
+            self.assertIn(rs.title_case(x["name"]), self.video["upload_meta"]["title"])
+        self.assertEqual(self.video["voice"], "mock")
+        self.assertEqual(json.dumps(st.build(st.CAR), sort_keys=True), json.dumps(self.video, sort_keys=True))  # deterministic
+
+    def test_long_format_rules_are_isolated_from_the_daily_gate(self):
+        self.assertEqual(rs.SECONDS, (18.0, 23.0))  # the daily gate is unchanged
+        daily, res, _ = sample("barbell-elimination")
+        self.assertTrue(gen.passed(res))
+        self.assertNotIn("format", daily["race"])
+        self.assertFalse(daily["race"].get("narration") or daily["race"].get("inserts"))
+        self.assertEqual(daily["voice"], "none")
+        # a daily-length video cannot borrow narration or inserts …
+        talk = json.loads(json.dumps(daily))
+        talk["race"]["narration"] = self.r["narration"][:1]
+        self.assertTrue(any("no voiceover" in m for m in rs.check(talk, [], gen.race_safety_failures)["structure"]))
+        ins = json.loads(json.dumps(daily))
+        ins["race"]["inserts"] = [{"at": 3.0, "racer": 0, "kind": "plate"}]
+        self.assertTrue(any("long-format" in m for m in rs.check(ins, [], gen.race_safety_failures)["structure"]))
+        # … and a long video is held to 60–120 s, a real narration track and its own pacing
+        short = json.loads(json.dumps(self.video))
+        short["race"]["seconds"] = 22.0
+        self.assertTrue(any("long format" in m for m in rs.check(short, [], gen.race_safety_failures)["structure"]))
+        mute = json.loads(json.dumps(self.video))
+        mute["voice"] = "none"
+        self.assertTrue(any("narrated" in m for m in rs.check(mute, [], gen.race_safety_failures)["structure"]))
+        late = json.loads(json.dumps(self.video))
+        late["race"]["narration"][-1]["end"] = 65.5
+        self.assertTrue(any("must end by" in m for m in rs.check(late, [], gen.race_safety_failures)["structure"]))
+        fast = json.loads(json.dumps(self.video))
+        fast["race"]["narration"][0]["end"] = 2.0
+        self.assertTrue(any("words/s" in m for m in rs.check(fast, [], gen.race_safety_failures)["structure"]))
+        flat = json.loads(json.dumps(self.video))
+        flat["race"]["inserts"] = []
+        self.assertTrue(any("without a twist" in m for m in rs.check(flat, [], gen.race_safety_failures)["structure"]))
+        # plan_resets keeps its 4 gap-filling passes for the daily videos
+        self.assertIn("def plan_resets(r, lead, seed=(), rounds=4):", (ROOT / "scripts" / "race_studio.py").read_text(encoding="utf-8"))
+
+    def test_codex_qa_opening_lead_crosses_over_at_the_reversal(self):
+        # Codex QA (2026-12-08): the opening line says the newest car leads — the board has to agree at 0.25 s and 6.75 s,
+        # then cross over to USED CAR at the reversal (35.2–42 s), before NEW CAR racks at 47 s
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30;"
+                   " const grip = (i, s) => { const x = r.racers[i];"
+                   "   if (x.out === undefined) return 90 - 52 * Math.pow(Math.min(1, s / r.finish), 1.2);"
+                   "   const lead = m.isLongLead(r, i), g0 = lead ? m.LEAD_GRIP : [88, 82, 85, 79][i % 4];"
+                   "   return s >= x.out ? 0 : g0 * (1 - Math.pow(Math.min(1, s / x.out), lead ? m.LEAD_POW : 1.6)); };"
+                   " let cross = null; for (let s = 0; s < 47; s += 0.05) if (cross === null && grip(1, s) > grip(0, s)) cross = s;"
+                   " return { a: [grip(0, 0.25), grip(1, 0.25)], b: [grip(0, 6.75), grip(1, 6.75)], cross,"
+                   "   others: [0.25, 6.75].map((s) => Math.max(grip(2, s), grip(3, s))), lead: r.racers.map((_, i) => m.isLongLead(r, i)) };")
+        self.assertEqual(got["lead"], [True, False, False, False])
+        for new, used in (got["a"], got["b"]):
+            self.assertGreaterEqual(new - used, 5)  # a readable lead (whole % on the board)
+        self.assertTrue(all(o < 98 - 5 for o in got["others"]))
+        self.assertTrue(35.2 <= got["cross"] <= 42.0, got["cross"])
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("lead ? LEAD_GRIP : [88, 82, 85, 79][i % 4]", bb)
+        self.assertIn("lead ? LEAD_POW : 1.6", bb)
+        daily, _, _ = sample("barbell-elimination")  # the daily board is unchanged
+        self.assertFalse(node("spec.ts", f"const r = {json.dumps(daily['race'])}; return r.racers.some((_, i) => m.isLongLead(r, i));"))
+
+    def test_codex_qa_caption_mask_and_clean_prompt_hold(self):
+        race = json.dumps(self.r)
+        got = node("spec.ts", f"const r = {race}; const T = 30, p = Math.round(r.prompt_at * T);"
+                   " const mask = (s) => m.captionMask(r, s * T);"
+                   " return { fails: [15, 31, 47].map((o) => [mask(o - 0.2), mask(o + 0.07), mask(o + 0.6), mask(o + 1.2)]),"
+                   "   quiet: [mask(5), mask(24), mask(40), mask(58), mask(65.5)],"
+                   "   hud: [m.hudHide(true, p - m.PROMPT_LEAD - m.HUD_FADE, p), m.hudHide(true, p - m.PROMPT_LEAD, p), m.hudHide(true, p, p)],"
+                   "   daily: [m.hudHide(false, p, p), m.hudHide(false, p + 4, p), m.captionMask({ ...r, format: undefined }, 15.07 * T)],"
+                   "   top: m.CAPTION_MASK_TOP, lead: m.PROMPT_LEAD };")
+        for k in got["fails"]:  # solid from just before the callout's entrance through its hold
+            self.assertTrue(all(v == 1 for v in k), k)
+        self.assertEqual(got["quiet"], [0, 0, 0, 0, 0])  # no mask outside the fail beats
+        self.assertEqual(got["top"], 1280)  # 20 px above the Zone C callout band (y 1300)
+        self.assertEqual(got["hud"], [0, 1, 1])  # the HUD is gone before the prompt pops in …
+        self.assertLessEqual(got["lead"], 6)  # … ≤ 0.2 s ahead of prompt_at, so the line reads alone from prompt_at to the end
+        self.assertEqual(got["daily"], [0, 1, 0])  # daily videos keep their old ending and have no mask
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("at={long ? promptAt - PROMPT_LEAD : promptAt}", studio)
+        self.assertIn("mask > 0 &&", studio)
+
+    def test_codex_qa_used_car_keeps_its_stack_and_does_a_full_rep(self):
+        # Codex QA of b26e6e3: the 49–54.7 s cue says USED CAR still lifts the stack it started with and does another rep —
+        # in the long format a bar only gets heavier from the bill plates that land on it, and the rep insert is a full dip-and-press
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn('const baseLoad = (r: RaceSpec, f: number) => (r.format === "long" ? plateAt(r, 0) : plateAt(r, f));', bb)
+        self.assertIn("const plate = baseLoad(r, f),", bb)  # every bar on screen
+        self.assertIn("floor = GROUND - baseLoad(r, out) - FEE_GROW * feesOf(r, i, out),", bb)  # a dropped bar rests on its own plates
+        self.assertIn("export const REP_LEN = 30;", bb)
+        self.assertIn("0.5 - 0.5 * Math.cos(2 * Math.PI * u)", bb)  # down to the chin and back up, ending on the insert tick
+        self.assertIn("lerp(10 - 6 * win, 130, rep)", bb)  # the elbows bend, hands stay on the bar
+        used = [x for x in self.r["inserts"] if x["racer"] == 1]
+        # USED CAR gets no bill plate: one steady rep beside NEW CAR's short ones (43.6 s), then the payoff rep (53.5 s)
+        self.assertEqual([(x["at"], x["kind"]) for x in used], [(43.6, "rep"), (53.5, "rep")])
+        # the payoff rep's 1 s cycle (52.5–53.5 s) lies inside the cue that announces it and clear of every fail and the finish
+        cue = next(c for c in self.r["narration"] if c["at"] <= 53.0 <= c["end"])
+        self.assertIn("rep", cue["text"])
+        self.assertTrue(all(abs(x.get("out", 99) - 53.0) > 4 for x in self.r["racers"]) and self.r["finish"] - 53.5 >= 4)
+
+    def test_codex_qa_mid_video_beats_read_on_mute(self):
+        # Codex QA of 97efcc4: ONE PERCENT stalls at shoulder height at 27 s; at 42–46 s NEW CAR's reps get visibly shorter
+        # while USED CAR does one steady rep; the name at the start of a line stays clear over the impact under it
+        ins = [(x["at"], x["racer"], x["kind"]) for x in self.r["inserts"]]
+        self.assertIn((27.0, 3, "stall"), ins)
+        shorts = [x["at"] for x in self.r["inserts"] if x["kind"] == "short"]
+        self.assertEqual(shorts, [43.0, 44.95, 45.8])
+        self.assertTrue(all(42.0 <= t <= 46.75 for t in shorts) and (44.0, 0, "plate") in ins and self.r["racers"][0]["out"] == 47.0)
+        self.assertIn((43.6, 1, "rep"), ins)
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("SHORT_DEPTHS = [0.55, 0.38, 0.22]", bb)  # each later short attempt is shallower
+        self.assertIn("STALL_ARM = 56, STALL_ELBOW = 136", bb)  # a fixed shoulder rack, held until the fail
+        self.assertIn("lerp(lerp(158 - 16 * strain", bb)
+        # no push-in onto the 42–46 s comparison: it has to read in the wide shot, without zoom
+        self.assertFalse([x for x in self.r["resets"] if 40.0 <= x["at"] <= 46.0])
+        got = node("spec.ts", "const r = { format: 'long', narration: [{ at: 14.7 }] };"
+                               " return { lease: m.sfxClear(r, 15 * 30), later: m.sfxClear(r, 16 * 30), daily: m.sfxClear({ narration: [{ at: 14.7 }] }, 15 * 30), k: m.SFX_CLEAR };")
+        self.assertEqual((got["lease"], got["later"], got["daily"]), (got["k"], 1, 1))
+        self.assertIn("volume={s.volume * sfxClear(r, s.at)}", read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertFalse(rs.check(self.video, [], st._gen().race_safety_failures)["structure"])
+
+    def test_music_ducks_under_every_spoken_line(self):
+        got = node("spec.ts", "const c = [{ at: 1, end: 3 }]; const fps = 60;"
+                                     " return { before: m.duckAt(c, 0, fps), ramp: m.duckAt(c, Math.round(0.94 * fps), fps), mid: m.duckAt(c, 2 * fps, fps),"
+                                     " tail: m.duckAt(c, Math.round(3.15 * fps), fps), after: m.duckAt(c, 4 * fps, fps), none: m.duckAt(undefined, 100, fps), duck: m.DUCK };")
+        self.assertEqual((got["before"], got["after"], got["none"]), (1, 1, 1))
+        self.assertAlmostEqual(got["mid"], got["duck"])
+        self.assertTrue(got["duck"] < got["ramp"] < 1 and got["duck"] < got["tail"] < 1)
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("* duckAt(r.narration, frame, fps)", studio)
+        self.assertIn("<Audio src={staticFile(c.file)} volume={NARRATION} />", studio)
+
+    def test_inserts_land_on_the_bars_and_the_key_flashes(self):
+        bb = read(f"{RACE_DIR}/Barbell.tsx")
+        self.assertIn("feesOf(r, i, f)", bb)  # a landed bill plate stays on that bar
+        self.assertIn('d.kind === "rep"', bb)  # the clean-rep pulse
+        self.assertIn('...(r.inserts ?? []).filter((d) => d.kind === "plate").map((d) => fr(d.at))', bb)  # a shake on each plate
+        self.assertEqual(rs.COLORS["NEW CAR"], "255, 196, 70")
+        self.assertIn('"NEW CAR": "carkey"', read(f"{RACE_DIR}/spec.ts"))
+        self.assertIn('prop === "carkey"', read(f"{RACE_DIR}/fx.tsx"))
+        self.assertNotIn("NEW CAR", sum(rs.TRAITS.values(), []))  # the fixture cast never enters the 4-hour casting
+
+    def test_mock_voice_is_a_timed_placeholder_that_can_never_be_delivered(self):
+        pcm = st.mock_clip(self.r["narration"][0]["text"], 6.5, 7)
+        self.assertEqual(len(pcm), int(round(6.5 * st.SR)))
+        self.assertGreater(abs(pcm[: int(5 * st.SR)]).max(), 1000)  # it speaks across the window …
+        self.assertLess(abs(pcm[-int(0.05 * st.SR):]).max(), 2000)  # … and leaves air at the end
+        src = (ROOT / "scripts" / "status_trap.py").read_text(encoding="utf-8")
+        self.assertIn("'mock:placeholder' if voice == 'mock'", src)  # never commercial: → the Drive delivery refuses it
+        self.assertIn("needs the owner's go-ahead", src)  # no ElevenLabs spend from this script
+        wfs = {wf.name: wf.read_text(encoding="utf-8") for wf in (ROOT / ".github" / "workflows").glob("status-trap*.yml")}
+        self.assertEqual(sorted(wfs), ["status-trap-fixture.yml", "status-trap-review.yml"])
+        for name, text in wfs.items():
+            names = re.findall(r"^\s+name: (\S+)$", text, re.M)
+            self.assertFalse([n for n in names if n.startswith("daily-video")])  # never the artifact the Drive delivery collects
+        self.assertIn("status-trap-fixture", re.findall(r"^\s+name: (\S+)$", wfs["status-trap-fixture.yml"], re.M))
+        self.assertNotIn("ELEVENLABS_API_KEY", wfs["status-trap-fixture.yml"])  # the PR fixture stays mock-voiced
+
+    def test_real_voice_review_spends_credits_only_on_the_owner_approval(self):
+        text = read(".github/workflows/status-trap-review.yml")
+        on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]
+        self.assertIn("types: [labeled]", on)
+        self.assertNotIn("push", on)
+        self.assertNotIn("schedule", on)
+        self.assertIn("github.event.label.name == 'car-voice-review'", text)
+        steps = text.split("      - name: ")
+        with_key = [x for x in steps if "ELEVENLABS_API_KEY" in x]
+        self.assertEqual(len(with_key), 1)
+        self.assertIn("status_trap.py voice --eleven", with_key[0])
+        self.assertIn("name: status-trap-review", text)
+        self.assertIn("actions/cache/save@v4", text)  # paid takes are kept even when a later step fails
+        self.assertTrue(st.approved("car", {st.APPROVAL_ENV: "car"}))
+        self.assertFalse(st.approved("car", {}))
+        self.assertFalse(st.approved("car", {st.APPROVAL_ENV: "phone"}))
+        with mock.patch.dict(os.environ, {st.APPROVAL_ENV: ""}), mock.patch.object(st, "_voice_mod") as gv:
+            with self.assertRaises(SystemExit) as e:
+                st.voice_eleven(self.video, "car")
+        gv.assert_not_called()  # no approval → no API module, no request
+        self.assertIn("Nothing was voiced", str(e.exception.code))
+        order = st.voice_order(self.r["narration"])
+        rate = lambda k: len(self.r["narration"][k]["text"].split()) / (self.r["narration"][k]["end"] - self.r["narration"][k]["at"])
+        self.assertEqual(rate(order[0]), max(rate(k) for k in order))  # the densest cue is voiced (and checked) first
+        self.assertEqual(sorted(order), list(range(len(self.r["narration"]))))
+
 
 if __name__ == "__main__":
     unittest.main()

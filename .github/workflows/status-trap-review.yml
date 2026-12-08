@@ -1,0 +1,106 @@
+name: Status Trap review cut (real voice, owner-approved)
+
+# Owner, 2026-12-08 ("[OWNER APPROVED FOR CLAUDE CODE] Real-voice Car review MP4 only"; confirmed in chat to Claude Code):
+# the 66.0 s Car fixture with the ten approved lines voiced by ElevenLabs on the paid plan — a private review artifact for
+# Codex QA. It spends ElevenLabs credits, so it never runs on a push or an ordinary PR event: only when the owner-approval
+# label "car-voice-review" is added to the PR (or by a manual run once this file is on main). Unchanged takes are restored
+# from the Actions cache and reused (no new credits); the densest cue is voiced first and the run stops on the first read
+# that overruns its window (the read is never sped up). Artifact "status-trap-review" — never "daily-video-N", so the Drive
+# delivery ignores it. No history entry, no Drive, no YouTube.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: status-trap-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'car-voice-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      STATUS_TRAP_VOICE_APPROVED: car
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chrome system libraries + ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Install Python tools
+        run: pip install mutagen numpy scipy pillow
+
+      - name: Synthesize sound effects (royalty-free)
+        run: python scripts/generate-audio-assets.py
+
+      - name: Restore voiced takes (reused, no new credits)
+        uses: actions/cache/restore@v4
+        with:
+          path: public/voiceovers/status-trap-car
+          key: status-trap-car-voice-${{ github.run_id }}
+          restore-keys: status-trap-car-voice-
+
+      - name: Plan the Car video (long-format gate)
+        run: python scripts/status_trap.py plan car --eleven
+
+      - name: Voice the ten lines (ElevenLabs, paid plan checked first)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+        run: python scripts/status_trap.py voice --eleven
+
+      - name: Keep the voiced takes for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: public/voiceovers/status-trap-car
+          key: status-trap-car-voice-${{ github.run_id }}
+
+      - name: Race music (procedural synth, exactly 66.0 s)
+        run: python scripts/generate-audio-assets.py --race
+
+      - name: Download Remotion's headless browser
+        run: npx remotion browser ensure
+
+      - name: Render (H.264 bt709 yuv420p, 60 fps, -14 LUFS master)
+        run: node scripts/render-all.mjs
+
+      - name: Upload metadata (output/<video-id>.json)
+        run: python scripts/write-upload-meta.py
+
+      - name: Verify the MP4 + stills
+        run: python scripts/status_trap.py verify output/status-trap-car.mp4
+
+      - name: Save the review cut (QA only — not delivered anywhere)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: status-trap-review
+          path: |
+            output/*.mp4
+            output/*.json
+            output/status-trap/
+            output/voice-licence.txt
+            public/voiceovers/status-trap-car/
+          retention-days: 14

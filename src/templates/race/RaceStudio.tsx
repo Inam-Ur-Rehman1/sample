@@ -4,7 +4,7 @@ import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
 import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
-import { STAGE_MID, TICK, cameraAt, camStyle, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { CAPTION_MASK_TOP, NARRATION, PROMPT_LEAD, STAGE_MID, TICK, cameraAt, camStyle, captionMask, clamp, duckAt, fr, hudHide, sfxClear, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
@@ -42,9 +42,10 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
   }
   return 1;
 };
-export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
-  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
+export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; narration?: { at: number; end: number }[] }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckAt(r.narration, frame, fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
+
 
 const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
@@ -89,6 +90,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const livePop = kit.milestone ? popAgeOf((t) => kit.milestone!(r, t), f) : undefined;
   const busy = clamp((cam.z - camStyle(r).wideZ) / (camStyle(r).close - camStyle(r).wideZ)); // 0 in the wide shot → 1 in a full close-up
   const board = kit.board?.(r, f);
+  const long = r.format === "long", hide = hudHide(long, f, promptAt), mask = captionMask(r, f);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {/* the race, clipped to the safe window; the camera moves the scene, never the text */}
@@ -103,18 +105,29 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 30% at 48% 44%, rgba(${tint},0.11) 0%, rgba(${tint},0) 100%)`, mixBlendMode: "screen" }} />
         {/* Zone A / Zone C read on a darker band so the HUD stays high-contrast over any scene; in a close-up the magnified
             scene (bars, the finish beam) fills the frame, so the band deepens with the zoom and nothing fights the header */}
+        {mask > 0 && <div style={{ position: "absolute", left: 0, width: 1080, top: CAPTION_MASK_TOP - 40, height: SAFE.bottom - CAPTION_MASK_TOP + 40, opacity: P2(mask),
+          background: `linear-gradient(to bottom, rgba(8,9,12,0) 0px, rgba(8,9,12,0.97) 40px, rgba(8,9,12,0.97) 100%)` }} />}
         <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.6 + 0.28 * busy)}) ${SAFE.top}px, rgba(0,0,0,${P2(0.15 + 0.65 * busy)}) ${ZONE.A.bottom - 8}px, rgba(0,0,0,0) ${ZONE.B.top + 10}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) ${SAFE.bottom}px)` }} />
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
-      {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={clamp((f - promptAt) / 4)} />
-        : <Header live={kit.live?.(r, f)} bet={r.header} hide={clamp((f - promptAt) / 4)} livePop={livePop} />}
+      {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={hide} />
+        : <Header live={kit.live?.(r, f)} bet={r.header} hide={hide} livePop={livePop} />}
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
       {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(x.out) + 2} /> : null))}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
-      <EndPrompt text={r.end_prompt} at={promptAt} />
+      <EndPrompt text={r.end_prompt} at={long ? promptAt - PROMPT_LEAD : promptAt} />
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
+      {/* long format: the voiceover, one clip per cue (the music ducks under each, see duckAt) */}
+      {(r.narration ?? []).map((c, i) => {
+        const from = Math.round(c.at * fps);
+        return from < durationInFrames ? (
+          <Sequence key={`vo${i}`} from={from} layout="none" durationInFrames={Math.min(durationInFrames - from, Math.round((c.end - c.at + 0.6) * fps))}>
+            <Audio src={staticFile(c.file)} volume={NARRATION} />
+          </Sequence>
+        ) : null;
+      })}
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume * sfxClear(r, s.at)} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

@@ -55,14 +55,26 @@ def tags_for(video, keyword):
 # ── race videos: zero-voice "Stickman Finance" race / elimination Shorts (user, 2026-12-04) ────────────────────────────
 # title: a finance curiosity / bet hook under 65 characters incl. " #shorts" ("Poor vs Rich vs 1%: $1,000 Test #shorts") ·
 # description: 2 lines (hook, then the comment CTA + hashtags) · tags: exactly these 5 · pinned_comment: a money debate.
-RACE_TAGS = ["shorts", "finance", "personalfinance", "moneymindset", "stickman"]
-RACE_HASHTAGS = "#shorts #finance #personalfinance #moneymindset #stickman"
+# tags (audit, 2026-12-08): the 3 core tags + 2 scenario tags (race_studio.scenario_tags / the fixture's own pair), and line 2's
+# hashtags are those same five in the same order — no more identical tag sets on every sidecar.
+RACE_CORE_TAGS = ["shorts", "finance", "stickman"]
 RACE_TITLE_MAX = 64
+_TAG = re.compile(r"^[a-z0-9]{3,30}$")
+
+
+def race_tags(video):
+    """The video's 5 tags: its own `tags` field when set (the generator / a fixture), else the core three + 2 scenario tags
+    derived from its race spec."""
+    if video.get("tags"):
+        return list(video["tags"])
+    import race_studio  # noqa: PLC0415 — scripts/ is on the path wherever race videos are built
+    return race_studio.scenario_tags(video["race"])
 
 
 def build_race(video):
-    return {"title": f"{video['seo_title']}{SUFFIX}", "description": f"{video['hook']}\n{video['cta']} {RACE_HASHTAGS}",
-            "tags": list(RACE_TAGS), "pinned_comment": video["pinned_comment"]}
+    tags = race_tags(video)
+    return {"title": f"{video['seo_title']}{SUFFIX}", "description": f"{video['hook']}\n{video['cta']} {' '.join('#' + t for t in tags)}",
+            "tags": tags, "pinned_comment": video["pinned_comment"]}
 
 
 def validate_race(meta):
@@ -75,11 +87,15 @@ def validate_race(meta):
     text = t[: -len(SUFFIX)] if t.endswith(SUFFIX) else t
     if len(text.split()) < 3 or "!" in text or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text) or re.search(r"\b[A-Z]{4,}\b", text):
         f.append("title: ≥ 3 words, no '!', no emoji, no ALL-CAPS words")
+    tags = meta["tags"]
+    if not isinstance(tags, list) or len(tags) != 5 or len(set(tags)) != 5 or tags[:3] != RACE_CORE_TAGS \
+            or not all(isinstance(t, str) and _TAG.match(t) for t in tags[3:]):
+        f.append(f"tags must be {RACE_CORE_TAGS} + 2 different lowercase scenario tags (got {tags})")
+        tags = None
     lines = meta["description"].split("\n")
-    if len(lines) != 2 or not lines[1].endswith(RACE_HASHTAGS) or not lines[0].strip():
-        f.append(f"description must be 2 lines: the hook, then the comment CTA + '{RACE_HASHTAGS}'")
-    if meta["tags"] != RACE_TAGS:
-        f.append(f"tags must be exactly {RACE_TAGS}")
+    line2 = " ".join("#" + t for t in tags) if tags else "#shorts #finance #stickman …"
+    if len(lines) != 2 or not lines[0].strip() or not lines[1].endswith(" " + line2) or tags is None:
+        f.append(f"description must be 2 lines: the hook, then the comment CTA + the five tags as hashtags in order ('{line2}')")
     p = meta["pinned_comment"]
     if not p.endswith("?") or not 4 <= len(p.split()) <= 16 or "\n" in p or re.search(r"@|https?://|www\.", p):
         f.append("pinned_comment: one short money-debate question (4–16 words, ends with ?), no links / @")

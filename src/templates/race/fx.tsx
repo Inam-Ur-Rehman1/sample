@@ -116,6 +116,7 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
       {prop === "chain" && !mystery && <DebtChain j={j} f={f} groundY={groundY} />}
       {prop === "goldaura" && !mystery && <GoldSparkle j={j} f={f} />}
       {prop === "tycoon" && !mystery && <><Briefcase j={j} /><Crown j={j} lost={lost} /></>}
+      {prop === "carkey" && !mystery && lost < 0 && <CarKey j={j} f={f} />}
     </g>
   );
 };
@@ -214,6 +215,20 @@ export const Briefcase: React.FC<{ j: ReturnType<typeof joints> }> = ({ j }) => 
       <path d={`M ${P(hx - 8 * j.s)} ${P(hy + 6 * j.s)} q ${P(8 * j.s)} ${P(-10 * j.s)} ${P(16 * j.s)} 0`} fill="none" stroke="#111" strokeWidth={P(4 * j.s)} />
       <rect x={P(hx - w / 2)} y={P(hy + 6 * j.s)} width={P(w)} height={P(h)} rx={P(4 * j.s)} fill="#17181c" stroke={`rgb(${ACCENTS.gold})`} strokeWidth={P(2.2 * j.s)} />
       <rect x={P(hx - 4 * j.s)} y={P(hy + 13 * j.s)} width={P(8 * j.s)} height={P(6 * j.s)} fill={`rgb(${ACCENTS.gold})`} />
+    </g>
+  );
+};
+// NEW CAR (status-trap long format, 2026-12-08): a car key + fob dangling from the front hand on a ring, swinging with the
+// rep and catching a white glint every ~2 s (the "shiny key" of the shot list) — gone after the fail
+export const CarKey: React.FC<{ j: ReturnType<typeof joints>; f: number }> = ({ j, f }) => {
+  const [hx, hy] = j.aF.h, s = j.s, sw = Math.sin(f / 6) * 14, glint = Math.max(0, Math.sin(f / 19)) ** 12;
+  return (
+    <g transform={`rotate(${P(sw)} ${P(hx)} ${P(hy)})`} style={{ filter: `drop-shadow(0 0 ${P((5 + 10 * glint) * s)}px ${rgba(ACCENTS.gold, P(0.6 + 0.4 * glint))})` }}>
+      <circle cx={P(hx)} cy={P(hy + 14 * s)} r={P(7 * s)} fill="none" stroke="#d9dde4" strokeWidth={P(2.5 * s)} />
+      <rect x={P(hx - 9 * s)} y={P(hy + 20 * s)} width={P(18 * s)} height={P(24 * s)} rx={P(6 * s)} fill="#17181c" stroke={`rgb(${ACCENTS.gold})`} strokeWidth={P(2.2 * s)} />
+      <circle cx={P(hx)} cy={P(hy + 30 * s)} r={P(3.2 * s)} fill={`rgb(${ACCENTS.gold})`} />
+      <path d={`M ${P(hx - 2.5 * s)} ${P(hy + 44 * s)} l 0 ${P(16 * s)} l ${P(5 * s)} 0 l 0 ${P(-4 * s)} l ${P(-2.5 * s)} 0 l 0 ${P(-3 * s)} l ${P(2.5 * s)} 0 l 0 ${P(-9 * s)} Z`} fill={`rgb(${ACCENTS.gold})`} />
+      {glint > 0.05 && <path d={`M ${P(hx + 6 * s)} ${P(hy + 18 * s)} l ${P(3 * s)} ${P(-9 * s)} l ${P(3 * s)} ${P(9 * s)} l ${P(9 * s)} ${P(3 * s)} l ${P(-9 * s)} ${P(3 * s)} l ${P(-3 * s)} ${P(9 * s)} l ${P(-3 * s)} ${P(-9 * s)} l ${P(-9 * s)} ${P(-3 * s)} Z`} fill="#fff" opacity={P(glint)} />}
     </g>
   );
 };
