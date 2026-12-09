@@ -221,6 +221,26 @@
       "date": "2026-12-08",
       "slot": "20261208-20",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:BIG SALARY+DEBT+INDEX FUND+OVERTIME|toxic",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "INDEX FUND",
+        "DEBT",
+        "OVERTIME",
+        "BIG SALARY"
+      ],
+      "winner": "INDEX FUND",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-index-fund-debt-overtime-20261209-00",
+      "date": "2026-12-09",
+      "slot": "20261209-00",
+      "source": "daily"
     }
   ]
 }
