@@ -282,6 +282,26 @@
       "date": "2026-12-09",
       "slot": "20261209-08",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:1%+FLEX+LIFESTYLE+LOTTERY",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "1%",
+        "FLEX",
+        "LIFESTYLE",
+        "LOTTERY"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-1-flex-lifestyle-20261209-12",
+      "date": "2026-12-09",
+      "slot": "20261209-12",
+      "source": "daily"
     }
   ]
 }
