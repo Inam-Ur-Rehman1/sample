@@ -8,7 +8,7 @@ name: Status Trap fixture (66 s narrated)
 # says mock:placeholder, which the delivery refuses anyway. No history entry, no Drive, no YouTube.
 on:
   pull_request:
-    paths: ["scripts/status_trap.py", "scripts/render-all.mjs", ".github/workflows/status-trap-fixture.yml"]
+    paths: ["scripts/status_trap.py", "scripts/render-all.mjs", ".github/workflows/status-trap-fixture.yml", "config/long-scripts/**"]
   workflow_dispatch:
     inputs:
       scenario:
@@ -60,10 +60,16 @@ jobs:
           npx tsc --noEmit
           python -m unittest discover -s tests
 
-      - name: Plan the fixture (long-format gate) + mock voice (placeholder, no API call)
+      # Owner, 2026-12-09: Codex QAs the local build before the final MP4. Every unused queued script in config/long-scripts/
+      # gets a mock-voiced fixture (placeholder clips in a gitignored folder); with an empty queue, the Car fixture as before.
+      - name: Plan the fixtures (long-format gate) + mock voice (placeholder, no API call)
         run: |
-          python scripts/status_trap.py plan "${{ inputs.scenario || 'car' }}"
-          python scripts/status_trap.py voice --mock
+          rm -f output/voice-licence.txt
+          python scripts/status_trap.py review-queue --mock
+          if ! grep -qs "mock:placeholder" output/voice-licence.txt; then
+            python scripts/status_trap.py plan "${{ inputs.scenario || 'car' }}"
+            python scripts/status_trap.py voice --mock
+          fi
 
       - name: Race music (procedural synth, exactly 66.0 s)
         run: python scripts/generate-audio-assets.py --race
@@ -77,8 +83,12 @@ jobs:
       - name: Upload metadata (output/<video-id>.json)
         run: python scripts/write-upload-meta.py
 
-      - name: Verify the MP4 + stills
-        run: python scripts/status_trap.py verify "output/$(python -c "import json;print(json.load(open('scripts.json'))['videos'][0]['id'])").mp4"
+      - name: Verify every MP4 + stills
+        run: |
+          for id in $(python -c "import json; print(' '.join(v['id'] for v in json.load(open('scripts.json'))['videos']))"); do
+            python scripts/status_trap.py verify "output/$id.mp4"
+            mkdir -p "output/review/$id" && cp -r output/status-trap/. "output/review/$id/"
+          done
 
       - name: Save the fixture (review only — not delivered anywhere)
         if: always()
@@ -89,5 +99,6 @@ jobs:
             output/*.mp4
             output/*.json
             output/status-trap/
+            output/review/
             output/voice-licence.txt
           retention-days: 14

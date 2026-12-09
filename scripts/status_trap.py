@@ -133,7 +133,9 @@ def voice_dir(video):
     return ROOT / "public" / Path(video["race"]["narration"][0]["file"]).parent
 
 
-def clip_path(vid, k, queued=False):
+def clip_path(vid, k, queued=False, voice="eleven"):
+    if queued and voice == "mock":  # a local QA fixture never writes into the committed takes folder (gitignored instead)
+        return f"voiceovers/status-trap-mock-{vid}/{k + 1:02d}.mp3"
     if queued:
         return f"voiceovers/long/{vid}/{k + 1:02d}.mp3"
     return f"voiceovers/{vid}/{k + 1:02d}.mp3"
@@ -149,7 +151,7 @@ def build(sc, voice="mock"):
     race = {"layout": sc.get("layout", "barbell-elimination"), "format": "long", "racers": racers, "counter": dict(sc["counter"]), "finish": sc.get("finish", FINISH),
             "prompt_at": sc.get("prompt_at", PROMPT_AT), "seconds": sc.get("seconds", SECONDS), "header": sc["header"], "end_prompt": sc["end_prompt"],
             "inserts": [dict(d) for d in sc["inserts"]],
-            "narration": [{"at": a, "end": b, "text": t, "file": clip_path(vid, k, sc.get("queued", False))} for k, (a, b, t) in enumerate(sc["narration"])],
+            "narration": [{"at": a, "end": b, "text": t, "file": clip_path(vid, k, sc.get("queued", False), voice)} for k, (a, b, t) in enumerate(sc["narration"])],
             "music": {"seed": zlib.crc32(vid.encode())}}
     # a push-in onto every insert, landing as the plate does; then the planner fills any stretch > 4 s and the 40 / 80 % marks
     z = rs.TEASE_Z
@@ -252,7 +254,7 @@ def voice_mock(video):
         wav.unlink()
         manifest.append({"cue": k + 1, "file": c["file"], "at": c["at"], "end": c["end"], "seconds": dur, "text": c["text"], "licence": "mock:placeholder"})
     (voice_dir(video) / "manifest.json").write_text(json.dumps({"video": video["id"], "clips": manifest}, indent=2) + "\n", encoding="utf-8")
-    print(f"mock voice: {len(manifest)} clips → public/voiceovers/{video['id']}/ (placeholder, licence mock:placeholder)")
+    print(f"mock voice: {len(manifest)} clips → public/{Path(r['narration'][0]['file']).parent}/ (placeholder, licence mock:placeholder)")
     return 0
 
 
@@ -322,16 +324,24 @@ def voice_queue():
     return 0
 
 
-def review_queue(used=()):
-    """scripts.json with every queued script not used by a daily run yet (each ready), for the review render + verify."""
+def review_queue(used=(), mock=False):
+    """scripts.json with every queued script not used by a daily run yet, for the render + verify: the real takes (each
+    ready), or with mock=True the local QA fixture — placeholder voice, no API call, no credits (owner, 2026-12-09: Codex QAs
+    the local build before the final MP4 is made)."""
     vids = []
     for sid, sc in SCENARIOS.items():
         if not sc.get("queued") or f"long:{sid}" in used:
             continue
-        video = build(sc, "eleven")
-        ok, why = ready(video)
-        if not ok:
-            sys.exit(f"{sid}: {why}")
+        video = build(sc, "mock" if mock else "eleven")
+        if mock:
+            bad = {k: v for k, v in gate(video).items() if v}
+            if bad:
+                sys.exit(f"{sid}: fails the long-format gate: {json.dumps(bad, ensure_ascii=False)}")
+            voice_mock(video)
+        else:
+            ok, why = ready(video)
+            if not ok:
+                sys.exit(f"{sid}: {why}")
         vids.append(video)
     if not vids:
         print("review-queue: nothing to review")
@@ -341,7 +351,7 @@ def review_queue(used=()):
     (ROOT / "output").mkdir(exist_ok=True)
     (ROOT / "output" / "voice-licence.txt").write_text(
         "# Long-script review cuts — QA artifacts, never a daily-video-N delivery.\n"
-        + "".join(f"{v['id']} {licence_of(v)}\n" for v in vids), encoding="utf-8")
+        + "".join(f"{v['id']} {'mock:placeholder' if mock else licence_of(v)}\n" for v in vids), encoding="utf-8")
     print("review-queue: " + ", ".join(v["id"] for v in vids))
     return 0
 
@@ -529,7 +539,7 @@ if __name__ == "__main__":
     if a.step == "review-queue":
         hist = ROOT / "history" / "used-topics.json"
         used = {h.get("key") for h in json.loads(hist.read_text(encoding="utf-8")).get("used", [])} if hist.exists() else set()
-        sys.exit(review_queue(used))
+        sys.exit(review_queue(used, mock=a.mock))
     if a.step == "plan":
         sys.exit(plan(a.arg or "car", "eleven" if a.eleven else "mock"))
     if a.step == "voice":

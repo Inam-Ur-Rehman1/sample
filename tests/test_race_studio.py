@@ -1574,6 +1574,19 @@ class LongDailyQueueTests(unittest.TestCase):
         self.assertIn("long=true", out.read_text(encoding="utf-8"))
         self.assertIn("voiced=false", out.read_text(encoding="utf-8"))  # the 4-hour run never calls ElevenLabs
 
+    def test_local_qa_fixture_is_mock_voiced_outside_the_committed_takes(self):
+        """Owner, 2026-12-09: Codex QAs a local build of each queued script before the final MP4 is made."""
+        sc = self.write_queue(queued_script())["long-test-01"]
+        mock_video = st.build(sc, "mock")
+        files = [c["file"] for c in mock_video["race"]["narration"]]
+        self.assertTrue(all(f.startswith("voiceovers/status-trap-mock-long-test-01/") for f in files))
+        self.assertIn("public/voiceovers/status-trap-*/", (ROOT / ".gitignore").read_text(encoding="utf-8"))  # never committed
+        self.assertTrue(all(c["file"].startswith("voiceovers/long/") for c in st.build(sc, "eleven")["race"]["narration"]))
+        wf = read(".github/workflows/status-trap-fixture.yml")
+        self.assertIn("status_trap.py review-queue --mock", wf)
+        self.assertIn('"config/long-scripts/**"', wf)  # a script PR renders its fixture
+        self.assertNotIn("ELEVENLABS_API_KEY", wf)  # no credits for the local build
+
     def test_workflows_voice_only_in_the_labelled_pr_and_verify_long_daily_videos(self):
         text = read(".github/workflows/long-scripts-review.yml")
         on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]
