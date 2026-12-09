@@ -649,6 +649,9 @@ def narration_failures(video):
 
 
 # ── checks (the race part of the compliance gate) ────────────────────────────────────────────────────────────────────
+INSERT_KINDS = ("plate", "rep", "stall", "short", "setdown")
+
+
 def check(video, used, safety, mode="fresh"):
     """Returns {rule: [failures]} for a race video. `used` = history entries before this video; `safety(text)` → list.
     `mode` (VARIETY_MODES): fresh = a cast + variant never used before; rotate = not used in the last REPEAT_WINDOW videos
@@ -690,11 +693,25 @@ def check(video, used, safety, mode="fresh"):
     gap, cap = max(b - a for a, b in zip([0.0] + twists, twists)), (LONG_TWIST_GAP if long else TWIST_GAP)
     if gap > cap + 1e-9:
         f["structure"].append(f"{gap:.1f} s without a twist (max {cap:.0f} s)")
-    if not long and r.get("inserts"):
-        f["structure"].append("inserts are a long-format beat")
+    if not long and (r.get("inserts") or r.get("captions")):
+        f["structure"].append("inserts and story captions are a long-format beat")
+    caps = r.get("captions", [])
+    for a, b in zip(caps, caps[1:]):
+        if b["at"] < a["end"]:
+            f["structure"].append(f"captions overlap ({a['text']} / {b['text']})")
+    for c in caps:
+        if not 0 <= c["at"] < c["end"] <= r["prompt_at"]:
+            f["structure"].append(f"caption “{c['text']}” must end by the prompt")
+        if not 2 <= len(c["text"].split()) <= 4 or not card_lines(c["text"], 56, lines=1):
+            f["safe_zone_text_fit"].append(f"caption “{c['text']}” must be 2–4 words on one line at 56 px")
+        bad = safety(c["text"])
+        if bad:
+            f["advertiser_friendly"] += [f"caption: {x}" for x in bad]
     for d in r.get("inserts", []):
-        if d.get("kind") not in ("plate", "rep", "stall", "short") or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
-            f["structure"].append(f"insert {d} needs kind plate / rep / stall / short, a racer and a time before the finish")
+        if d.get("kind") not in INSERT_KINDS or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
+            f["structure"].append(f"insert {d} needs kind {' / '.join(INSERT_KINDS)}, a racer and a time before the finish")
+        elif d["kind"] == "setdown" and racers[d["racer"]].get("out") is not None:
+            f["structure"].append(f"setdown at {d['at']} s is the no-fail rack: {racers[d['racer']]['name']} must not also fail")
         elif racers[d["racer"]].get("out") is not None and d["at"] >= racers[d["racer"]]["out"]:
             f["structure"].append(f"insert at {d['at']} s lands on {racers[d['racer']]['name']} after they are out")
     # pattern resets (user, 2026-12-03): one at least every 4 s, one around 40 % and one around 80 % of the runtime

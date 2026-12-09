@@ -1595,6 +1595,53 @@ class LongDailyQueueTests(unittest.TestCase):
         res = st.gate(st.build(st.load_queue(self.write_queue(sc) and self.tmp / "q")["long-reps"], "mock"))
         self.assertFalse([x for x in res["structure"] if "collides" in x], res["structure"])
 
+    def test_first_barbell_script_matches_the_approved_brief(self):
+        """Gemini approved Codex's housing brief (sJ-Q0QBfRNo) for a local mock, 2026-12-09; win moved to 60.00 s."""
+        sc = st.SCENARIOS["barbell-housing-costs"]
+        v = st.build(sc, "mock")
+        res = st.gate(v)
+        self.assertFalse({k: x for k, x in res.items() if x}, res)
+        r = v["race"]
+        self.assertEqual((r["seconds"], r["finish"], r["prompt_at"], r["end_prompt"]), (66.0, 60.0, 65.1, "WHAT WOULD YOU LIFT?"))
+        self.assertEqual([(c["at"], c["end"]) for c in r["narration"]],
+                         [(0.25, 5.75), (6.2, 15.4), (16.1, 25.0), (26.15, 36.3), (38.3, 48.6), (50.25, 59.2), (60.3, 63.3)])
+        self.assertEqual(sorted((x["out"], x["name"], x["callout"]) for x in r["racers"] if "out" in x),
+                         [(39.6, "BIG HOUSE", "REPAIR SPIKE"), (47.2, "HIGH RENT", "RENT JUMP")])
+        self.assertEqual(next(x["name"] for x in r["racers"] if x.get("winner")), "SIMPLE BUY")
+        self.assertIn({"at": 59.4, "racer": 2, "kind": "setdown"}, r["inserts"])  # FLEX RENT racks safely, no fail
+        self.assertEqual(r["counter"]["label"], "EXAMPLE COSTS")
+        self.assertTrue(r["quiet_voice"])  # every SFX under a spoken word plays quiet
+        self.assertEqual([c["text"] for c in r["captions"]], ["ROOM LEFT?", "MORE THAN PAYMENT", "SAME RULE", "ROOM TO MOVE", "CHECK THE GAP"])
+        m = v["upload_meta"]
+        self.assertEqual(m["title"], "Which Housing Cost Tips the Bar? #shorts")
+        self.assertEqual(m["tags"], ["shorts", "finance", "stickman", "housingcosts", "budgeting"])
+        self.assertEqual(len(m["description"].splitlines()), 2)
+        self.assertTrue(m["pinned_comment"].endswith("?"))
+        self.assertTrue(all(c["file"].startswith("voiceovers/status-trap-mock-barbell-housing-costs/") for c in r["narration"]))
+
+    def test_long_captions_setdown_and_quiet_voice_are_gated_and_rendered(self):
+        sc = st.SCENARIOS["barbell-housing-costs"]
+        r = st.build(sc, "mock")["race"]
+        bad = json.loads(json.dumps(st.build(sc, "mock")))
+        bad["race"]["captions"][1]["text"] = "THE PAYMENT IS ONLY ONE PLATE"  # too many words for one line
+        bad["race"]["captions"][2]["at"] = 10.0  # overlaps the previous caption
+        bad["race"]["inserts"].append({"at": 30.0, "racer": 0, "kind": "setdown"})  # BIG HOUSE also fails
+        res = st.gate(bad)
+        self.assertTrue([x for x in res["safe_zone_text_fit"] if "caption" in x])
+        self.assertTrue([x for x in res["structure"] if "captions overlap" in x])
+        self.assertTrue([x for x in res["structure"] if "setdown" in x])
+        daily = json.loads(json.dumps(st.build(st.CAR, "mock")))
+        daily["race"]["format"] = "race"
+        daily["race"]["captions"] = r["captions"]
+        self.assertTrue([x for x in rs.check(daily, [], gen.race_safety_failures)["structure"] if "story captions" in x])
+        spec_ts, fx = read(f"{RACE_DIR}/spec.ts"), read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn("r.quiet_voice && c.end !== undefined ? c.end + 0.1", spec_ts)  # the whole spoken window
+        self.assertIn('"setdown"', spec_ts)
+        self.assertIn("export const Caption", fx)
+        self.assertIn("hide={Math.max(mask, hide)}", read(f"{RACE_DIR}/RaceStudio.tsx"))  # never under a callout or the prompt
+        self.assertIn('x.kind === "setdown"', read(f"{RACE_DIR}/Barbell.tsx"))
+        self.assertNotIn("quiet_voice", json.dumps(st.build(st.CAR, "mock")["race"]))  # the signed-off Car mix is unchanged
+
     def test_workflows_voice_only_in_the_labelled_pr_and_verify_long_daily_videos(self):
         text = read(".github/workflows/long-scripts-review.yml")
         on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]

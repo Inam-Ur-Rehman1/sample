@@ -26,7 +26,7 @@ export type RaceSpec = {
   seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
   header: string; // the bet, on screen from frame 0
   racers: RaceRacer[];
-  counter?: { from: number; to: number; unit: string }; // barbell: unit "$" = the bills pile in dollars (finance), "KG" = legacy
+  counter?: { from: number; to: number; unit: string; label?: string }; // label: the hub's word (default BILLS / unit), e.g. "EXAMPLE COSTS"; barbell: unit "$" = the bills pile in dollars (finance), "KG" = legacy
   events?: RaceEvent[]; // pull-up: 30 / 100 / 365 DAYS LATER
   finish: number; // seconds: the winner's moment (last one holding / reaches the top)
   prompt_at: number; // seconds: the debate prompt appears and holds to the last frame
@@ -42,6 +42,8 @@ export type RaceSpec = {
   // (race_studio LONG_SECONDS) — the 18–23 s daily videos never set it
   format?: "long";
   narration?: NarrationCue[]; // timed voiceover lines; the music ducks under each one (RaceStudio duckAt)
+  captions?: RaceCaption[]; // long format: one short line per story segment in Zone C (hidden under a fail close-up / callout)
+  quiet_voice?: boolean; // long format: every SFX inside a spoken line plays at SFX_CLEAR (Codex brief, 2026-12-09: no impact over a word)
   inserts?: RaceInsert[]; // long format: a new consequence lands between the fails (a bill plate on a lifter's bar, a clean rep)
 };
 // one spoken line: on screen-time `at` → `end` (seconds), the clip in public/ (`file`), its words (`text`, for the checks)
@@ -49,7 +51,8 @@ export type NarrationCue = { at: number; end: number; text: string; file: string
 // "plate" = a bill plate drops onto racer `racer`'s bar (heavier from then on); "rep" = a clean rep pulses gold on it;
 // "stall" = the bar sinks to shoulder height by `at` and stays stuck there until the racer fails; "short" = a partial rep
 // ending at `at` — each later "short" of the same racer is shallower, so the reps visibly get shorter (Codex QA, 2026-12-08)
-export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" };
+export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" | "setdown" };
+export type RaceCaption = { at: number; end: number; text: string };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
 
@@ -228,10 +231,11 @@ export const NARRATION = 1, DUCK = 0.3, DUCK_IN_S = 0.12, DUCK_OUT_S = 0.3;
 // long format: an SFX that lands in the first SFX_CLEAR_S of a spoken line (where the line names its racer: "Lease…",
 // "One Percent…") plays at SFX_CLEAR of its level (0.4 masked the end of "Lease" on d4cc133), so the name stays clear over the impact (Codex QA, 2026-12-08)
 export const SFX_CLEAR = 0.2, SFX_CLEAR_S = 0.7;
-export const sfxClear = (r: { format?: string; narration?: { at: number }[] }, tick: number) => {
+// quiet_voice (the daily long scripts): the whole spoken window is protected, not just its first SFX_CLEAR_S
+export const sfxClear = (r: { format?: string; narration?: { at: number; end?: number }[]; quiet_voice?: boolean }, tick: number) => {
   if (r.format !== "long") return 1;
   const t = tick / TICK;
-  return (r.narration ?? []).some((c) => t >= c.at - 0.1 && t <= c.at + SFX_CLEAR_S) ? SFX_CLEAR : 1;
+  return (r.narration ?? []).some((c) => t >= c.at - 0.1 && t <= (r.quiet_voice && c.end !== undefined ? c.end + 0.1 : c.at + SFX_CLEAR_S)) ? SFX_CLEAR : 1;
 };
 export const duckAt = (cues: { at: number; end: number }[] | undefined, frame: number, fps: number) => {
   if (!cues?.length) return 1;

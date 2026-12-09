@@ -50,10 +50,11 @@ export const repDip = (r: RaceSpec, i: number, f: number) => {
   }
   return d;
 };
-// "stall": the bar sinks to shoulder height over STALL_IN ticks, reaching it on the insert tick, and stays stuck there
+// "stall": the bar sinks to shoulder height over STALL_IN ticks, reaching it on the insert tick, and stays stuck there;
+// "setdown" (no fail): the same safe rack at the shoulders — the lifter lowers the bar under control and stays standing
 export const STALL_IN = 15, STALL_ARM = 56, STALL_ELBOW = 136; // arm / elbow angles that rack the bar at the shoulders
 export const stallAt = (r: RaceSpec, i: number, f: number) =>
-  Math.max(0, ...(r.inserts ?? []).filter((x) => x.kind === "stall" && x.racer === i).map((x) => smooth((f - (fr(x.at) - STALL_IN)) / STALL_IN)));
+  Math.max(0, ...(r.inserts ?? []).filter((x) => (x.kind === "stall" || x.kind === "setdown") && x.racer === i).map((x) => smooth((f - (fr(x.at) - STALL_IN)) / STALL_IN)));
 // "short": a partial rep over SHORT_LEN ticks ending on the insert tick; the k-th short of a racer dips SHORT_DEPTHS[k]
 export const SHORT_LEN = 24, SHORT_DEPTHS = [0.55, 0.38, 0.22];
 export const shortDip = (r: RaceSpec, i: number, f: number) => {
@@ -215,7 +216,7 @@ export const barbell: LayoutKit = {
   board: (r, f) => {
     const fo = focusAt(r, f), w = winnerIndex(r);
     return {
-      hub: { label: isCash(r) ? "BILLS" : r.counter?.unit ?? "KG", value: shownLabel(r, f, true), popAge: popAgeOf((t) => shownKg(r, t), f) },
+      hub: { label: r.counter?.label ?? (isCash(r) ? "BILLS" : r.counter?.unit ?? "KG"), value: shownLabel(r, f, true), popAge: popAgeOf((t) => shownKg(r, t), f) },
       cells: r.racers.map((x, i) => {
         const out = isOut(r, i, f), g = gripAt(r, i, f);
         return { name: x.name, color: colorOf(x), focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),

@@ -101,6 +101,14 @@ after QA passes, outside the :00–:25 render windows).
   `status_trap.py verify` before the artifact (no delivery if it fails). It never calls ElevenLabs. An empty queue → the
   usual short race (`--short` forces it); `--remake-today` rebuilds a long slot from its script. Fewer than 6 unused
   scripts left → a warning in the run log (ask Codex for more). Rope / mountain / escape / pull-up follow in later phases.
+- **Local QA before the final MP4 (owner, 2026-12-09):** a script PR renders a mock-voiced fixture of every queued script
+  (`status-trap-fixture.yml` → `review-queue --mock`, placeholder clips in the gitignored `public/voiceovers/status-trap-mock-<id>/`);
+  only Codex's local QA PASS on that exact build clears the real voice (`long-voice`) and the final MP4. Queue fields beyond
+  the Car's: `finish`, `captions` (`[at, end, text]`, one 2–4 word line per story segment in Zone C, hidden under a fail
+  close-up / callout and the prompt), `counter.label` (hub word, e.g. "EXAMPLE COSTS", two lines when long), a `setdown`
+  insert (a no-fail safe rack at the shoulders). Queued scripts set `quiet_voice`: every SFX inside a spoken line plays at
+  `SFX_CLEAR` (the Car keeps its signed-off mix). First script: `001-housing-costs.json` (`barbell-housing-costs`, Gemini-approved
+  2026-12-09, reference sJ-Q0QBfRNo mechanics only).
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.

@@ -153,10 +153,14 @@ def build(sc, voice="mock"):
             "inserts": [dict(d) for d in sc["inserts"]],
             "narration": [{"at": a, "end": b, "text": t, "file": clip_path(vid, k, sc.get("queued", False), voice)} for k, (a, b, t) in enumerate(sc["narration"])],
             "music": {"seed": zlib.crc32(vid.encode())}}
+    if sc.get("captions"):
+        race["captions"] = [{"at": a, "end": b, "text": t} for a, b, t in sc["captions"]]
+    if sc.get("queued"):
+        race["quiet_voice"] = True  # the daily scripts: every SFX under a spoken word plays quiet (Codex brief, 2026-12-09)
     # a push-in onto every insert, landing as the plate does; then the planner fills any stretch > 4 s and the 40 / 80 % marks
     z = rs.TEASE_Z
     seed = [{"at": round(d["at"] - rs.KEYS["reset_in"] / rs.TICK, 2), "focus": d["racer"], "z": z} for d in race["inserts"]
-            if d["kind"] in ("plate", "rep") and not 40.0 <= d["at"] <= 46.0]  # the 42–46 s comparison reads in the wide shot
+            if d["kind"] in ("plate", "rep") and not (sc["id"] == CAR["id"] and 40.0 <= d["at"] <= 46.0)]  # the 42–46 s comparison reads in the wide shot
     # an insert push-in that would touch a fail's camera move or the finale run-in (or doubles another one at the same time,
     # e.g. two lanes' reps on one beat) is dropped; the planner then fills any gap > 4 s with a clear push-in instead
     kept = []

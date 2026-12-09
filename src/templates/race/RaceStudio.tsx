@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
-import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
+import { CamContext, Callout, Caption, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
 import { CAPTION_MASK_TOP, NARRATION, PROMPT_LEAD, STAGE_MID, TICK, cameraAt, camStyle, captionMask, clamp, duckAt, fr, hudHide, sfxClear, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
@@ -115,6 +115,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
       {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(x.out) + 2} /> : null))}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
+      {(r.captions ?? []).map((c, i) => <Caption key={`cap${i}`} text={c.text} at={fr(c.at)} end={fr(c.end)} hide={Math.max(mask, hide)} />)}
       <EndPrompt text={r.end_prompt} at={long ? promptAt - PROMPT_LEAD : promptAt} />
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
