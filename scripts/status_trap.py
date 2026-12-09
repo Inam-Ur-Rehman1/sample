@@ -157,7 +157,13 @@ def build(sc, voice="mock"):
     z = rs.TEASE_Z
     seed = [{"at": round(d["at"] - rs.KEYS["reset_in"] / rs.TICK, 2), "focus": d["racer"], "z": z} for d in race["inserts"]
             if d["kind"] in ("plate", "rep") and not 40.0 <= d["at"] <= 46.0]  # the 42–46 s comparison reads in the wide shot
-    rs.plan_resets(race, lead, seed=seed, rounds=40)
+    # an insert push-in that would touch a fail's camera move or the finale run-in (or doubles another one at the same time,
+    # e.g. two lanes' reps on one beat) is dropped; the planner then fills any gap > 4 s with a clear push-in instead
+    kept = []
+    for s_ in seed:
+        if all(abs(s_["at"] - k_["at"]) >= rs.RESET_LEN for k_ in kept) and rs._reset_free(race, s_["at"], kept):
+            kept.append(s_)
+    rs.plan_resets(race, lead, seed=kept, rounds=40)
     m = sc["meta"]
     video = {"id": vid, "template": "race", "format": "race-long", "voice": voice, "palette": sc["palette"], "audio": f"race/{vid}.mp3",
              "title": race["header"], "race": race, "seo_title": m["seo_title"], "hook": m["hook"], "cta": m["cta"],

@@ -1587,6 +1587,14 @@ class LongDailyQueueTests(unittest.TestCase):
         self.assertIn('"config/long-scripts/**"', wf)  # a script PR renders its fixture
         self.assertNotIn("ELEVENLABS_API_KEY", wf)  # no credits for the local build
 
+    def test_insert_push_ins_never_collide_with_the_finale_or_double_up(self):
+        """Two lanes' reps on one beat just before the finish (Codex's housing brief, 54.6 s) once seeded two push-ins that
+        touched the finale run-in; they are dropped and the planner fills the gap instead."""
+        sc = queued_script("long-reps")
+        sc["inserts"] = sc["inserts"] + [{"at": 54.6, "racer": 1, "kind": "rep"}, {"at": 54.6, "racer": 2, "kind": "rep"}]
+        res = st.gate(st.build(st.load_queue(self.write_queue(sc) and self.tmp / "q")["long-reps"], "mock"))
+        self.assertFalse([x for x in res["structure"] if "collides" in x], res["structure"])
+
     def test_workflows_voice_only_in_the_labelled_pr_and_verify_long_daily_videos(self):
         text = read(".github/workflows/long-scripts-review.yml")
         on = text.split(chr(10) + "on:", 1)[1].split(chr(10) + "permissions:", 1)[0]
