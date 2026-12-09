@@ -241,6 +241,26 @@
       "date": "2026-12-09",
       "slot": "20261209-00",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+CREDIT CARD+IMPULSE+OVERTIME|5000-23000usd",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "CREDIT CARD",
+        "IMPULSE",
+        "OVERTIME",
+        "???"
+      ],
+      "winner": "???",
+      "spotlight_palette": "crimson",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "barbell-credit-card-impulse-overtime-20261209-04",
+      "date": "2026-12-09",
+      "slot": "20261209-04",
+      "source": "daily"
     }
   ]
 }
