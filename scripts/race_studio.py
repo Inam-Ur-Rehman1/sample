@@ -710,6 +710,8 @@ def check(video, used, safety, mode="fresh"):
     for d in r.get("inserts", []):
         if d.get("kind") not in INSERT_KINDS or not 0 <= d.get("racer", -1) < len(racers) or not 0 < d["at"] < r["finish"]:
             f["structure"].append(f"insert {d} needs kind {' / '.join(INSERT_KINDS)}, a racer and a time before the finish")
+        elif d.get("label") is not None and (d["kind"] != "plate" or not 1 <= len(d["label"].split()) <= 2 or len(d["label"]) > 13):
+            f["safe_zone_text_fit"].append(f"insert label “{d['label']}” must sit on a plate and be 1–2 words, ≤ 13 characters")
         elif d["kind"] == "setdown" and racers[d["racer"]].get("out") is not None:
             f["structure"].append(f"setdown at {d['at']} s is the no-fail rack: {racers[d['racer']]['name']} must not also fail")
         elif racers[d["racer"]].get("out") is not None and d["at"] >= racers[d["racer"]]["out"]:

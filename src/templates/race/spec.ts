@@ -43,7 +43,8 @@ export type RaceSpec = {
   format?: "long";
   narration?: NarrationCue[]; // timed voiceover lines; the music ducks under each one (RaceStudio duckAt)
   captions?: RaceCaption[]; // long format: one short line per story segment in Zone C (hidden under a fail close-up / callout)
-  quiet_voice?: boolean; // long format: every SFX inside a spoken line plays at SFX_CLEAR (Codex brief, 2026-12-09: no impact over a word)
+  quiet_voice?: boolean;
+  music_out?: number; // long format: the music bed is silent from here (s) to the end — the approved silent hold before the prompt // long format: every SFX inside a spoken line plays at SFX_CLEAR (Codex brief, 2026-12-09: no impact over a word)
   inserts?: RaceInsert[]; // long format: a new consequence lands between the fails (a bill plate on a lifter's bar, a clean rep)
 };
 // one spoken line: on screen-time `at` → `end` (seconds), the clip in public/ (`file`), its words (`text`, for the checks)
@@ -51,7 +52,8 @@ export type NarrationCue = { at: number; end: number; text: string; file: string
 // "plate" = a bill plate drops onto racer `racer`'s bar (heavier from then on); "rep" = a clean rep pulses gold on it;
 // "stall" = the bar sinks to shoulder height by `at` and stays stuck there until the racer fails; "short" = a partial rep
 // ending at `at` — each later "short" of the same racer is shallower, so the reps visibly get shorter (Codex QA, 2026-12-08)
-export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" | "setdown" };
+// label (long format): a short lane-linked name for the new cost, shown above that lifter's bar after the plate lands
+export type RaceInsert = { at: number; racer: number; kind: "plate" | "rep" | "stall" | "short" | "setdown"; label?: string };
 export type RaceCaption = { at: number; end: number; text: string };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
@@ -160,9 +162,15 @@ export const closeOn = (r: RaceSpec, f: number): number | null => {
 export type Accent = "gold" | "cyan" | "crimson";
 export const ACCENTS: Record<Accent, string> = { gold: "250, 204, 21", cyan: "56, 189, 248", crimson: "239, 68, 68" }; // #FACC15 #38BDF8 #EF4444
 export const STRAIN = 75; // ticks of strain before a fail (trembling, red arms, sweat)
+export const SET_LEN = 24; // a "setdown": the bar comes down under control over SET_LEN ticks and rests on the floor by the insert tick
+export const setdownAt = (r: RaceSpec, i: number, f: number) =>
+  Math.max(0, ...(r.inserts ?? []).filter((x) => x.kind === "setdown" && x.racer === i).map((x) => clamp((f - (fr(x.at) - SET_LEN)) / SET_LEN)));
 export const focusAt = (r: RaceSpec, f: number): { i: number; accent: Accent } => {
   const w = winnerIndex(r), os = outs(r);
-  if (f >= fr(r.finish) - KEY.finPre) return { i: w, accent: "gold" };
+  // a no-fail set-down (long format) owns the beat while the bar comes down; the winner's gold waits until it has landed
+  const sd = (r.inserts ?? []).filter((x) => x.kind === "setdown");
+  for (const x of sd) { const t = fr(x.at); if (f >= t - SET_LEN && f < t + 6) return { i: x.racer, accent: "cyan" }; }
+  if (f >= Math.max(fr(r.finish) - KEY.finPre, ...sd.map((x) => fr(x.at) + 6))) return { i: w, accent: "gold" };
   for (const o of os) { const t = fr(o.at); if (f >= t - STRAIN && f < t + KEY.hold + 6) return { i: o.i, accent: "crimson" }; }
   for (const s of r.resets ?? []) { const t = fr(s.at); if (f >= t && f < t + KEY.resetIn + KEY.resetHold + KEY.resetOut) return { i: s.focus, accent: "cyan" }; }
   const first = r.resets?.[0];

@@ -2,7 +2,7 @@ import React from "react";
 import { joints, standY, type Pose } from "../viral/rig";
 import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
 import { cash } from "./money";
-import { ACCENTS, LEAD_GRIP, LEAD_POW, STAGE_MID, TICK, isLongLead, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
+import { ACCENTS, LEAD_GRIP, LEAD_POW, STAGE_MID, TICK, isLongLead, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, setdownAt, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -26,6 +26,8 @@ const shownLabel = (r: RaceSpec, f: number, compact = false) => (isCash(r) ? cas
 // (≈ 38 % at the finish) and holds there — the scoreboard keeps everyone guessing who lets go next
 export const gripAt = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], t = f / TICK;
+  const sd = (r.inserts ?? []).find((d) => d.kind === "setdown" && d.racer === i);
+  if (sd) return t >= sd.at ? 0 : 86 - 64 * Math.pow(clamp(t / sd.at), 1.5); // less room left: drains to ≈ 22 % by the set-down
   if (x.out === undefined) return 90 - 52 * Math.pow(clamp(t / r.finish), 1.2);
   // long format (Codex QA, 2026-12-08): the status-reward surge (NEW CAR) genuinely leads — 98 % from frame 0, holding until
   // the recurring bills bite, so the board crosses over to the steady winner at the reversal (≈ 37 s of the 66 s Car fixture)
@@ -51,10 +53,11 @@ export const repDip = (r: RaceSpec, i: number, f: number) => {
   return d;
 };
 // "stall": the bar sinks to shoulder height over STALL_IN ticks, reaching it on the insert tick, and stays stuck there;
-// "setdown" (no fail): the same safe rack at the shoulders — the lifter lowers the bar under control and stays standing
+// "setdown" (no fail, Codex QA of de2d04d): the lifter lowers the bar under control onto the floor by the insert tick and
+// stands upright beside it (setdownAt in spec.ts) — RACKED on the board, never OUT, no collapse or callout
 export const STALL_IN = 15, STALL_ARM = 56, STALL_ELBOW = 136; // arm / elbow angles that rack the bar at the shoulders
 export const stallAt = (r: RaceSpec, i: number, f: number) =>
-  Math.max(0, ...(r.inserts ?? []).filter((x) => (x.kind === "stall" || x.kind === "setdown") && x.racer === i).map((x) => smooth((f - (fr(x.at) - STALL_IN)) / STALL_IN)));
+  Math.max(0, ...(r.inserts ?? []).filter((x) => x.kind === "stall" && x.racer === i).map((x) => smooth((f - (fr(x.at) - STALL_IN)) / STALL_IN)));
 // "short": a partial rep over SHORT_LEN ticks ending on the insert tick; the k-th short of a racer dips SHORT_DEPTHS[k]
 export const SHORT_LEN = 24, SHORT_DEPTHS = [0.55, 0.38, 0.22];
 export const shortDip = (r: RaceSpec, i: number, f: number) => {
@@ -92,12 +95,14 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   const jx = Math.sin(f * 1.9 + i * 2.1) * trem;
   const win = racer.winner && f >= fr(r.finish) ? smooth((f - fr(r.finish)) / 10) : 0;
   const dip = openDip(i, f);
-  const rep = Math.max(repDip(r, i, f), shortDip(r, i, f)), stall = stallAt(r, i, f);
-  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip + 0.45 * Math.max(rep, stall);
+  const rep = Math.max(repDip(r, i, f), shortDip(r, i, f)), stall = stallAt(r, i, f), sd = setdownAt(r, i, f);
+  const bend = (0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip + 0.45 * Math.max(rep, stall)) * (1 - sd) + 0.9 * Math.sin(Math.PI * clamp((sd - 0.6) / 0.4)); // knees bend as the bar reaches the floor
   let pose: Pose;
   if (after < 0) {
-    const arm = lerp(lerp(158 - 16 * strain - 20 * pre + 18 * win - 34 * dip, 60, rep), STALL_ARM, stall),
-      elbow = lerp(lerp(10 - 6 * win, 130, rep), STALL_ELBOW, stall);
+    // set-down: overhead → racked at the shoulders (first half) → arms down at the sides (second half), never a T-pose
+    const s1 = smooth(clamp(sd * 2)), s2 = smooth(clamp(sd * 2 - 1));
+    const arm = lerp(lerp(lerp(lerp(158 - 16 * strain - 20 * pre + 18 * win - 34 * dip, 60, rep), STALL_ARM, stall), STALL_ARM, s1), SET_ARM, s2),
+      elbow = lerp(lerp(lerp(lerp(10 - 6 * win, 130, rep), STALL_ELBOW, stall), STALL_ELBOW, s1), SET_ELBOW, s2);
     pose = plant({ x: x0 + jx, y: standY(GROUND, SCALE), scale: SCALE, torso: Math.sin(f / 7 + i) * 2 * strain,
       head: -6 + 10 * pre, armF: [arm, elbow], armB: [-arm, -elbow], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
   } else {
@@ -108,6 +113,11 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   const j = joints(pose);
   const hands = { y: (j.aF.h[1] + j.aB.h[1]) / 2 - 6, x: (j.aF.h[0] + j.aB.h[0]) / 2 };
   let bar = { x: hands.x, y: hands.y, rot: (j.aF.h[1] - j.aB.h[1]) * 0.15 + Math.sin(f * 1.3 + i) * 5 * dip };
+  if (sd > 0 && after < 0) {
+    // set-down: the bar follows the hands down, then is lowered the last stretch onto its plates on the floor (no bounce)
+    const floor = GROUND - baseLoad(r, f) - FEE_GROW * feesOf(r, i, f), k = smooth(clamp((sd - 0.78) / 0.22)); // in the hands until the last stretch
+    bar = { x: lerp(bar.x, x0 + 14, k), y: lerp(bar.y, floor, k), rot: lerp(bar.rot, 0, k) };
+  }
   if (after >= 0) {
     // the bar drops: gravity to the floor in 11 ticks, a small bounce, then it rests on its plates (slightly tilted)
     const y0 = lifter(r, i, out - 1).bar.y, floor = GROUND - baseLoad(r, out) - FEE_GROW * feesOf(r, i, out), t = Math.min(after, 11) / 11;
@@ -133,6 +143,9 @@ const Bar: React.FC<{ x: number; y: number; rot: number; plate: number; fees?: n
 // long format (status-trap, 2026-12-08): a bill plate drops onto lifter i's bar at each "plate" insert — 10 ticks from above, then
 // it stays (the plates grow by FEE_GROW px each); a "rep" insert pulses a gold ring on the bar. Daily videos have no inserts.
 const FEE_DROP = 10, FEE_GROW = 7;
+export const SET_ARM = 18, SET_ELBOW = 8; // arms down at the sides once the bar rests on the floor
+// the cost label over a plate insert (Codex QA of de2d04d): shown LABEL_IN ticks after the plate lands, held LABEL_HOLD
+export const LABEL_HOLD = 66, LABEL_SIZE = 18, LABEL_GAP = 18;
 const feesOf = (r: RaceSpec, i: number, f: number) => (r.inserts ?? []).filter((x) => x.kind === "plate" && x.racer === i && f >= fr(x.at)).length;
 const dropping = (r: RaceSpec, i: number, f: number) => (r.inserts ?? []).filter((x) => x.kind === "plate" && x.racer === i && f >= fr(x.at) - FEE_DROP && f < fr(x.at));
 
@@ -173,6 +186,16 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             <Racer pose={L.pose} color={colorOf(x)} mystery={x.mystery} focus={accentOf(i)} groundY={GROUND} glow={out ? (fo.i === i ? 0.6 : 0) : 0.8 + 0.6 * L.win}
               dim={out ? lerp(1, 0.55, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? L.after : -1} />
             {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate + FEE_GROW * feesOf(r, i, f)} fees={feesOf(r, i, f)} />}
+            {(r.inserts ?? []).filter((d) => d.kind === "plate" && d.racer === i && d.label && f >= fr(d.at) && f < fr(d.at) + LABEL_HOLD).map((d, k) => {
+              const age = f - fr(d.at), a = Math.min(clamp(age / 5), clamp((LABEL_HOLD - age) / 8)), w = d.label!.length * LABEL_SIZE * 0.78 + 24;
+              const y = L.bar.y - plate - FEE_GROW * feesOf(r, i, f) - LABEL_GAP - 34;
+              return (
+                <g key={`lbl${k}`} opacity={a}>
+                  <rect x={XS[i] - w / 2} y={y} width={w} height={34} rx={17} fill="rgba(8,10,16,0.82)" stroke={`rgb(${colorOf(x)})`} strokeWidth={2.5} />
+                  <text x={XS[i]} y={y + 23} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={LABEL_SIZE} letterSpacing={1} fill={OFF_WHITE}>{d.label}</text>
+                </g>
+              );
+            })}
             {!out && dropping(r, i, f).map((d, k) => {
               const u = clamp((f - (fr(d.at) - FEE_DROP)) / FEE_DROP), yy = L.bar.y - 300 * (1 - u * u);
               return [-1, 1].map((s) => <rect key={`${k}${s}`} x={L.bar.x + s * (BAR_HALF - 4) - 11} y={yy - plate - FEE_GROW} width={22} height={(plate + FEE_GROW) * 2} rx={5}
@@ -220,7 +243,7 @@ export const barbell: LayoutKit = {
       cells: r.racers.map((x, i) => {
         const out = isOut(r, i, f), g = gripAt(r, i, f);
         return { name: x.name, color: colorOf(x), focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),
-          value: out ? "OUT" : `${Math.round(g)}%`, popAge: popAgeOf((t) => Math.floor(gripAt(r, i, t) / 10), f) };
+          value: out ? "OUT" : setdownAt(r, i, f) >= 1 ? "RACKED" : `${Math.round(g)}%`, popAge: popAgeOf((t) => Math.floor(gripAt(r, i, t) / 10), f) };
       }),
     };
   },

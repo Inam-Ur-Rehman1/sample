@@ -96,6 +96,7 @@ CAR = {
 # public/voiceovers/long/<id>/, so a 4-hour run never calls ElevenLabs: it renders the next *ready* script (every take
 # licensed and inside its cue window), or the usual short race when none is ready.
 QUEUE_DIR = ROOT / "config" / "long-scripts"
+QUEUE_Z = 1.15  # insert / reset push-ins on the daily scripts: the camera window (1080 / 1.15 = 939 px) keeps all four lanes
 LONG_LAYOUTS = ("barbell-elimination",)  # phase 1; rope / mountain / escape / pull-up follow in later PRs
 QUEUE_KEYS = {"id", "layout", "racers", "inserts", "counter", "header", "end_prompt", "palette", "narration", "meta"}
 
@@ -157,6 +158,7 @@ def build(sc, voice="mock"):
         race["captions"] = [{"at": a, "end": b, "text": t} for a, b, t in sc["captions"]]
     if sc.get("queued"):
         race["quiet_voice"] = True  # the daily scripts: every SFX under a spoken word plays quiet (Codex brief, 2026-12-09)
+        race["music_out"] = race["narration"][-1]["end"]  # the bed is silent from the last word to the end (Codex QA of de2d04d)
     # a push-in onto every insert, landing as the plate does; then the planner fills any stretch > 4 s and the 40 / 80 % marks
     z = rs.TEASE_Z
     seed = [{"at": round(d["at"] - rs.KEYS["reset_in"] / rs.TICK, 2), "focus": d["racer"], "z": z} for d in race["inserts"]
@@ -168,6 +170,9 @@ def build(sc, voice="mock"):
         if all(abs(s_["at"] - k_["at"]) >= rs.RESET_LEN for k_ in kept) and rs._reset_free(race, s_["at"], kept):
             kept.append(s_)
     rs.plan_resets(race, lead, seed=kept, rounds=40)
+    if sc.get("queued"):  # Codex QA of de2d04d: a gentler push-in keeps the comparison lanes in frame (all four at ×1.15)
+        for s_ in race["resets"]:
+            s_["z"] = QUEUE_Z
     m = sc["meta"]
     video = {"id": vid, "template": "race", "format": "race-long", "voice": voice, "palette": sc["palette"], "audio": f"race/{vid}.mp3",
              "title": race["header"], "race": race, "seo_title": m["seo_title"], "hook": m["hook"], "cta": m["cta"],

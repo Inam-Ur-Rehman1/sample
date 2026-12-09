@@ -1,49 +1,162 @@
 {
   "id": "barbell-housing-costs",
   "layout": "barbell-elimination",
-  "source": "Codex brief + exact cues, approved by Gemini 2026-12-09 12:51 PKT (reference sJ-Q0QBfRNo, mechanics only); win moved to 60.00 s per the approved local mock handoff",
+  "source": "Codex brief + exact cues, approved by Gemini 2026-12-09 12:51 PKT (reference sJ-Q0QBfRNo, mechanics only); win moved to 60.00 s per the approved local mock handoff; Codex local QA of de2d04d: cost labels, ×1.15 push-ins, RACKED set-down, bed silent from 63.30 s",
   "finish": 60.0,
   "racers": [
-    {"name": "BIG HOUSE", "role": "surge", "out": 39.6, "callout": "REPAIR SPIKE"},
-    {"name": "SIMPLE BUY", "role": "steady", "winner": true},
-    {"name": "FLEX RENT", "role": "steady"},
-    {"name": "HIGH RENT", "role": "loser", "out": 47.2, "callout": "RENT JUMP"}
+    {
+      "name": "BIG HOUSE",
+      "role": "surge",
+      "out": 39.6,
+      "callout": "REPAIR SPIKE"
+    },
+    {
+      "name": "SIMPLE BUY",
+      "role": "steady",
+      "winner": true
+    },
+    {
+      "name": "FLEX RENT",
+      "role": "steady"
+    },
+    {
+      "name": "HIGH RENT",
+      "role": "loser",
+      "out": 47.2,
+      "callout": "RENT JUMP"
+    }
   ],
   "inserts": [
-    {"at": 8.0, "racer": 0, "kind": "plate"},
-    {"at": 14.0, "racer": 1, "kind": "plate"},
-    {"at": 20.0, "racer": 3, "kind": "plate"},
-    {"at": 27.0, "racer": 0, "kind": "plate"},
-    {"at": 32.0, "racer": 3, "kind": "plate"},
-    {"at": 54.6, "racer": 1, "kind": "rep"},
-    {"at": 54.6, "racer": 2, "kind": "rep"},
-    {"at": 59.4, "racer": 2, "kind": "setdown"}
+    {
+      "at": 8.0,
+      "racer": 0,
+      "kind": "plate",
+      "label": "REGULAR COST"
+    },
+    {
+      "at": 14.0,
+      "racer": 1,
+      "kind": "plate",
+      "label": "UPKEEP"
+    },
+    {
+      "at": 20.0,
+      "racer": 3,
+      "kind": "plate",
+      "label": "BASE RENT"
+    },
+    {
+      "at": 27.0,
+      "racer": 0,
+      "kind": "plate",
+      "label": "REPAIR"
+    },
+    {
+      "at": 32.0,
+      "racer": 3,
+      "kind": "plate",
+      "label": "RENT RENEWAL"
+    },
+    {
+      "at": 54.6,
+      "racer": 1,
+      "kind": "rep"
+    },
+    {
+      "at": 54.6,
+      "racer": 2,
+      "kind": "rep"
+    },
+    {
+      "at": 59.4,
+      "racer": 2,
+      "kind": "setdown"
+    }
   ],
-  "counter": {"from": 5000, "to": 30000, "unit": "$", "label": "EXAMPLE COSTS"},
+  "counter": {
+    "from": 5000,
+    "to": 30000,
+    "unit": "$",
+    "label": "EXAMPLE COSTS"
+  },
   "header": "WHO HAS ROOM LEFT?",
   "end_prompt": "WHAT WOULD YOU LIFT?",
   "palette": "warm-amber",
   "captions": [
-    [0.0, 6.0, "ROOM LEFT?"],
-    [6.0, 16.0, "MORE THAN PAYMENT"],
-    [16.0, 26.0, "SAME RULE"],
-    [26.0, 38.0, "ROOM TO MOVE"],
-    [38.0, 50.0, "CHECK THE GAP"]
+    [
+      0.0,
+      6.0,
+      "ROOM LEFT?"
+    ],
+    [
+      6.0,
+      16.0,
+      "MORE THAN PAYMENT"
+    ],
+    [
+      16.0,
+      26.0,
+      "SAME RULE"
+    ],
+    [
+      26.0,
+      38.0,
+      "ROOM TO MOVE"
+    ],
+    [
+      38.0,
+      50.0,
+      "CHECK THE GAP"
+    ]
   ],
   "narration": [
-    [0.25, 5.75, "The biggest lift looks like a win. But who still has room for another plate?"],
-    [6.20, 15.40, "The payment is only one plate. Repairs and other ownership costs can change what's left at the end of the month."],
-    [16.10, 25.00, "Renters carry a bar too. A high rent can squeeze the same budget, even without a repair bill."],
-    [26.15, 36.30, "Now the surprise. One side gets a repair. The other sees a rent increase. The label on the bar doesn't tell you who can handle it."],
-    [38.30, 48.60, "Watch the space between the regular bills and what each person can actually carry. That space matters more than who looked ahead at the start."],
-    [50.25, 59.20, "In this round, Simple Buy kept the most room. Change the payments or the surprise, and the result could flip."],
-    [60.30, 63.30, "What cost would you put on the bar first?"]
+    [
+      0.25,
+      5.75,
+      "The biggest lift looks like a win. But who still has room for another plate?"
+    ],
+    [
+      6.2,
+      15.4,
+      "The payment is only one plate. Repairs and other ownership costs can change what's left at the end of the month."
+    ],
+    [
+      16.1,
+      25.0,
+      "Renters carry a bar too. A high rent can squeeze the same budget, even without a repair bill."
+    ],
+    [
+      26.15,
+      36.3,
+      "Now the surprise. One side gets a repair. The other sees a rent increase. The label on the bar doesn't tell you who can handle it."
+    ],
+    [
+      38.3,
+      48.6,
+      "Watch the space between the regular bills and what each person can actually carry. That space matters more than who looked ahead at the start."
+    ],
+    [
+      50.25,
+      59.2,
+      "In this round, Simple Buy kept the most room. Change the payments or the surprise, and the result could flip."
+    ],
+    [
+      60.3,
+      63.3,
+      "What cost would you put on the bar first?"
+    ]
   ],
   "meta": {
     "seo_title": "Which Housing Cost Tips the Bar?",
     "hook": "A fictional housing cost challenge: four lifters, one budget, different plates.",
     "cta": "What cost would you put on the bar first?",
-    "tags": ["shorts", "finance", "stickman", "housingcosts", "budgeting"],
+    "tags": [
+      "shorts",
+      "finance",
+      "stickman",
+      "housingcosts",
+      "budgeting"
+    ],
     "pinned_comment": "Which housing cost would you put on the bar first?"
   }
 }

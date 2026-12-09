@@ -1350,7 +1350,7 @@ class StatusTrapLongFormatTests(unittest.TestCase):
         got = node("spec.ts", "const r = { format: 'long', narration: [{ at: 14.7 }] };"
                                " return { lease: m.sfxClear(r, 15 * 30), later: m.sfxClear(r, 16 * 30), daily: m.sfxClear({ narration: [{ at: 14.7 }] }, 15 * 30), k: m.SFX_CLEAR };")
         self.assertEqual((got["lease"], got["later"], got["daily"]), (got["k"], 1, 1))
-        self.assertIn("volume={s.volume * sfxClear(r, s.at)}", read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn("volume={s.volume * sfxClear(r, s.at) * (r.music_out", read(f"{RACE_DIR}/RaceStudio.tsx"))
         self.assertFalse(rs.check(self.video, [], st._gen().race_safety_failures)["structure"])
 
     def test_codex_qa_opening_lead_crosses_over_at_the_reversal(self):
@@ -1639,8 +1639,29 @@ class LongDailyQueueTests(unittest.TestCase):
         self.assertIn('"setdown"', spec_ts)
         self.assertIn("export const Caption", fx)
         self.assertIn("hide={Math.max(mask, hide)}", read(f"{RACE_DIR}/RaceStudio.tsx"))  # never under a callout or the prompt
-        self.assertIn('x.kind === "setdown"', read(f"{RACE_DIR}/Barbell.tsx"))
+        self.assertIn('d.kind === "setdown"', read(f"{RACE_DIR}/Barbell.tsx"))
         self.assertNotIn("quiet_voice", json.dumps(st.build(st.CAR, "mock")["race"]))  # the signed-off Car mix is unchanged
+
+    def test_codex_local_qa_of_de2d04d_fixes(self):
+        """Codex local QA of de2d04d (2026-12-09): cost labels, legible comparison lanes, the payoff order, the silent hold."""
+        v = st.build(st.SCENARIOS["barbell-housing-costs"], "mock")
+        r = v["race"]
+        self.assertEqual([(d["at"], d["racer"], d.get("label")) for d in r["inserts"] if d["kind"] == "plate"],
+                         [(8.0, 0, "REGULAR COST"), (14.0, 1, "UPKEEP"), (20.0, 3, "BASE RENT"), (27.0, 0, "REPAIR"), (32.0, 3, "RENT RENEWAL")])
+        self.assertEqual({x["z"] for x in r["resets"]}, {st.QUEUE_Z})  # ×1.15: the 939 px window keeps all four lanes
+        self.assertLessEqual(1080 / st.QUEUE_Z, 940)
+        self.assertGreaterEqual(1080 / st.QUEUE_Z, 900)
+        self.assertEqual(r["music_out"], r["narration"][-1]["end"])  # silent from 63.30 s
+        self.assertEqual(r["music_out"], 63.3)
+        self.assertNotIn("music_out", st.build(st.CAR)["race"])  # the signed-off Car keeps its bed
+        bad = json.loads(json.dumps(v))
+        bad["race"]["inserts"][0]["label"] = "A VERY LONG COST NAME"
+        self.assertTrue([x for x in st.gate(bad)["safe_zone_text_fit"] if "insert label" in x])
+        spec_ts, bb, studio = read(f"{RACE_DIR}/spec.ts"), read(f"{RACE_DIR}/Barbell.tsx"), read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("Math.max(fr(r.finish) - KEY.finPre, ...sd.map((x) => fr(x.at) + 6))", spec_ts)  # gold waits for the set-down
+        self.assertIn('setdownAt(r, i, f) >= 1 ? "RACKED"', bb)  # RACKED, never OUT
+        self.assertIn("s.at / TICK >= r.music_out - 0.05 ? 0 : 1", studio)  # nothing starts in the silent hold
+        self.assertIn("musicOut(r, frame, fps)", studio)
 
     def test_workflows_voice_only_in_the_labelled_pr_and_verify_long_daily_videos(self):
         text = read(".github/workflows/long-scripts-review.yml")
