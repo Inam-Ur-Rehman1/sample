@@ -302,6 +302,26 @@
       "date": "2026-12-09",
       "slot": "20261209-12",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:BIG SALARY+FLEX+REAL ESTATE+SHOPPING|fire",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "REAL ESTATE",
+        "SHOPPING",
+        "BIG SALARY",
+        "FLEX"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-real-estate-shopping-big-salary-20261209-16",
+      "date": "2026-12-09",
+      "slot": "20261209-16",
+      "source": "daily"
     }
   ]
 }
