@@ -443,6 +443,26 @@
       "date": "2026-12-10",
       "slot": "20261210-16",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:1%+BONUS+DEBT+FLEX",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "1%",
+        "DEBT",
+        "BONUS",
+        "FLEX"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "crimson",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-1-debt-bonus-20261210-20",
+      "date": "2026-12-10",
+      "slot": "20261210-20",
+      "source": "daily"
     }
   ]
 }
