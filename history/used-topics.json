@@ -382,6 +382,26 @@
       "date": "2026-12-10",
       "slot": "20261210-04",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:COMPOUND+LIFESTYLE+POOR+RICH|sand",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "COMPOUND",
+        "POOR",
+        "LIFESTYLE",
+        "RICH"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-compound-poor-lifestyle-20261210-08",
+      "date": "2026-12-10",
+      "slot": "20261210-08",
+      "source": "daily"
     }
   ]
 }
