@@ -1,0 +1,108 @@
+name: Long scripts — voice + review cuts (1 min+ daily queue)
+
+# Owner, 2026-12-08: "1 min plus videos are the plan from now on", same 4-hour schedule; Codex writes every script; the owner
+# approved voicing them on the paid ElevenLabs plan ("i already have elevenlab plan", "start the 1 min+ daily videos").
+# A PR that adds scripts to config/long-scripts/ gets the label "long-voice": this workflow voices every queued line that has
+# no licensed take yet (unchanged takes are reused — no new credits), commits the takes to the PR branch under
+# public/voiceovers/long/<id>/ (so the 4-hour runs never call ElevenLabs), renders a review cut of every unused queued script
+# and verifies each one. Artifact "long-scripts-review" — never "daily-video-N", so the Drive delivery ignores it. Codex QAs
+# the cuts; the scripts reach the daily runs only when the owner merges the PR. It never runs on a push or an unlabeled PR.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-scripts-review-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'long-voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      STATUS_TRAP_VOICE_APPROVED: queue
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chrome system libraries + ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Install Python tools
+        run: pip install mutagen numpy scipy pillow
+
+      - name: Synthesize sound effects (royalty-free)
+        run: python scripts/generate-audio-assets.py
+
+      - name: Voice the queued scripts (ElevenLabs, paid plan checked first; ready scripts are skipped)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+        run: python scripts/status_trap.py voice-queue
+
+      - name: Commit the takes to the PR branch (kept even if a line overran, so no credits are spent twice)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/voiceovers/long
+          if git diff --cached --quiet; then echo "no new takes"; exit 0; fi
+          git commit -m "Long scripts: voiced takes (ElevenLabs, paid plan)"
+          git pull --rebase
+          git push
+
+      - name: Review scripts.json (every unused queued script)
+        run: python scripts/status_trap.py review-queue
+
+      - name: Race music (procedural synth, exactly each video's length)
+        run: python scripts/generate-audio-assets.py --race
+
+      - name: Download Remotion's headless browser
+        run: npx remotion browser ensure
+
+      - name: Render (H.264 bt709 yuv420p, 60 fps, -14 LUFS master)
+        run: node scripts/render-all.mjs
+
+      - name: Upload metadata (output/<video-id>.json)
+        run: python scripts/write-upload-meta.py
+
+      - name: Verify every cut (size, fps, colour, length, loudness, voice cues, stills)
+        run: |
+          for id in $(python -c "import json; print(' '.join(v['id'] for v in json.load(open('scripts.json'))['videos']))"); do
+            python scripts/status_trap.py verify "output/$id.mp4"
+            mkdir -p "output/review/$id" && cp -r output/status-trap/. "output/review/$id/"
+          done
+
+      - name: Save the review cuts (QA only — not delivered anywhere)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-scripts-review
+          path: |
+            output/*.mp4
+            output/*.json
+            output/review/
+            output/voice-licence.txt
+          retention-days: 14

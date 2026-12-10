@@ -501,6 +501,21 @@ export const Callout: React.FC<{ text: string; at: number; hold?: number }> = ({
   );
 };
 
+// Zone C — a story caption (long format): one short off-white line per segment, eased in / out over CAPTION_FADE ticks,
+// hidden while a fail close-up + callout owns Zone C (hide = captionMask) and as the HUD clears for the prompt
+export const HUB_LABEL2 = 15, CAPTION_FADE = 6;
+export const Caption: React.FC<{ text: string; at: number; end: number; hide?: number }> = ({ text, at, end, hide = 0 }) => {
+  const f = useTick();
+  const k = Math.min(at <= 0 ? 1 : clamp((f - at) / CAPTION_FADE), clamp((end - f) / CAPTION_FADE)) * (1 - hide); // a frame-0 caption is there at frame 0
+  if (k <= 0.01) return null;
+  const c = jumpLayout(text, measure);
+  return (
+    <div style={{ ...textBlock(c.top, c.size), color: OFF_WHITE, opacity: k, textShadow: SHADOW, ...STROKE }}>
+      {c.lines.map((l, i) => <Words key={i} line={l} />)}
+    </div>
+  );
+};
+
 // Zone C — time-jump card ("30 DAYS LATER"): a flash over the picture, then a dark card across the caption zone for ~1 s
 export const JumpCard: React.FC<{ text: string; at: number; hold?: number }> = ({ text, at, hold = 30 }) => {
   const f = useTick();
@@ -594,7 +609,10 @@ export const Scoreboard: React.FC<{ bet: string; hub: { label: string; value: st
         {L.title.lines.map((l, i) => <Words key={i} line={l} />)}
       </div>
       <div style={{ ...abs(L.hub), borderRadius: 18, background: "rgba(255,255,255,0.08)", border: `2px solid ${rgba(OFF_WHITE_RGB, 0.5)}` }}>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 12, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em", color: OFF_WHITE }}>{hub.label}</div>
+        {hub.label.length > 8 && hub.label.includes(" ") /* "EXAMPLE COSTS": two short lines inside the 120 px hub */
+          ? <div style={{ position: "absolute", left: 0, right: 0, top: 5, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: HUB_LABEL2, lineHeight: 1.05, letterSpacing: "0.08em", color: OFF_WHITE }}>
+              {hub.label.split(" ").map((w, k) => <div key={k}>{w}</div>)}</div>
+          : <div style={{ position: "absolute", left: 0, right: 0, top: 12, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em", color: OFF_WHITE }}>{hub.label}</div>}
         <div style={value(hub.value, "#FFFFFF", hub.popAge)}>{hub.value}</div>
       </div>
       {cells.map((c, i) => {

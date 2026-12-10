@@ -88,7 +88,7 @@ jobs:
           python scripts/auto-generate-daily.py --check
           python -m unittest discover -s tests
 
-      - name: Pick this slot's race + checks (stops the run if nothing passes)
+      - name: Pick this slot's video — the next ready 1 min+ script, else the short race (stops the run if nothing passes)
         id: pick
         run: python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }}
 
@@ -111,6 +111,10 @@ jobs:
 
       - name: Upload metadata (output/<video-id>.json next to each .mp4)
         run: python scripts/write-upload-meta.py
+
+      - name: Verify the 1 min+ video (1080x1920, 60 fps, bt709, length, -14 LUFS, voice cues) — no delivery if it fails
+        if: steps.pick.outputs.long == 'true'
+        run: python scripts/status_trap.py verify "output/$(python -c "import json; print(json.load(open('scripts.json'))['videos'][0]['id'])").mp4"
 
       - name: Save the video + its matching .json + the voice licence record (for the Drive delivery)
         uses: actions/upload-artifact@v4

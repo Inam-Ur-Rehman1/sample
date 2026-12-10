@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
-import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
+import { CamContext, Callout, Caption, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
 import { CAPTION_MASK_TOP, NARRATION, PROMPT_LEAD, STAGE_MID, TICK, cameraAt, camStyle, captionMask, clamp, duckAt, fr, hudHide, sfxClear, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
@@ -42,8 +42,12 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
   }
   return 1;
 };
-export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; narration?: { at: number; end: number }[] }, frame: number, total: number, fps: number) =>
-  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckAt(r.narration, frame, fps);
+// music_out (long format): faded to zero over MUSIC_OUT_S, reaching silence exactly at music_out, and silent to the end
+export const MUSIC_OUT_S = 0.5;
+export const musicOut = (r: { music_out?: number }, frame: number, fps: number) =>
+  r.music_out === undefined ? 1 : 1 - clamp((frame / fps - (r.music_out - MUSIC_OUT_S)) / MUSIC_OUT_S);
+export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; narration?: { at: number; end: number }[]; music_out?: number }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckAt(r.narration, frame, fps) * musicOut(r, frame, fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 
 
@@ -115,6 +119,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
       {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(x.out) + 2} /> : null))}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
+      {(r.captions ?? []).map((c, i) => <Caption key={`cap${i}`} text={c.text} at={fr(c.at)} end={fr(c.end)} hide={Math.max(mask, hide)} />)}
       <EndPrompt text={r.end_prompt} at={long ? promptAt - PROMPT_LEAD : promptAt} />
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
@@ -127,7 +132,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
           </Sequence>
         ) : null;
       })}
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume * sfxClear(r, s.at)} total={durationInFrames} fps={fps} />)}
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume * sfxClear(r, s.at) * (r.music_out !== undefined && s.at / TICK >= r.music_out - 0.05 ? 0 : 1)} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

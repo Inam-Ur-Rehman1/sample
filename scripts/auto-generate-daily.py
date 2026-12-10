@@ -993,6 +993,112 @@ def cmd_race_remake(hist, slot, dry=False):
     return 0
 
 
+# ── 1 min+ narrated videos (owner, 2026-12-08: "1 min plus videos are the plan from now on", same 4-hour schedule) ─────
+# Codex writes every script (config/long-scripts/*.json); its takes are voiced once in the PR and committed, so this run
+# never calls ElevenLabs. Each slot takes the first queued script that is ready (every take licensed, its exact text, inside
+# its cue window) and passes the long-format gate; history key long:<id>. An empty queue → the usual short race, so the
+# 4-hour runs never stop.
+def _status_trap():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("status_trap", Path(__file__).resolve().parent / "status_trap.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def long_pick(hist_used, st=None, only=None):
+    """(video, checks, script id) for the first ready, unused queued script — or None (log says why each was skipped)."""
+    st = st or _status_trap()
+    used = {h.get("key") for h in hist_used}
+    for sid, sc in st.SCENARIOS.items():
+        if not sc.get("queued") or (only is None and f"long:{sid}" in used) or (only is not None and sid != only):
+            continue
+        video = st.build(sc, "eleven")
+        ok, why = st.ready(video)
+        if not ok:
+            print(f"long queue: {sid} skipped — {why}")
+            continue
+        res = st.gate(video)
+        if any(res.values()):
+            print(f"long queue: {sid} skipped — fails the gate: " + json.dumps({k: v for k, v in res.items() if v}, ensure_ascii=False))
+            continue
+        return video, res, sid
+    return None
+
+
+def long_entry(video, sid, slot):
+    r = video["race"]
+    return {"key": f"long:{sid}", "format": "race-long", "layout": r["layout"], "racers": [x["name"] for x in r["racers"]],
+            "winner": next(x["name"] for x in r["racers"] if x.get("winner")), "palette": video["palette"], "music": "procedural",
+            "date": f"{slot[:4]}-{slot[4:6]}-{slot[6:8]}", "slot": slot, "video_id": video["id"], "source": "daily"}
+
+
+def write_long(video, res, entry, st, remake_of=None):
+    """Like write_race, for a narrated video: scripts.json, the sidecar, the narration licence line, voiced=false + long=true."""
+    video["slot"] = entry["slot"]
+    checks = {k: ("passed" if not v else "failed") for k, v in res.items()}
+    rep = {"date": entry["date"], "slot": entry["slot"], "video_id": video["id"], "format": "race-long", "layout": entry["layout"],
+           "racers": entry["racers"], "winner": entry["winner"], "palette": video["palette"], "title": video["upload_meta"]["title"],
+           "seconds": video["race"]["seconds"], "status": "passed", "checks": checks, "failures": {},
+           "made_for_kids": False, "contains_synthetic_media": False, **({"remake_of": remake_of} if remake_of else {})}
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    lic = st.licence_of(video)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"## Long video {rep['slot']}: ✅ PASSED\n\n**{rep['video_id']}** · {rep['layout']} (1 min+, narrated, {lic}) · "
+                     f"{' / '.join(rep['racers'])} · winner {rep['winner']} · {rep['seconds']} s  \nTitle: {rep['title']}\n\n")
+    (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sidecar = upload_meta.write(video, ROOT / "output")
+    LICENCE.parent.mkdir(parents=True, exist_ok=True)
+    LICENCE.write_text("# Narrated long video: every line voiced by ElevenLabs on a paid plan (licence recorded per take in the "
+                       "manifest); music + SFX synthesized here.\n# The Drive delivery uploads only lines that say commercial:<…>.\n"
+                       f"{video['id']} {lic}\n", encoding="utf-8")
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write("voiced=false\nlong=true\n")
+    print(f"{'remake' if remake_of else 'slot'} {entry['slot']}: {video['id']}  [{entry['layout']} · long · {rep['seconds']} s · {lic}]  "
+          f"{' / '.join(entry['racers'])} → winner {entry['winner']}")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} · licence line → output/voice-licence.txt ({lic})")
+
+
+def cmd_long(hist, slot, dry=False):
+    """This slot's 1 min+ video, or None when the queue has nothing ready (the caller then makes the short race)."""
+    st = _status_trap()
+    got = long_pick(hist["used"], st)
+    left = sum(1 for sid, sc in st.SCENARIOS.items() if sc.get("queued") and not any(h.get("key") == f"long:{sid}" for h in hist["used"]))
+    if not got:
+        print(f"long queue: nothing ready ({left} unused script(s)) — making the short race for slot {slot}")
+        return None
+    video, res, sid = got
+    entry = long_entry(video, sid, slot)
+    if left - 1 < 6:
+        print(f"⚠ long queue: {left - 1} unused script(s) left after this one (< 1 day) — ask Codex for more")
+    if dry:
+        print(f"slot {slot}: {video['id']} (long, dry run)")
+        return 0
+    write_long(video, res, entry, st)
+    hist["used"].append(entry)
+    HIST.parent.mkdir(parents=True, exist_ok=True)
+    HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+def cmd_long_remake(hist, slot, dry=False):
+    done = [h for h in hist["used"] if h.get("format") == "race-long" and h.get("slot") == slot and h.get("source", "daily") == "daily"]
+    if not done:
+        return None
+    entry = done[-1]
+    st = _status_trap()
+    got = long_pick(hist["used"], st, only=entry["key"].split(":", 1)[1])
+    if not got:
+        print(f"✗ could not rebuild {entry['video_id']} — its script or takes changed since it was made")
+        return 1
+    if not dry:
+        write_long(got[0], got[1], entry, st, remake_of=entry["video_id"])
+    return 0
+
+
 def cmd_made_slot(hist, slot):
     """Workflow gate: go=false when this 4-hour slot already has its video (unless FORCE=true) — 6 videos a day."""
     done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
@@ -1076,6 +1182,7 @@ def main():
     ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 4 hours) or the retired voiced archetypes")
     ap.add_argument("--slot", help="4-hour slot YYYYMMDD-HH (default: the current UTC slot)")
     ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 4-hour slot already have its video?")
+    ap.add_argument("--short", action="store_true", help="race: make the short race even when a 1 min+ script is ready")
     ap.add_argument("--layout", choices=race_studio.LAYOUTS, help="race: make this layout (it must not repeat the previous video's layout)")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
@@ -1087,11 +1194,16 @@ def main():
         sys.exit(cmd_made_today(hist, a.date))
     if a.format == "race":
         if a.remake_today:
-            sys.exit(cmd_race_remake(hist, slot, a.dry_run))
+            got = cmd_long_remake(hist, slot, a.dry_run)
+            sys.exit(got if got is not None else cmd_race_remake(hist, slot, a.dry_run))
         if a.check:
             sys.exit(cmd_check_race() | cmd_check(cfg, hist))
         if a.simulate:
             sys.exit(cmd_simulate_race(hist, a.simulate, slot))
+        if not a.layout and not a.short:
+            got = cmd_long(hist, slot, a.dry_run)
+            if got is not None:
+                sys.exit(got)
         sys.exit(cmd_race(hist, slot, a.dry_run, a.layout))
     if a.remake_today:
         sys.exit(cmd_remake(cfg, hist, a.date, a.dry_run))
