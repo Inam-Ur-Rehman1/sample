@@ -341,6 +341,27 @@
       "date": "2026-12-09",
       "slot": "20261209-20",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:ASSETS+BIG SALARY+BONUS+RICH+SAVER",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "BONUS",
+        "SAVER",
+        "ASSETS",
+        "BIG SALARY",
+        "RICH"
+      ],
+      "winner": "ASSETS",
+      "spotlight_palette": "crimson",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-bonus-saver-assets-20261210-00",
+      "date": "2026-12-10",
+      "slot": "20261210-00",
+      "source": "daily"
     }
   ]
 }
