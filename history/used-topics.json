@@ -502,6 +502,27 @@
       "date": "2026-12-11",
       "slot": "20261211-04",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:FLEX+IMPULSE+INDEX FUND+SAVER+SIDE HUSTLE",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "SIDE HUSTLE",
+        "FLEX",
+        "INDEX FUND",
+        "SAVER",
+        "IMPULSE"
+      ],
+      "winner": "INDEX FUND",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-side-hustle-flex-index-fund-20261211-08",
+      "date": "2026-12-11",
+      "slot": "20261211-08",
+      "source": "daily"
     }
   ]
 }
