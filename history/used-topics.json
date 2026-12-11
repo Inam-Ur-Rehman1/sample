@@ -463,6 +463,26 @@
       "date": "2026-12-10",
       "slot": "20261210-20",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:BROKE+INVESTOR+RAISE+SHOPPING|flood",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "INVESTOR",
+        "BROKE",
+        "SHOPPING",
+        "RAISE"
+      ],
+      "winner": "INVESTOR",
+      "spotlight_palette": "emerald",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-investor-broke-shopping-20261211-00",
+      "date": "2026-12-11",
+      "slot": "20261211-00",
+      "source": "daily"
     }
   ]
 }
