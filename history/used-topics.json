@@ -523,6 +523,26 @@
       "date": "2026-12-11",
       "slot": "20261211-08",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:BIG SALARY+IMPULSE+LIFESTYLE+REAL ESTATE",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "BIG SALARY",
+        "REAL ESTATE",
+        "LIFESTYLE",
+        "IMPULSE"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-big-salary-real-estate-lifestyle-20261211-12",
+      "date": "2026-12-11",
+      "slot": "20261211-12",
+      "source": "daily"
     }
   ]
 }
