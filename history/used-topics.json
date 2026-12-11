@@ -483,6 +483,25 @@
       "date": "2026-12-11",
       "slot": "20261211-00",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:DIVIDENDS+FLEX+IMPULSE|clear-snow-storm",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "IMPULSE",
+        "DIVIDENDS",
+        "FLEX"
+      ],
+      "winner": "DIVIDENDS",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "pullup-impulse-dividends-flex-20261211-04",
+      "date": "2026-12-11",
+      "slot": "20261211-04",
+      "source": "daily"
     }
   ]
 }
