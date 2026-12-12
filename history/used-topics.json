@@ -583,6 +583,27 @@
       "date": "2026-12-11",
       "slot": "20261211-20",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:1%+BIG SALARY+FIRST JOB+FLEX+HUSTLER",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "HUSTLER",
+        "FIRST JOB",
+        "1%",
+        "BIG SALARY",
+        "FLEX"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-hustler-first-job-1-20261212-00",
+      "date": "2026-12-12",
+      "slot": "20261212-00",
+      "source": "daily"
     }
   ]
 }
