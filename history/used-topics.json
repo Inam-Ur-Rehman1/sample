@@ -684,6 +684,26 @@
       "date": "2026-12-12",
       "slot": "20261212-16",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:ASSETS+HUSTLER+LOTTERY+RICH",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "LOTTERY",
+        "ASSETS",
+        "RICH",
+        "HUSTLER"
+      ],
+      "winner": "ASSETS",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-lottery-assets-rich-20261212-20",
+      "date": "2026-12-12",
+      "slot": "20261212-20",
+      "source": "daily"
     }
   ]
 }
