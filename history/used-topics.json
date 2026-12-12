@@ -644,6 +644,25 @@
       "date": "2026-12-12",
       "slot": "20261212-08",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:BILLS+COMPOUND+SHOPPING|clear-storm-snow",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "COMPOUND",
+        "BILLS",
+        "SHOPPING"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "crimson",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "pullup-compound-bills-shopping-20261212-12",
+      "date": "2026-12-12",
+      "slot": "20261212-12",
+      "source": "daily"
     }
   ]
 }
