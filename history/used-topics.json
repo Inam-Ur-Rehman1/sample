@@ -624,6 +624,26 @@
       "date": "2026-12-12",
       "slot": "20261212-04",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:CREDIT CARD+IMPULSE+REAL ESTATE+SIDE HUSTLE|fire",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "REAL ESTATE",
+        "CREDIT CARD",
+        "SIDE HUSTLE",
+        "IMPULSE"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-real-estate-credit-card-side-hustle-20261212-08",
+      "date": "2026-12-12",
+      "slot": "20261212-08",
+      "source": "daily"
     }
   ]
 }
