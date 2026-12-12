@@ -604,6 +604,26 @@
       "date": "2026-12-12",
       "slot": "20261212-00",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:BIG SALARY+BROKE+INDEX FUND+SIDE HUSTLE",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "BROKE",
+        "INDEX FUND",
+        "BIG SALARY",
+        "SIDE HUSTLE"
+      ],
+      "winner": "INDEX FUND",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-broke-index-fund-big-salary-20261212-04",
+      "date": "2026-12-12",
+      "slot": "20261212-04",
+      "source": "daily"
     }
   ]
 }
