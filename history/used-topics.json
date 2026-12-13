@@ -704,6 +704,26 @@
       "date": "2026-12-12",
       "slot": "20261212-20",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:BIG SALARY+INDEX FUND+OVERTIME+POOR|flood",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "INDEX FUND",
+        "POOR",
+        "OVERTIME",
+        "BIG SALARY"
+      ],
+      "winner": "INDEX FUND",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-index-fund-poor-overtime-20261213-00",
+      "date": "2026-12-13",
+      "slot": "20261213-00",
+      "source": "daily"
     }
   ]
 }
