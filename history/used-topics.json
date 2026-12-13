@@ -785,6 +785,26 @@
       "date": "2026-12-13",
       "slot": "20261213-12",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:BILLS+DIVIDENDS+LOTTERY+OVERTIME|sand",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "DIVIDENDS",
+        "BILLS",
+        "OVERTIME",
+        "LOTTERY"
+      ],
+      "winner": "DIVIDENDS",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-dividends-bills-overtime-20261213-16",
+      "date": "2026-12-13",
+      "slot": "20261213-16",
+      "source": "daily"
     }
   ]
 }
