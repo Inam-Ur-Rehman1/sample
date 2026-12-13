@@ -724,6 +724,26 @@
       "date": "2026-12-13",
       "slot": "20261213-00",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+LOANS+LOTTERY+OVERTIME|1000-21000usd",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "LOTTERY",
+        "OVERTIME",
+        "LOANS",
+        "???"
+      ],
+      "winner": "???",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "barbell-lottery-overtime-loans-20261213-04",
+      "date": "2026-12-13",
+      "slot": "20261213-04",
+      "source": "daily"
     }
   ]
 }
