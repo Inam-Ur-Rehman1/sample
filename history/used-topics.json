@@ -765,6 +765,26 @@
       "date": "2026-12-13",
       "slot": "20261213-08",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:1%+BIG SALARY+BILLS+HUSTLER",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "1%",
+        "BILLS",
+        "HUSTLER",
+        "BIG SALARY"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "emerald",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-1-bills-hustler-20261213-12",
+      "date": "2026-12-13",
+      "slot": "20261213-12",
+      "source": "daily"
     }
   ]
 }
