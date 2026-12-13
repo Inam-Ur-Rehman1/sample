@@ -744,6 +744,27 @@
       "date": "2026-12-13",
       "slot": "20261213-04",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:BIG SALARY+OVERTIME+REAL ESTATE+SAVER+WINDFALL",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "BIG SALARY",
+        "OVERTIME",
+        "REAL ESTATE",
+        "SAVER",
+        "WINDFALL"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "crimson",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-big-salary-overtime-real-estate-20261213-08",
+      "date": "2026-12-13",
+      "slot": "20261213-08",
+      "source": "daily"
     }
   ]
 }
