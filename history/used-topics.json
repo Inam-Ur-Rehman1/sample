@@ -926,6 +926,26 @@
       "date": "2026-12-14",
       "slot": "20261214-16",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:FLEX+IMPULSE+INDEX FUND+SIDE HUSTLE",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "IMPULSE",
+        "SIDE HUSTLE",
+        "INDEX FUND",
+        "FLEX"
+      ],
+      "winner": "INDEX FUND",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-impulse-side-hustle-index-fund-20261214-20",
+      "date": "2026-12-14",
+      "slot": "20261214-20",
+      "source": "daily"
     }
   ]
 }
