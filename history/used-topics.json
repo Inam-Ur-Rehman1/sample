@@ -845,6 +845,26 @@
       "date": "2026-12-14",
       "slot": "20261214-00",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:BILLS+BONUS+INVESTOR+RICH",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "BONUS",
+        "INVESTOR",
+        "BILLS",
+        "RICH"
+      ],
+      "winner": "INVESTOR",
+      "spotlight_palette": "crimson",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-bonus-investor-bills-20261214-04",
+      "date": "2026-12-14",
+      "slot": "20261214-04",
+      "source": "daily"
     }
   ]
 }
