@@ -865,6 +865,26 @@
       "date": "2026-12-14",
       "slot": "20261214-04",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:1%+BIG SALARY+BROKE+WINDFALL|toxic",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "1%",
+        "BROKE",
+        "BIG SALARY",
+        "WINDFALL"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "emerald",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-1-broke-big-salary-20261214-08",
+      "date": "2026-12-14",
+      "slot": "20261214-08",
+      "source": "daily"
     }
   ]
 }
