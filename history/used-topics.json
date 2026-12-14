@@ -885,6 +885,26 @@
       "date": "2026-12-14",
       "slot": "20261214-08",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+BILLS+CREDIT CARD+IMPULSE|1000-24000usd",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "???",
+        "BILLS",
+        "CREDIT CARD",
+        "IMPULSE"
+      ],
+      "winner": "???",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "barbell-bills-credit-card-impulse-20261214-12",
+      "date": "2026-12-14",
+      "slot": "20261214-12",
+      "source": "daily"
     }
   ]
 }
