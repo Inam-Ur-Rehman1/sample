@@ -1026,6 +1026,26 @@
       "date": "2026-12-15",
       "slot": "20261215-12",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:DEBT+FLEX+LOTTERY+REAL ESTATE|fire",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "REAL ESTATE",
+        "DEBT",
+        "FLEX",
+        "LOTTERY"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-real-estate-debt-flex-20261215-16",
+      "date": "2026-12-15",
+      "slot": "20261215-16",
+      "source": "daily"
     }
   ]
 }
