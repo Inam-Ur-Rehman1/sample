@@ -985,6 +985,27 @@
       "date": "2026-12-15",
       "slot": "20261215-04",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:BIG SALARY+COMPOUND+FIRST JOB+LOTTERY+RICH",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "RICH",
+        "FIRST JOB",
+        "COMPOUND",
+        "BIG SALARY",
+        "LOTTERY"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-rich-first-job-compound-20261215-08",
+      "date": "2026-12-15",
+      "slot": "20261215-08",
+      "source": "daily"
     }
   ]
 }
