@@ -966,6 +966,25 @@
       "date": "2026-12-15",
       "slot": "20261215-00",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:BIG SALARY+INVESTOR+LOANS|clear-snow-storm",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "LOANS",
+        "INVESTOR",
+        "BIG SALARY"
+      ],
+      "winner": "INVESTOR",
+      "spotlight_palette": "emerald",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "pullup-loans-investor-big-salary-20261215-04",
+      "date": "2026-12-15",
+      "slot": "20261215-04",
+      "source": "daily"
     }
   ]
 }
