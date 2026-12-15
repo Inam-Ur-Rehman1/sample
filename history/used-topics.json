@@ -946,6 +946,26 @@
       "date": "2026-12-14",
       "slot": "20261214-20",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:ASSETS+BONUS+LOANS+SIDE HUSTLE|flood",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "ASSETS",
+        "LOANS",
+        "SIDE HUSTLE",
+        "BONUS"
+      ],
+      "winner": "ASSETS",
+      "spotlight_palette": "crimson",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-assets-loans-side-hustle-20261215-00",
+      "date": "2026-12-15",
+      "slot": "20261215-00",
+      "source": "daily"
     }
   ]
 }
