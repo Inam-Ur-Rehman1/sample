@@ -1146,6 +1146,27 @@
       "date": "2026-12-16",
       "slot": "20261216-12",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:FLEX+LIFESTYLE+PAYCHECK+REAL ESTATE+WINDFALL",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "FLEX",
+        "PAYCHECK",
+        "REAL ESTATE",
+        "LIFESTYLE",
+        "WINDFALL"
+      ],
+      "winner": "REAL ESTATE",
+      "spotlight_palette": "crimson",
+      "music": "race-track-2.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-flex-paycheck-real-estate-20261216-16",
+      "date": "2026-12-16",
+      "slot": "20261216-16",
+      "source": "daily"
     }
   ]
 }
