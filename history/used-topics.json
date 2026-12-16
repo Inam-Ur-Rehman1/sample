@@ -1087,6 +1087,26 @@
       "date": "2026-12-16",
       "slot": "20261216-00",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:ASSETS+BIG SALARY+HUSTLER+SHOPPING",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "ASSETS",
+        "SHOPPING",
+        "BIG SALARY",
+        "HUSTLER"
+      ],
+      "winner": "ASSETS",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-assets-shopping-big-salary-20261216-04",
+      "date": "2026-12-16",
+      "slot": "20261216-04",
+      "source": "daily"
     }
   ]
 }
