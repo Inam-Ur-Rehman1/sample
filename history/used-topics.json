@@ -1127,6 +1127,25 @@
       "date": "2026-12-16",
       "slot": "20261216-08",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:DIVIDENDS+LOANS+SHOPPING|rain-storm-snow",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "SHOPPING",
+        "DIVIDENDS",
+        "LOANS"
+      ],
+      "winner": "DIVIDENDS",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "pullup-shopping-dividends-loans-20261216-12",
+      "date": "2026-12-16",
+      "slot": "20261216-12",
+      "source": "daily"
     }
   ]
 }
