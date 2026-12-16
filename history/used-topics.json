@@ -1107,6 +1107,26 @@
       "date": "2026-12-16",
       "slot": "20261216-04",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:COMPOUND+DEBT+FLEX+IMPULSE|toxic",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "COMPOUND",
+        "DEBT",
+        "IMPULSE",
+        "FLEX"
+      ],
+      "winner": "COMPOUND",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-compound-debt-impulse-20261216-08",
+      "date": "2026-12-16",
+      "slot": "20261216-08",
+      "source": "daily"
     }
   ]
 }
