@@ -1167,6 +1167,26 @@
       "date": "2026-12-16",
       "slot": "20261216-16",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:1%+IMPULSE+SIDE HUSTLE+SPENDER",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "1%",
+        "SPENDER",
+        "IMPULSE",
+        "SIDE HUSTLE"
+      ],
+      "winner": "1%",
+      "spotlight_palette": "emerald",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-1-spender-impulse-20261216-20",
+      "date": "2026-12-16",
+      "slot": "20261216-20",
+      "source": "daily"
     }
   ]
 }
