@@ -1,0 +1,55 @@
+name: Deliver ready videos
+run-name: Deliver ready videos ${{ inputs.slot || github.event.pull_request.number }}
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+    paths:
+      - config/slot-pins.json
+      - config/fixtures/*.json
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Catch up one approved pin (YYYYMMDD-HH UTC)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'Inam-Ur-Rehman1/sample' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    outputs:
+      releases: ${{ steps.plan.outputs.releases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select changed, approved pins from the merged main tree
+        id: plan
+        env:
+          CATCH_UP: ${{ inputs.slot }}
+        run: python3 scripts/ready_release.py plan
+
+  deliver:
+    needs: plan
+    if: needs.plan.outputs.releases != '[]'
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        release: ${{ fromJSON(needs.plan.outputs.releases) }}
+    uses: ./.github/workflows/daily-forever-render.yml
+    with:
+      slot: ${{ matrix.release.slot }}
+      digest: ${{ matrix.release.digest }}

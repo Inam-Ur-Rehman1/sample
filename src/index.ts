@@ -1,4 +1,1 @@
-import { registerRoot } from "remotion";
-import { RemotionRoot } from "./Root";
-
-registerRoot(RemotionRoot);
+export {NightActor} from "../rnd/tooling-benchmark/stickman/NightActor";
