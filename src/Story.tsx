@@ -84,13 +84,13 @@ function Scene({t}:{t:number}){
   else if(i===8)camera([.5,1.02,.98],[.3,1.01,.31]);
   else {extra=<><Table z={.81}/><Bottle p={[-.17,.976,.81]} level={.02}/><Bottle p={[.12,.976,.81]}/></>;camera([-.4+.46*q,1.44,2.62],[0,1.14,.66])}
  }else if(t<23.54){
-  stage=<Catch t={t}/>;
+  stage=t<18?<Window t={t}/>:<Catch t={t}/>;
   if(t<18){pose.headPitch=-.26*q;camera([-.8+.3*q,1.39,1.53],[0,1.57,0])}
   else if(t<20.43){
-   origin=[0,0,-.17];yaw=Math.PI;
-   pose.hip.y=.62;pose.lean=.59;
-   for(const [j,arm] of [pose.left,pose.right].entries())arm.hand.set(j?-.33:.33,.71,.61*ramp(t,18,19.7));
-   camera([1.9,1.33,.23-q*.61],[0,.74,-.64])
+   origin=[0,0,.205];yaw=Math.PI;
+   pose.hip.y=.605;pose.lean=.95;
+   for(const [j,arm] of [pose.left,pose.right].entries())arm.hand.set(j?-.332:.332,.708,.413+.32*ramp(t,18,19.7));
+   camera([2.45,1.39,.29-q*.55],[0,.79,-.28])
   }else{actor=false;camera(i===12?[.29,1.22,.52-q*.18]:[-.12,.44,.43-.2*q],[0,i===12?.66:.37,-.63])}
  }else if(t<25.7){actor=false;stage=<Diary t={t}/>;camera([-.22+.46*q,1.37,1.99-q*.14],[0,1.49,-.29])
  }else if(t<28){
@@ -150,7 +150,7 @@ function Scene({t}:{t:number}){
 }
 function Story(){
  const f=useCurrentFrame(),t=f/60;
- const day=t<13?1:t<16?3:t<18?4:t<23.54?5:t<28?7:t<31?9:t<39?10:t<42?11:t<44.65?12:t<54?13:t<63.24?14:1;
+ const day=t<13?1:t<16?3:t<18?4:t<23.54?5:t<28?7:t<31?9:t<39?10:t<41?11:t<42?12:t<54?13:t<63.24?14:1;
  const pct=t>=63.24?100:t<1?Math.round(100*(1-ramp(t,.32,.78))):t<5?0:t<13?100-Math.round(17*ramp(t,11.28,12.05)):t<16?60:t<23?36+Math.round(57*ramp(t,20,23)):t<28?78:t<34?5:t<42?0:10;
  const label=t>=63.24?"GRID":t<5?'GRID':t>=28&&t<42?'LIGHT':'WATER';
  const col=label==='LIGHT'||pct<20?red:cyan;

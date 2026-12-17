@@ -33,19 +33,21 @@ export function Tap({t}:{t:number}){
  <pointLight position={[.4,1.45,.48]} color="#9fe6ff" intensity={.51}/></>
 }
 export function Catch({t}:{t:number}){
- const x=.61*(1-ramp(t,18,19.7)),level=ramp(t,20,23.7);
+ const x=.32*(1-ramp(t,18,19.7)),level=ramp(t,20,23.7);
  return <><Window t={t}/>
  <group position-z={x}>
  <B p={[0,.65,-1.03]} s={[.82,.034,.93]} c="#87b1c3"/>
  {[-1,1].map(a=><group key={a}><B p={[a*.401,.694,-1.03]} s={[.019,.09,.93]} c={steel}/>
  <B p={[a*.332,.688,-.78]} s={[.095,.014,.32]} c="#e79731"/></group>)}
- <B p={[0,.67+.023*level,-1.03]} s={[.78,.003+level*.045,.87]} c="#2683b5"/>
+ <B p={[0,.67+.023*level,-1.03]} s={[.78,.003+level*.045,.87]} c={t<20?"#648999":"#2683b5"}/>
+ {t>=20.43&&<>
  <Tube p={[0,.546,-.528]} r={.069} h={.272} c="#16a2ad"/>
  <Tube p={[0,.397,-.528]} r={.028} h={.044}/>
  <Tube p={[0,.549,-.528]} r={.071} h={.079} c="#162738"/>
  <Sign p={[0,.555,-.454]} text="FILTER" w={.132} c={cyan}/>
  <Bottle open p={[0,.141,-.528]} level={.05+.9*level}/>
- {t>20&&<Tube p={[0,.348,-.528]} h={.061} r={.005} c={cyan} lit/>}
+ {t>20&&<Tube p={[0,.348,-.528]} h={.068} r={.005} c={cyan} lit/>}
+ </>}
  </group>
  <pointLight position={[-.3,.97,.13]} intensity={1} color="#a1e6ff"/></>
 }
