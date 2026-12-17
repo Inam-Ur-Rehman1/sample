@@ -1,0 +1,13 @@
+name: Stories readiness
+on:
+  push:
+    branches: [codex/stories-baseline]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ElevenLabs configured
+        env:
+          READY: ${{ secrets.ELEVENLABS_API_KEY != '' }}
+        run: test "$READY" = true
