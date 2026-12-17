@@ -21,151 +21,966 @@
         "at": 0,
         "text": "Fourteen days. Thirty floors up.",
         "file": "blackout-00.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Fourteen",
+            0.0,
+            0.48
+          ],
+          [
+            "days.",
+            0.64,
+            1.36
+          ],
+          [
+            "Thirty",
+            1.6,
+            1.84
+          ],
+          [
+            "floors",
+            1.92,
+            2.24
+          ],
+          [
+            "up.",
+            2.32,
+            2.88
+          ]
+        ],
+        "dur": 2.85,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "177447009ff9"
       },
       {
         "at": 2.45,
         "text": "Three bottles of water.",
         "file": "blackout-01.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Three",
+            0.0,
+            0.32
+          ],
+          [
+            "bottles",
+            0.48,
+            0.72
+          ],
+          [
+            "of",
+            0.8,
+            0.88
+          ],
+          [
+            "water.",
+            0.96,
+            1.68
+          ]
+        ],
+        "dur": 1.65,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ea3a525e1bbb"
       },
       {
         "at": 5,
         "text": "The elevator died between floors.",
         "file": "blackout-02.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "The",
+            0.0,
+            0.16
+          ],
+          [
+            "elevator",
+            0.24,
+            0.64
+          ],
+          [
+            "died",
+            0.8,
+            1.12
+          ],
+          [
+            "between",
+            1.28,
+            1.44
+          ],
+          [
+            "floors.",
+            1.52,
+            2.4
+          ]
+        ],
+        "dur": 2.35,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a8bddb395c42"
       },
       {
         "at": 7.6,
         "text": "The tap gave me two drops.",
         "file": "blackout-03.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "The",
+            0.0,
+            0.16
+          ],
+          [
+            "tap",
+            0.32,
+            0.48
+          ],
+          [
+            "gave",
+            0.56,
+            0.72
+          ],
+          [
+            "me",
+            0.84,
+            0.96
+          ],
+          [
+            "two",
+            1.04,
+            1.2
+          ],
+          [
+            "drops.",
+            1.28,
+            2.08
+          ]
+        ],
+        "dur": 2.04,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a7fa9c55dd9a"
       },
       {
         "at": 10.45,
         "text": "I drank half a bottle in one gulp.",
         "file": "blackout-04.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.16
+          ],
+          [
+            "drank",
+            0.24,
+            0.48
+          ],
+          [
+            "half",
+            0.56,
+            0.8
+          ],
+          [
+            "a",
+            0.88,
+            0.96
+          ],
+          [
+            "bottle",
+            1.04,
+            1.36
+          ],
+          [
+            "in",
+            1.44,
+            1.68
+          ],
+          [
+            "one",
+            1.76,
+            1.92
+          ],
+          [
+            "gulp.",
+            2.0,
+            2.72
+          ]
+        ],
+        "dur": 2.69,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "be044aa9569f"
       },
       {
         "at": 13.3,
         "text": "By day three, I'd already wasted a liter.",
         "file": "blackout-05.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "By",
+            0.0,
+            0.16
+          ],
+          [
+            "day",
+            0.24,
+            0.4
+          ],
+          [
+            "three,",
+            0.56,
+            1.2
+          ],
+          [
+            "I'd",
+            1.24,
+            1.44
+          ],
+          [
+            "already",
+            1.64,
+            1.84
+          ],
+          [
+            "wasted",
+            1.92,
+            2.24
+          ],
+          [
+            "a",
+            2.32,
+            2.4
+          ],
+          [
+            "liter.",
+            2.48,
+            3.2
+          ]
+        ],
+        "dur": 3.16,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c1c627b67457"
       },
       {
         "at": 16.42,
         "text": "Then I heard rain.",
         "file": "blackout-06.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Then",
+            0.0,
+            0.48
+          ],
+          [
+            "I",
+            0.8,
+            0.88
+          ],
+          [
+            "heard",
+            0.96,
+            1.2
+          ],
+          [
+            "rain.",
+            1.28,
+            2.0
+          ]
+        ],
+        "dur": 1.96,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "945c8a1b7d6a"
       },
       {
         "at": 18.55,
         "text": "I taped a tray to the sill.",
         "file": "blackout-07.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.16
+          ],
+          [
+            "taped",
+            0.2,
+            0.4
+          ],
+          [
+            "a",
+            0.48,
+            0.56
+          ],
+          [
+            "tray",
+            0.64,
+            0.96
+          ],
+          [
+            "to",
+            1.04,
+            1.12
+          ],
+          [
+            "the",
+            1.16,
+            1.2
+          ],
+          [
+            "sill.",
+            1.28,
+            2.0
+          ]
+        ],
+        "dur": 1.96,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ff00f41b3acb"
       },
       {
         "at": 21,
         "text": "Every drop went through my camping filter.",
         "file": "blackout-08.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Every",
+            0.0,
+            0.32
+          ],
+          [
+            "drop",
+            0.4,
+            0.8
+          ],
+          [
+            "went",
+            0.88,
+            1.04
+          ],
+          [
+            "through",
+            1.12,
+            1.2
+          ],
+          [
+            "my",
+            1.28,
+            1.36
+          ],
+          [
+            "camping",
+            1.44,
+            1.76
+          ],
+          [
+            "filter.",
+            1.84,
+            2.48
+          ]
+        ],
+        "dur": 2.43,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6eaa86ad9f48"
       },
       {
         "at": 23.57,
         "text": "I marked each refill on the wall.",
         "file": "blackout-09.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.16
+          ],
+          [
+            "marked",
+            0.36,
+            0.56
+          ],
+          [
+            "each",
+            0.64,
+            0.8
+          ],
+          [
+            "refill",
+            0.88,
+            1.36
+          ],
+          [
+            "on",
+            1.4,
+            1.44
+          ],
+          [
+            "the",
+            1.52,
+            1.6
+          ],
+          [
+            "wall.",
+            1.68,
+            2.32
+          ]
+        ],
+        "dur": 2.27,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c47054105a9a"
       },
       {
         "at": 26,
         "text": "I braced the door.",
         "file": "blackout-10.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.16
+          ],
+          [
+            "braced",
+            0.24,
+            0.56
+          ],
+          [
+            "the",
+            0.64,
+            0.68
+          ],
+          [
+            "door.",
+            0.72,
+            1.44
+          ]
+        ],
+        "dur": 1.41,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9642a1fcbaec"
       },
       {
         "at": 28.23,
         "text": "Day nine. Five percent battery.",
         "file": "blackout-11.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Day",
+            0.0,
+            0.24
+          ],
+          [
+            "nine.",
+            0.32,
+            1.0
+          ],
+          [
+            "Five",
+            1.28,
+            1.44
+          ],
+          [
+            "percent",
+            1.6,
+            1.92
+          ],
+          [
+            "battery.",
+            2.0,
+            2.72
+          ]
+        ],
+        "dur": 2.69,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "64380c9a4743"
       },
       {
         "at": 31.14,
         "text": "Then footsteps stopped outside.",
         "file": "blackout-12.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Then",
+            0.0,
+            0.32
+          ],
+          [
+            "footsteps",
+            0.64,
+            1.2
+          ],
+          [
+            "stopped",
+            1.36,
+            1.52
+          ],
+          [
+            "outside.",
+            1.8,
+            2.4
+          ]
+        ],
+        "dur": 2.35,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1fac3f721839"
       },
       {
         "at": 34,
         "text": "My flashlight died.",
         "file": "blackout-13.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "My",
+            0.0,
+            0.24
+          ],
+          [
+            "flashlight",
+            0.32,
+            0.88
+          ],
+          [
+            "died.",
+            0.92,
+            1.6
+          ]
+        ],
+        "dur": 1.57,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7b9eca4fe409"
       },
       {
         "at": 36.25,
         "text": "Someone turned the handle.",
         "file": "blackout-14.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Someone",
+            0.0,
+            0.48
+          ],
+          [
+            "turned",
+            0.56,
+            0.8
+          ],
+          [
+            "the",
+            0.84,
+            0.88
+          ],
+          [
+            "handle.",
+            0.96,
+            1.76
+          ]
+        ],
+        "dur": 1.72,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "10808116019d"
       },
       {
         "at": 39.27,
         "text": "I barely breathed.",
         "file": "blackout-15.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.24
+          ],
+          [
+            "barely",
+            0.32,
+            0.72
+          ],
+          [
+            "breathed.",
+            0.8,
+            1.6
+          ]
+        ],
+        "dur": 1.57,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "70d4a6c900d4"
       },
       {
         "at": 42.16,
         "text": "Day thirteen. One last drink.",
         "file": "blackout-16.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Day",
+            0.0,
+            0.24
+          ],
+          [
+            "thirteen.",
+            0.32,
+            1.44
+          ],
+          [
+            "One",
+            1.6,
+            1.84
+          ],
+          [
+            "last",
+            1.92,
+            2.24
+          ],
+          [
+            "drink.",
+            2.32,
+            3.04
+          ]
+        ],
+        "dur": 3.0,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e5119ae1d3d5"
       },
       {
         "at": 44.92,
         "text": "Wait. That's a helicopter.",
         "file": "blackout-17.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Wait.",
+            0.0,
+            0.64
+          ],
+          [
+            "That's",
+            0.88,
+            1.08
+          ],
+          [
+            "a",
+            1.12,
+            1.16
+          ],
+          [
+            "helicopter.",
+            1.2,
+            2.24
+          ]
+        ],
+        "dur": 2.19,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d9ea55fdcce6"
       },
       {
         "at": 47.3,
         "text": "I grabbed my only flare.",
         "file": "blackout-18.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "I",
+            0.0,
+            0.16
+          ],
+          [
+            "grabbed",
+            0.24,
+            0.56
+          ],
+          [
+            "my",
+            0.64,
+            0.8
+          ],
+          [
+            "only",
+            0.88,
+            1.12
+          ],
+          [
+            "flare.",
+            1.2,
+            1.92
+          ]
+        ],
+        "dur": 1.88,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c7a3000bdb19"
       },
       {
         "at": 49.48,
         "text": "One flight of stairs to the roof.",
         "file": "blackout-19.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "One",
+            0.0,
+            0.24
+          ],
+          [
+            "flight",
+            0.32,
+            0.56
+          ],
+          [
+            "of",
+            0.6,
+            0.64
+          ],
+          [
+            "stairs",
+            0.72,
+            1.2
+          ],
+          [
+            "to",
+            1.28,
+            1.36
+          ],
+          [
+            "the",
+            1.4,
+            1.44
+          ],
+          [
+            "roof.",
+            1.52,
+            2.08
+          ]
+        ],
+        "dur": 2.12,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b6af499494bd"
       },
       {
         "at": 52.16,
         "text": "Please, come back.",
         "file": "blackout-20.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Please,",
+            0.0,
+            0.8
+          ],
+          [
+            "come",
+            0.88,
+            1.04
+          ],
+          [
+            "back.",
+            1.12,
+            1.76
+          ]
+        ],
+        "dur": 1.72,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9b00524d7e16"
       },
       {
         "at": 54.88,
         "text": "At dawn, I struck the flare.",
         "file": "blackout-21.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "At",
+            0.0,
+            0.24
+          ],
+          [
+            "dawn,",
+            0.32,
+            0.96
+          ],
+          [
+            "I",
+            1.04,
+            1.12
+          ],
+          [
+            "struck",
+            1.2,
+            1.44
+          ],
+          [
+            "the",
+            1.52,
+            1.56
+          ],
+          [
+            "flare.",
+            1.6,
+            2.32
+          ]
+        ],
+        "dur": 2.27,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d33d9d8da2f6"
       },
       {
         "at": 57.18,
         "text": "Come on. See me.",
         "file": "blackout-22.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Come",
+            0.0,
+            0.24
+          ],
+          [
+            "on.",
+            0.32,
+            0.96
+          ],
+          [
+            "See",
+            1.2,
+            1.36
+          ],
+          [
+            "me.",
+            1.44,
+            2.0
+          ]
+        ],
+        "dur": 1.96,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6d8aa89e7aca"
       },
       {
         "at": 59.27,
         "text": "Roof thirty. We see you.",
         "file": "blackout-23.mp3",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "words": [
+          [
+            "Roof",
+            0.0,
+            0.32
+          ],
+          [
+            "thirty.",
+            0.4,
+            1.2
+          ],
+          [
+            "We",
+            1.28,
+            1.36
+          ],
+          [
+            "see",
+            1.52,
+            1.68
+          ],
+          [
+            "you.",
+            1.76,
+            2.24
+          ]
+        ],
+        "dur": 2.19,
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "76c7df211692"
       },
       {
         "at": 62.01,
         "text": "Would you last five days?",
         "file": "blackout-24.mp3",
-        "voice": "nPczCjzI2devNBz1zQrb"
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "words": [
+          [
+            "Would",
+            0.0,
+            0.16
+          ],
+          [
+            "you",
+            0.24,
+            0.32
+          ],
+          [
+            "last",
+            0.4,
+            0.64
+          ],
+          [
+            "five",
+            0.8,
+            1.04
+          ],
+          [
+            "days?",
+            1.12,
+            1.84
+          ]
+        ],
+        "dur": 1.8,
+        "voice_name": "Brian",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c70d97cd3f34"
       }
     ]
   }
