@@ -1,0 +1,47 @@
+name: Verify completed Stories artifact
+on:
+  push:
+    branches: [codex/stories-delivery-verification]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50012912438
+          github-token: ${{ github.token }}
+          name: daily-video-blackout-floor-30
+          path: release
+      - run: |
+          sha256sum release/blackout-floor-30.*
+          wc -c release/blackout-floor-30.*
+          split -b 5M -d release/blackout-floor-30.mp4 part
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-0
+          path: part00
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-1
+          path: part01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-2
+          path: part02
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-3
+          path: part03
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-4
+          path: part04
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-5
+          path: |
+            part05
+            release/blackout-floor-30.json
