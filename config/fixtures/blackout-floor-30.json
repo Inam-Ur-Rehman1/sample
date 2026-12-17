@@ -983,5 +983,9 @@
         "hash": "c70d97cd3f34"
       }
     ]
+  },
+  "sha256": {
+    "mp4": "3159c3021751bf95616ad77ad3809ee0b12fd2ff8681f9e9f859a74c70cd743a",
+    "flac": "39ee744ae00744dbd2efa3a306543d20a8e16bf71f36d4dd7d61c5a6be271125"
   }
 }

@@ -87,3 +87,9 @@ m[-9600:]=m[-9600:]*(1-np.linspace(0,1,9600)[:,None])+m[:9600]*np.linspace(0,1,9
 y=np.tanh(.29*(vo+.96*fx+(.63*sw*(1-.57*duck))[:,None]*m))
 Path('approved').mkdir(exist_ok=True)
 sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','48000','-ac','2','-i','-','-af','loudnorm=I=-14:TP=-3.5:LRA=7,aresample=48000','-sample_fmt','s16','approved/blackout-floor-30.flac'],input=y.astype('float32').tobytes(),check=True)
+# Leave extra AAC headroom at the two most sibilant dialogue attacks.
+out=Path('approved/blackout-floor-30.flac')
+pcm=decode(out).copy()
+for center in (46.1,55.08):
+    pcm*=np.interp(t-center,[-.145,-.073,.073,.145],[1,.705,.705,1])[:,None]
+sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','48000','-ac','2','-i','-','-af','aresample=192000,volume=0.18dB,alimiter=limit=0.57:level=false:attack=5:release=80:latency=true,aresample=48000','-sample_fmt','s16',str(out)],input=pcm.tobytes(),check=True)

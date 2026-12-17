@@ -15,6 +15,7 @@ jobs:
           npm run typecheck
           npx tsc -p rnd/tooling-benchmark
           node --test rnd/tooling-benchmark/stickman/*.test.mjs
+          node --test tests/drive.mjs
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install numpy mutagen
           python -m unittest discover -s tests

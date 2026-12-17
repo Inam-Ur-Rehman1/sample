@@ -46,9 +46,11 @@ function deliverDailyVideo() {
         const jsonName = id + '.json';
         if (!new RegExp('^' + escape_(id) + ' commercial:', 'm').test(licence)) { Logger.log(id + ': skipped — voice licence not verified'); return; }
         if (!files[jsonName]) { Logger.log(id + ': skipped — no matching .json'); return; }
-        if (inFolderTree_(folder, mp4Name) || inFolderTree_(DriveApp.getFolderById(UPLOADED_ID), mp4Name)) { Logger.log(id + ': already in Drive'); return; }
-        folder.createFile(files[jsonName].setName(jsonName).setContentType('application/json')); // .json FIRST
-        folder.createFile(files[mp4Name].setName(mp4Name).setContentType('video/mp4'));
+        const archive = DriveApp.getFolderById(UPLOADED_ID);
+        // Verify existing bytes before recovering from a partial upload.
+        // JSON first so the uploader always sees metadata by the time video arrives.
+        ensureFile_(folder, archive, jsonName, files[jsonName], 'application/json');
+        ensureFile_(folder, archive, mp4Name, files[mp4Name], 'video/mp4');
         Logger.log(id + ': delivered to Drive (' + a.name + ')');
       });
       props.setProperty('artifact:' + a.id, new Date().toISOString()); // never handle this artifact again
@@ -97,14 +99,22 @@ function download_(a) {
   return out;
 }
 
-/** True when a file with this name is in the folder or one level below it (e.g. "Uploaded"). */
-function inFolderTree_(folder, name) {
-  if (folder.getFilesByName(name).hasNext()) return true;
-  const subs = folder.getFolders();
-  while (subs.hasNext()) {
-    if (subs.next().getFilesByName(name).hasNext()) return true;
+function digest_(blob) {
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, blob.getBytes()));
+}
+
+function ensureFile_(incoming, archive, name, blob, type) {
+  const expected = digest_(blob);
+  const found = [];
+  [incoming, archive].forEach(function (folder) {
+    const matches = folder.getFilesByName(name);
+    while (matches.hasNext()) found.push(matches.next());
+  });
+  if (found.length > 1) throw new Error('Multiple Drive copies of ' + name);
+  const file = found[0] || incoming.createFile(blob.setName(name).setContentType(type));
+  if (file.getSize() !== blob.getBytes().length || digest_(file.getBlob()) !== expected) {
+    throw new Error('Drive checksum mismatch for ' + name);
   }
-  return false;
 }
 
 function escape_(s) {

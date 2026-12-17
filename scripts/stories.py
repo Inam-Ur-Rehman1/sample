@@ -1,7 +1,7 @@
 """Validate pinned Stories and assemble approved 3D renders."""
 import argparse, datetime, hashlib, json, subprocess
 from pathlib import Path
-from ready_release import identify, plan, fixture
+from ready_release import current_slot, plan, fixture
 import reference_music
 
 def load(path):
@@ -48,16 +48,19 @@ def main():
     for pin in pins.values():
         if fixture(pin): validate(load(fixture(pin)))
     if a.simulate:
-        start=datetime.datetime(2030,1,1,4)
+        start=datetime.datetime.strptime(current_slot(),"%Y%m%d-%H")
+        sent=set()
         for i in range(a.simulate):
             slot=(start+datetime.timedelta(hours=i*6)).strftime('%Y%m%d-%H')
             assert plan({}, {}, [], slot)==[]
             for row in plan(pins,{},[],slot):
                 name=load(fixture(pins[row['slot']]))['id']
                 if name in used: continue
+                assert name not in sent
+                sent.add(name)
                 used.add(name)
                 assert plan(pins,pins,[],slot)==[]
-        print(a.simulate,'windows simulated, no unpinned releases')
+        print(a.simulate,'windows simulated, no unpinned releases, unique queued:',sorted(sent))
     if a.render or a.record:
         slot=a.render or a.record
         v=load(fixture(pins[slot]))
