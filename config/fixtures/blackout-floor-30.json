@@ -1,0 +1,172 @@
+{
+  "id": "blackout-floor-30",
+  "episode_id": "S01E01_BLACKOUT_FLOOR_30",
+  "pillar": "COUNTDOWN_SURVIVAL",
+  "hook": "Fourteen days. Thirty floors up.",
+  "fps": 60,
+  "metadata": {
+    "title": "14 Days Trapped on Floor 30 During a Total Blackout",
+    "description": "Three bottles of water. One flare. A fictional survival story told from the thirtieth floor.\n#stickmanstories #survival #storytime",
+    "tags": [
+      "stickman stories",
+      "survival story",
+      "city blackout"
+    ],
+    "pinned_comment": "What would you ration first if the power went out tonight?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0,
+        "text": "Fourteen days. Thirty floors up.",
+        "file": "blackout-00.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 2.45,
+        "text": "Three bottles of water.",
+        "file": "blackout-01.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 5,
+        "text": "The elevator died between floors.",
+        "file": "blackout-02.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 7.6,
+        "text": "The tap gave me two drops.",
+        "file": "blackout-03.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 10.45,
+        "text": "I drank half a bottle in one gulp.",
+        "file": "blackout-04.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 13.3,
+        "text": "By day three, I'd already wasted a liter.",
+        "file": "blackout-05.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 16.42,
+        "text": "Then I heard rain.",
+        "file": "blackout-06.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 18.55,
+        "text": "I taped a tray to the sill.",
+        "file": "blackout-07.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 21,
+        "text": "Every drop went through my camping filter.",
+        "file": "blackout-08.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 23.57,
+        "text": "I marked each refill on the wall.",
+        "file": "blackout-09.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 26,
+        "text": "I braced the door.",
+        "file": "blackout-10.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 28.23,
+        "text": "Day nine. Five percent battery.",
+        "file": "blackout-11.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 31.14,
+        "text": "Then footsteps stopped outside.",
+        "file": "blackout-12.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 34,
+        "text": "My flashlight died.",
+        "file": "blackout-13.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 36.25,
+        "text": "Someone turned the handle.",
+        "file": "blackout-14.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 39.27,
+        "text": "I barely breathed.",
+        "file": "blackout-15.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 42.16,
+        "text": "Day thirteen. One last drink.",
+        "file": "blackout-16.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 44.92,
+        "text": "Wait. That's a helicopter.",
+        "file": "blackout-17.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 47.3,
+        "text": "I grabbed my only flare.",
+        "file": "blackout-18.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 49.48,
+        "text": "One flight of stairs to the roof.",
+        "file": "blackout-19.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 52.16,
+        "text": "Please, come back.",
+        "file": "blackout-20.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 54.88,
+        "text": "At dawn, I struck the flare.",
+        "file": "blackout-21.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 57.18,
+        "text": "Come on. See me.",
+        "file": "blackout-22.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      },
+      {
+        "at": 59.27,
+        "text": "Roof thirty. We see you.",
+        "file": "blackout-23.mp3",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 62.01,
+        "text": "Would you last five days?",
+        "file": "blackout-24.mp3",
+        "voice": "nPczCjzI2devNBz1zQrb"
+      }
+    ]
+  }
+}
