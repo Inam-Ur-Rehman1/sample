@@ -1,0 +1,93 @@
+{
+  "episode_id": "S01E01_BLACKOUT_FLOOR_30",
+  "pillar": "COUNTDOWN_SURVIVAL",
+  "duration_sec": 64,
+  "fps": 60,
+  "policy_check": "PASS (zero politics/religion/alcohol/gambling/gore, zero #shorts, 100% original 3D Remotion visuals + ElevenLabs VO & instrumental)",
+  "realism_audit": "4/4 PASS (Mute Test: ticking Day 1->14 counter + dropping Water/Power bars + dark 30th-floor apartment + locked stairwell + rooftop signal flare read visually; Physical Logic: gravity-fed rainwater catch, manual stair descent, mechanical door barricade, battery drain; Metaphor/Story Clarity: disciplined rationing beats panic; Emotional Payoff: rooftop rescue spotlight at Day 14)",
+  "stage": {
+    "environment": "30th_floor_dark_apartment_corridor_emergency_stairwell_and_rainy_rooftop",
+    "lighting": "cold_blackout_navy_with_flickering_amber_flashlight_and_cyan_hud_shifting_to_warm_rescue_searchlight",
+    "hud_cards": [
+      "DAY 1 / 14",
+      "POWER: 100% -> 0%",
+      "WATER: 3 BOTTLES",
+      "FLOOR 30"
+    ],
+    "music_prompt": "Dark tense minimalist survival synth pulse and low atmospheric cello, 90 BPM, eerie ticking clock percussion 0-18s, brooding suspenseful bass swell 18-42s, urgent rising strings during stairwell climb 42-54s, sudden breath of silence at 54s into warm hopeful cinematic brass and piano relief 55-62s, clean seamless loop tail 62-64s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "14 Days Trapped on Floor 30 During a Total Blackout",
+    "pinned_comment": "What is the first thing you would ration on Day 1 if the power never came back?",
+    "hashtags_max_3": [
+      "#stickmanstories",
+      "#survival",
+      "#storytime"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 5,
+      "phase": "RULE_AND_NUMBER_HOOK",
+      "action": "City skyline outside the 30th-floor window flickers and goes completely dark; Hero stickman freezes by the glass as HUD flashes DAY 1 | FLOOR 30 | POWER 0%.",
+      "camera": "Fast push-in from dark skyline through window onto Hero's illuminated face.",
+      "story_beat": "Day 1 of a citywide blackout—and you are trapped thirty floors up with three bottles of water.",
+      "sfx_cue": "Massive transformer power-down boom + eerie wind hum."
+    },
+    {
+      "t_start": 5,
+      "t_end": 16,
+      "phase": "DAY_1_TO_3_FIRST_MISTAKE",
+      "action": "Hero tries the elevator (dead red X), tests the tap (two drops, then dry), and drains half a bottle in panic; HUD drops WATER to 60% and switches to DAY 3.",
+      "camera": "Rapid 2.5s cuts between dead elevator button, dry faucet, and shrinking water gauge.",
+      "story_beat": "Most people waste half their supplies in the first 48 hours hoping the grid comes back.",
+      "sfx_cue": "Dead button clicks, hollow pipe rattle, ticking clock pulse."
+    },
+    {
+      "t_start": 16,
+      "t_end": 28,
+      "phase": "DAY_4_TO_7_SMART_SYSTEM",
+      "action": "HUD hits DAY 5; Hero stops panicking, tapes a plastic tray onto the window ledge to catch diagonal rain, rations sips by the wall clock, and blocks hallway drafts with a heavy table (pushPull).",
+      "camera": "Crisp angled shots tracking the rainwater cup filling drop by drop and Hero bracing the door.",
+      "story_beat": "By Day 5, survival stops being about strength and becomes pure math.",
+      "sfx_cue": "Steady rain taps, heavy table slide, tense cello pulse."
+    },
+    {
+      "t_start": 28,
+      "t_end": 42,
+      "phase": "DAY_8_TO_11_CRISIS_ESCALATION",
+      "action": "HUD ticks DAY 9 -> DAY 11; Hero's flashlight battery flickers to 5%, footsteps echo outside in the pitch-black corridor, and Hero drops low (collapseReset) holding still until the hallway goes silent.",
+      "camera": "Tight low-angle shadow shot under the door crack as flashlight dims to near-darkness.",
+      "story_beat": "On Day 10 the last battery dies—and someone tests your door handle in the dark.",
+      "sfx_cue": "Flickering bulb buzz, slow doorknob rattle, heartbeat sub-bass."
+    },
+    {
+      "t_start": 42,
+      "t_end": 54,
+      "phase": "DAY_12_TO_13_FINAL_GAMBLE",
+      "action": "HUD hits DAY 13 | WATER 10%; hearing a distant helicopter rotor above the clouds, Hero grabs the last emergency glow flare and sprints up the dark roof stairwell (stairClimb).",
+      "camera": "Dynamic upward tracking shot following Hero's climb step by step toward the roof hatch.",
+      "story_beat": "With ten percent water left, staying hidden means losing—you have one shot at the roof.",
+      "sfx_cue": "Rapid stairwell footsteps, distant rotor thump, rising strings."
+    },
+    {
+      "t_start": 54,
+      "t_end": 62,
+      "phase": "DAY_14_PAYOFF",
+      "action": "Hero bursts onto the rainy rooftop, ignites the bright amber signal flare; clouds part as a massive warm rescue searchlight sweeps across the roof and locks straight onto Hero (triumphCycle + TriumphLights); HUD flashes DAY 14: SURVIVED.",
+      "camera": "Wide heroic rooftop pull-back bathed in golden searchlight.",
+      "story_beat": "Fourteen days of counting every drop bought the one second that mattered.",
+      "sfx_cue": "Flare hiss, breath of silence, warm triumphant brass & piano swell."
+    },
+    {
+      "t_start": 62,
+      "t_end": 64,
+      "phase": "LOOP_RESET",
+      "action": "Searchlight beam sweeps cleanly into a dark match-cut back to the dark 30th-floor window at Day 1.",
+      "camera": "Smooth whip-cut returning to Frame 0 skyline.",
+      "story_beat": "Could you make it past Day 5?",
+      "sfx_cue": "Clean music tail resolving seamlessly to 0.0s."
+    }
+  ]
+}

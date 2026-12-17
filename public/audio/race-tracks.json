@@ -1,1 +1,17 @@
-{"tracks":[]}
+{
+  "tracks": [
+    {
+      "file": "score-blackout-floor-30.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Dark tense minimalist survival synth pulse and low atmospheric cello, 90 BPM, eerie ticking clock percussion 0-18s, brooding suspenseful bass swell 18-42s, urgent rising strings during stairwell climb 42-54s, sudden breath of silence at 54s into warm hopeful cinematic brass and piano relief 55-62s, clean seamless loop tail 62-64s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "8d14bc4104ce0fe7e90a1ebd8e363880da0edf50334c7ae283ccfd9d0ae45500"
+    }
+  ]
+}

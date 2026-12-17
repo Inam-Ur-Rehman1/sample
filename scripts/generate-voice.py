@@ -1,30 +1,4 @@
-"""Voiceover generator → public/voiceovers/<id>-s<n>.mp3 + public/voiceovers/manifest.json (exact durations + word timings).
-
-LICENSED NARRATION ONLY. Every line is voiced by ElevenLabs on a PAID plan (Starter or higher = commercial licence) and
-should sound like a real person on a studio mic. Before any new line is voiced the account's plan is read from
-/v1/user/subscription; a free plan (non-commercial, attribution required), an inactive subscription, a missing
-ELEVENLABS_API_KEY or any ElevenLabs error stops the run with a clear message. There is no fallback voice: the free
-Microsoft edge-tts voices were removed on 2026-12-02 because they are not licensed for monetised videos.
-
-  ELEVENLABS_API_KEY    required for every line that has to be (re)voiced; a key from the paid account (needs "User: Read"
-                        if the key is restricted, so the plan can be verified)
-  ELEVENLABS_VOICE_ID   default Declan Sage kqVT88a5QfII1HNAEPTJ — deep, slightly husky documentary narrator (Voice
-                        Library voice, paid plan); any other voice id overrides it
-  ELEVENLABS_MODEL_ID   default eleven_v4; falls back to eleven_multilingual_v2 automatically when the API or the voice
-                        rejects v4 (the whole video is then re-voiced on the fallback so it never mixes models)
-Voice settings per model: eleven_v4 {stability 0.32, similarity_boost 0.78} (v4 has no style / speaker boost — mood
-comes from the words, "..." beats and punctuation); eleven_multilingual_v2 fallback adds style 0.42 + use_speaker_boost.
-The log prints the voice name + id, the model and the settings actually sent. Studio-mic finish on every clip (scripts/voice_align.py): level-matched, 80 Hz high-pass, +2 dB warmth at
-180 Hz, light 2:1 compression, −1 dBFS limiter. Only leading / trailing dead air longer than 150 ms is trimmed; every
-breath and "..." beat pause inside a line is kept.
-
-Every clip records "licence": "commercial:<plan>". A cached clip is reused only if it carries that record and its text,
-voice, model and settings are unchanged — anything else (old edge-tts clips, free-plan clips) is voiced again.
-Per video "voice": "eleven" (every video) or "none" (silent test render). The retired edge-tts keys ("ava", "emma",
-"christopher", "andrew") in old batches are voiced by the ElevenLabs narrator instead.
-Also writes output/voice-licence.txt (one line per video: "<video-id> commercial:<plan>") — the Google Drive delivery
-uploads a video only when its line says commercial.
-"""
+"""Paid narration client with word alignment and studio processing."""
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 from mutagen.mp3 import MP3

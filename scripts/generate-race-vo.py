@@ -1,13 +1,4 @@
-"""Voices a reference fixture's Adam lines (race.voiceover) → public/voiceovers/<file>, then writes each clip's exact length
-back into the fixture (`dur`) with its licence. Only lines whose clip is missing (or whose text changed) are voiced, so a
-re-run spends no credits. Same ElevenLabs path as generate-voice.py: paid-plan check first (a free / inactive plan stops the
-run), eleven_v4 with the eleven_multilingual_v2 fallback, the studio-mic finish (voice_align.py; needs a full ffmpeg).
-The key is read from ELEVENLABS_API_KEY and never printed; in this repo it lives only in GitHub Secrets, so this normally
-runs in .github/workflows/race-vo.yml.
-
-  python3 scripts/generate-race-vo.py config/fixtures/<fixture>.json [--extra config/fixtures/<fixture>.vo-alt.json]
-  python3 scripts/generate-race-vo.py <fixture> --status       (no API call: which lines still need a clip)
-"""
+"""Voice only changed, licensed Stories lines and save timed words for captions."""
 import argparse, hashlib, importlib.util, json, os, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +61,7 @@ def main():
         return
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
-        gv.fail("ELEVENLABS_API_KEY is not set (it lives in GitHub Secrets: run the 'Race voiceover' workflow)")
+        gv.fail("ELEVENLABS_API_KEY is not set (it lives in GitHub Secrets: run the 'Stories narration' workflow)")
     gv.require_studio_filters()
     licence, note = gv.check_licence(key)
     print(f"ElevenLabs plan verified: {note}")
