@@ -1,0 +1,39 @@
+name: Midnight Dash preview only
+on:
+  push:
+    branches: [codex/midnight-dash]
+    paths: [preview/dash.json]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install mutagen numpy
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Adam narration
+        working-directory: preview
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python scripts/generate-race-vo.py dash.json > /dev/null 2>&1
+      - name: Original pulse
+        working-directory: preview
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: midnight-dash
+          MS: '8000'
+          PROMPT: 'Eight second thriller sting. Immediate dark sub hit and anxious ticking clock, 180 BPM driving muted staccato cellos rising in semitones with distorted bass from 0 to 4 seconds. Hard stop exactly at 4 seconds. Shimmering tense synth ring and a single satisfying orchestral victory chord at 5.56 seconds with short decay. No vocals.'
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dash-preview-audio
+          path: |
+            preview/dash.json
+            preview/public
+            preview/music-output
