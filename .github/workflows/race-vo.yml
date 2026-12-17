@@ -1,0 +1,50 @@
+name: Stories narration
+
+# ON REQUEST ONLY (owner-approved voiced reference builds, Dec 14 2026). Voices the Adam lines (race.voiceover) of the fixtures
+# listed in config/vo-request.json with the licensed ElevenLabs plan and commits the clips + their exact lengths back to the
+# branch it ran on. It starts only when a push to a claude/* branch changes config/vo-request.json (or by hand), never on main,
+# never on a schedule. Lines that already have a licensed clip for the same text are skipped, so a re-run spends no credits.
+on:
+  push:
+    branches: ["codex/stories-*"]
+    paths: ["config/vo-request.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: race-vo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tools + ffmpeg (studio-mic finish)
+        run: |
+          pip install mutagen numpy
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Voice the requested fixtures (paid-plan check first; the key is never printed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python scripts/generate-race-vo.py $(python -c "import json;print(' '.join(json.load(open('config/vo-request.json'))['fixtures']))")
+
+      - name: Commit the clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/voiceovers/*.mp3 config/fixtures/*.json
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Stories narration clips (run ${{ github.run_number }})"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i * 5)); done
+          exit 1

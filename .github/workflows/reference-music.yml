@@ -1,0 +1,60 @@
+name: Reference-matched instrumental
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Video ID on the selected codex video branch (one paid generation)"
+        required: true
+        type: string
+      milliseconds:
+        description: "Video runtime in milliseconds"
+        required: true
+        type: string
+      prompt:
+        description: "Original music direction with BPM, mood, instruments, build and timed drops"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: reference-music-${{ inputs.episode }}
+  cancel-in-progress: false
+jobs:
+  instrumental:
+    if: startsWith(github.ref, 'refs/heads/codex/') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mutagen numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Verify paid plan and request one instrumental
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: ${{ inputs.episode }}
+          MS: ${{ inputs.milliseconds }}
+          PROMPT: ${{ inputs.prompt }}
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('music-output/original.mp3') != ''
+        with:
+          name: reference-score-${{ github.run_id }}
+          path: |
+            music-output/original.mp3
+            public/audio/score-${{ inputs.episode }}.mp3
+            public/audio/race-tracks.json
+      - name: Commit only the score and commercial record
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/race-tracks.json
+          git add -f "public/audio/score-$EPISODE.mp3"
+          git commit -m "Add reference score for $EPISODE"
+          git push origin "HEAD:$GITHUB_REF_NAME"

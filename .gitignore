@@ -12,7 +12,6 @@ token*.json
 *.key
 __pycache__/
 *.pyc
-# per-video race music (synthesized in the workflow for each video)
-public/audio/race/
-# mock placeholder voice for the long-format fixtures (scripts/status_trap.py voice --mock) — regenerated in CI, never committed
-public/voiceovers/status-trap-*/
+scripts.json
+music-output/
+*.pem
