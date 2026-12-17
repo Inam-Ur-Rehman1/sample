@@ -1,0 +1,33 @@
+name: Water sources and narrator
+on:
+  push:
+    branches: [codex/stories-hydration]
+    paths: [.github/workflows/verify-water.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Library narrator availability
+        env:
+          KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request as u,urllib.error
+          for route in ['shared-voices?search=Ian%20Cartwell','shared-voices?search=Nathaniel','voices']:
+              try:
+                  res=json.load(u.urlopen(u.Request('https://api.elevenlabs.io/v1/'+route,headers={'xi-api-key':os.environ['KEY']})))
+                  for v in res['voices']:
+                      if any(s in v.get('name','').lower() for s in ['ian cartwell','nathaniel','declan sage','christian - warm']):
+                          print('LIBRARY',v['name'][:55],v['voice_id'],v.get('category'),v.get('free_users_allowed'),v.get('notice_period'),v.get('rate'))
+              except urllib.error.HTTPError as e: print('STATUS',e.code)
+          PY
+      - name: Public sources
+        run: |
+          python - <<'PY'
+          import subprocess,re
+          for u in ['https://www.usgs.gov/water-science-school/science/water-you-water-and-human-body','https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html','https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256']:
+              x=subprocess.run(['curl','-Ls','--max-time','16',u],capture_output=True).stdout.decode(errors='ignore')
+              s=' '.join(re.sub('<[^>]*>',' ',x).split())
+              print('FACT',len(s),re.findall('.{0,31}(?:73%|83%|60%|20%|joints|thinking|thirsty|sweating|stones|headache|brain and heart|energy).{0,64}',s,re.I)[:12])
+          PY
