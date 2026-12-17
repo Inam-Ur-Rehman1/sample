@@ -26,8 +26,8 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           EPISODE: midnight-dash
-          MS: '8000'
-          PROMPT: 'Eight second thriller sting. Immediate dark sub hit and anxious ticking clock, 180 BPM driving muted staccato cellos rising in semitones with distorted bass from 0 to 4 seconds. Hard stop exactly at 4 seconds. Shimmering tense synth ring and a single satisfying orchestral victory chord at 5.56 seconds with short decay. No vocals.'
+          MS: '12000'
+          PROMPT: 'Original 12 second cinematic thriller score. Immediate dark sub hit and anxious ticking clock, 180 BPM driving muted staccato cellos rising in semitones with distorted bass from 0 to 4 seconds. Hard stop exactly at 4 seconds. Shimmering tense synth ring and a single satisfying orchestral victory chord at 5.56 seconds with short decay. Sparse atmospheric tail through 12s. No vocals.'
         run: python scripts/reference_music.py
       - uses: actions/upload-artifact@v4
         if: always()

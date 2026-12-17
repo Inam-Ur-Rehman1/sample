@@ -61,6 +61,9 @@ def generate(key, episode, ms, prompt, api, normalize, root=ROOT):
     code, raw = api._request("/music?output_format=mp3_44100_128", key, body,
                              method="POST", timeout=600, raw=True)
     if code != 200 or not isinstance(raw, bytes):
+        if isinstance(raw,dict) and isinstance(raw.get("detail"),dict):
+            status=raw["detail"].get("status","")
+            if re.fullmatch("[a-z_]{2,50}",status): print("Music status",status)
         raise RuntimeError(f"Music request failed ({code}). Check billing before retrying.")
     # Preserve the paid response for manual recovery even if local processing fails.
     recovery = root / "music-output"
