@@ -1,0 +1,142 @@
+{
+  "id": "why-body-needs-water",
+  "episode_id": "E01_WHY_BODY_NEEDS_WATER",
+  "pillar": "BODY_HYDRATION",
+  "hook": "Which is wetter? Your brain, or your lungs?",
+  "fps": 60,
+  "metadata": {
+    "title": "Why Your Body Actually Needs Water",
+    "description": "Which has a higher percentage of water, your brain or your lungs? Follow a runner from the track to the lunch table. Body composition and fluid needs vary.\nSources: USGS Water Science School, Water in You. CDC, About Water and Healthier Drinks. Mayo Clinic, Water: How much should you drink every day?\n#hydration #bodyscience",
+    "tags": [
+      "hydration",
+      "human body",
+      "science explained"
+    ],
+    "pinned_comment": "Which surprised you more, your lungs or the water in your food?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0,
+        "text": "Which is wetter? Your brain, or your lungs?",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-00.mp3"
+      },
+      {
+        "at": 3.5,
+        "text": "Your brain is about seventy-three percent water.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-01.mp3"
+      },
+      {
+        "at": 7.3,
+        "text": "Your lungs? About eighty-three percent.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-02.mp3"
+      },
+      {
+        "at": 10.7,
+        "text": "Water makes up roughly sixty percent of an adult body.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-03.mp3"
+      },
+      {
+        "at": 15,
+        "text": "Watch what happens when you run.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-04.mp3"
+      },
+      {
+        "at": 17.5,
+        "text": "You heat up. Sweat forms on your skin.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-05.mp3"
+      },
+      {
+        "at": 20.8,
+        "text": "As it evaporates, it cools you down.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-06.mp3"
+      },
+      {
+        "at": 24,
+        "text": "Now watch your knee.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-07.mp3"
+      },
+      {
+        "at": 25.8,
+        "text": "Water helps lubricate and cushion your joints.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-08.mp3"
+      },
+      {
+        "at": 29.1,
+        "text": "It also protects your spinal cord.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-09.mp3"
+      },
+      {
+        "at": 31.9,
+        "text": "And it carries waste out in your urine.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-10.mp3"
+      },
+      {
+        "at": 35.2,
+        "text": "So what happens when you run low?",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-11.mp3"
+      },
+      {
+        "at": 38,
+        "text": "Even mild dehydration can drain your energy.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-12.mp3"
+      },
+      {
+        "at": 41.6,
+        "text": "Thinking can get harder, too.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-13.mp3"
+      },
+      {
+        "at": 44.1,
+        "text": "Here's something easy to miss.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-14.mp3"
+      },
+      {
+        "at": 46.5,
+        "text": "About a fifth of your daily fluid can come from food.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-15.mp3"
+      },
+      {
+        "at": 51.2,
+        "text": "Think juicy fruit and crisp vegetables.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-16.mp3"
+      },
+      {
+        "at": 54.2,
+        "text": "Try keeping water beside your plate.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-17.mp3"
+      },
+      {
+        "at": 57,
+        "text": "Drink between meals, and when you exercise.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-18.mp3"
+      },
+      {
+        "at": 60.6,
+        "text": "That glass is doing more than quenching thirst.",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "file": "water-19.mp3"
+      }
+    ]
+  }
+}

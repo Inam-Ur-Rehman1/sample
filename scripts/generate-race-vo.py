@@ -9,7 +9,8 @@ sys.path.insert(0, HERE)
 _spec.loader.exec_module(gv)
 from mutagen.mp3 import MP3  # noqa: E402
 
-ADAM = "pNInz6obpgDQGcFmaJgB"
+NARRATOR = "3m7vfX9Fk5ZT5FdTpGPy"
+gv.KNOWN_VOICES[NARRATOR] = "Nathaniel - Smart, Engaging Educator"
 OUT = os.path.join(ROOT, "public", "voiceovers")
 
 
@@ -22,14 +23,14 @@ def pending(lines):
     out = []
     for ln in lines:
         path = os.path.join(OUT, ln["file"])
-        want = line_hash(ln["text"], ln.get("voice", ADAM), ln.get("model", gv.ELEVEN_MODEL))
+        want = line_hash(ln["text"], ln.get("voice", NARRATOR), ln.get("model", gv.ELEVEN_MODEL))
         if not os.path.exists(path) or ln.get("hash") != want or not str(ln.get("licence", "")).startswith("commercial:"):
             out.append(ln)
     return out
 
 
 def voice_line(ln, key, licence, model):
-    voice = ln.get("voice", ADAM)
+    voice = ln.get("voice", NARRATOR)
     with tempfile.TemporaryDirectory() as tmp:
         raw = os.path.join(tmp, "raw.mp3")
         words, _ = gv.eleven_synth(ln["text"], voice, model, raw, key)
@@ -66,7 +67,14 @@ def main():
     licence, note = gv.check_licence(key)
     print(f"ElevenLabs plan verified: {note}")
     os.makedirs(OUT, exist_ok=True)
-    model = gv.ELEVEN_MODEL
+    if any(ln.get("voice")==NARRATOR for _,ln in todo):
+        code, data=gv._request("/voices/"+NARRATOR,key)
+        if code!=200:
+            code,data=gv._request("/shared-voices?search=Nathaniel",key)
+            match=next(v for v in data['voices'] if v['voice_id']==NARRATOR)
+            code,_=gv._request("/voices/add/"+match['public_owner_id']+"/"+NARRATOR,key,{"new_name":"Nathaniel - Smart, Engaging Educator"},method="POST")
+            print("Library selection status",code)
+    model = gv.FALLBACK_MODEL
     for p, ln in todo:
         try:
             voice_line(ln, key, licence, model)
@@ -79,7 +87,7 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             json.dump(d, fh, indent=2, ensure_ascii=False)
             fh.write("\n")
-    if model != gv.ELEVEN_MODEL:
+    if len({ln.get("model") for _, ln in todo}) > 1:
         gv.warn(f"some lines were voiced on {model}: re-voice the whole fixture on one model before release")
 
 

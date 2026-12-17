@@ -13,8 +13,8 @@ API = "https://api.elevenlabs.io/v1"
 ELEVEN_DEFAULT = "kqVT88a5QfII1HNAEPTJ"  # Declan Sage — deep, resonant, slightly husky documentary narrator (Voice Library)
 ELEVEN_MODEL = "eleven_v4"
 FALLBACK_MODEL = "eleven_multilingual_v2"  # used automatically when the API / voice rejects eleven_v4
-ELEVEN_SETTINGS = {"stability": 0.32, "similarity_boost": 0.78}  # eleven_v4: only stability + similarity exist
-FALLBACK_SETTINGS = {**ELEVEN_SETTINGS, "style": 0.42, "use_speaker_boost": True}  # only on eleven_multilingual_v2
+ELEVEN_SETTINGS = {"stability": 0.50, "similarity_boost": 0.78}  # eleven_v4: only stability + similarity exist
+FALLBACK_SETTINGS = {**ELEVEN_SETTINGS, "style": 0.23, "use_speaker_boost": True}  # only on eleven_multilingual_v2
 KNOWN_VOICES = {ELEVEN_DEFAULT: "Declan Sage - Wise, Deliberate, Captivating", "JBFqnCBsd6RMkjVDRZzb": "George - Warm, Captivating Storyteller",
                 "pqHfZKP75CvOlQylNhV4": "Bill - Wise, Mature, Balanced",
                 "KMLpM4tgKxYUlv81Ue0p": "Christian - Warm Documentary Narrator", "nPczCjzI2devNBz1zQrb": "Brian", "pNInz6obpgDQGcFmaJgB": "Adam"}
