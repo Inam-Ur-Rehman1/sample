@@ -21,121 +21,951 @@
         "at": 0,
         "text": "Which is wetter? Your brain, or your lungs?",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-00.mp3"
+        "file": "water-00.mp3",
+        "words": [
+          [
+            "Which",
+            0.0,
+            0.244
+          ],
+          [
+            "is",
+            0.29,
+            0.36
+          ],
+          [
+            "wetter?",
+            0.418,
+            0.836
+          ],
+          [
+            "Your",
+            0.952,
+            1.149
+          ],
+          [
+            "brain,",
+            1.207,
+            1.602
+          ],
+          [
+            "or",
+            1.753,
+            1.846
+          ],
+          [
+            "your",
+            1.904,
+            2.02
+          ],
+          [
+            "lungs?",
+            2.055,
+            2.647
+          ]
+        ],
+        "dur": 2.69,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "6e4f8e33ea3f"
       },
       {
         "at": 3.5,
         "text": "Your brain is about seventy-three percent water.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-01.mp3"
+        "file": "water-01.mp3",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.221
+          ],
+          [
+            "brain",
+            0.279,
+            0.522
+          ],
+          [
+            "is",
+            0.58,
+            0.65
+          ],
+          [
+            "about",
+            0.697,
+            0.929
+          ],
+          [
+            "seventy-three",
+            0.975,
+            1.544
+          ],
+          [
+            "percent",
+            1.591,
+            1.927
+          ],
+          [
+            "water.",
+            1.997,
+            2.833
+          ]
+        ],
+        "dur": 2.87,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "a759845411c1"
       },
       {
         "at": 7.3,
         "text": "Your lungs? About eighty-three percent.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-02.mp3"
+        "file": "water-02.mp3",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.221
+          ],
+          [
+            "lungs?",
+            0.302,
+            0.766
+          ],
+          [
+            "About",
+            0.882,
+            1.173
+          ],
+          [
+            "eighty-three",
+            1.219,
+            1.741
+          ],
+          [
+            "percent.",
+            1.776,
+            2.461
+          ]
+        ],
+        "dur": 2.51,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "c863ce5407d0"
       },
       {
         "at": 10.7,
         "text": "Water makes up roughly sixty percent of an adult body.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-03.mp3"
+        "file": "water-03.mp3",
+        "words": [
+          [
+            "Water",
+            0.0,
+            0.395
+          ],
+          [
+            "makes",
+            0.441,
+            0.685
+          ],
+          [
+            "up",
+            0.731,
+            0.859
+          ],
+          [
+            "roughly",
+            0.952,
+            1.289
+          ],
+          [
+            "sixty",
+            1.37,
+            1.718
+          ],
+          [
+            "percent",
+            1.776,
+            2.183
+          ],
+          [
+            "of",
+            2.252,
+            2.322
+          ],
+          [
+            "an",
+            2.392,
+            2.461
+          ],
+          [
+            "adult",
+            2.508,
+            2.786
+          ],
+          [
+            "body.",
+            2.833,
+            3.483
+          ]
+        ],
+        "dur": 3.53,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "ebea2914231e"
       },
       {
         "at": 15,
         "text": "Watch what happens when you run.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-04.mp3"
+        "file": "water-04.mp3",
+        "words": [
+          [
+            "Watch",
+            0.0,
+            0.302
+          ],
+          [
+            "what",
+            0.348,
+            0.488
+          ],
+          [
+            "happens",
+            0.534,
+            0.848
+          ],
+          [
+            "when",
+            0.882,
+            0.998
+          ],
+          [
+            "you",
+            1.045,
+            1.115
+          ],
+          [
+            "run.",
+            1.184,
+            1.765
+          ]
+        ],
+        "dur": 1.8,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "892d4170ed6c"
       },
       {
         "at": 17.5,
         "text": "You heat up. Sweat forms on your skin.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-05.mp3"
+        "file": "water-05.mp3",
+        "words": [
+          [
+            "You",
+            0.0,
+            0.174
+          ],
+          [
+            "heat",
+            0.255,
+            0.453
+          ],
+          [
+            "up.",
+            0.546,
+            0.72
+          ],
+          [
+            "Sweat",
+            0.848,
+            1.173
+          ],
+          [
+            "forms",
+            1.219,
+            1.498
+          ],
+          [
+            "on",
+            1.544,
+            1.614
+          ],
+          [
+            "your",
+            1.66,
+            1.776
+          ],
+          [
+            "skin.",
+            1.811,
+            2.415
+          ]
+        ],
+        "dur": 2.46,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "1fc3aca62b1b"
       },
       {
         "at": 20.8,
         "text": "As it evaporates, it cools you down.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-06.mp3"
+        "file": "water-06.mp3",
+        "words": [
+          [
+            "As",
+            0.0,
+            0.186
+          ],
+          [
+            "it",
+            0.244,
+            0.302
+          ],
+          [
+            "evaporates,",
+            0.348,
+            1.033
+          ],
+          [
+            "it",
+            1.068,
+            1.149
+          ],
+          [
+            "cools",
+            1.196,
+            1.486
+          ],
+          [
+            "you",
+            1.521,
+            1.614
+          ],
+          [
+            "down.",
+            1.66,
+            2.229
+          ]
+        ],
+        "dur": 2.27,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "4fb7dea7ef0a"
       },
       {
         "at": 24,
         "text": "Now watch your knee.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-07.mp3"
+        "file": "water-07.mp3",
+        "words": [
+          [
+            "Now",
+            0.0,
+            0.209
+          ],
+          [
+            "watch",
+            0.267,
+            0.488
+          ],
+          [
+            "your",
+            0.534,
+            0.673
+          ],
+          [
+            "knee.",
+            0.731,
+            1.347
+          ]
+        ],
+        "dur": 1.38,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "45fc80f428e7"
       },
       {
         "at": 25.8,
         "text": "Water helps lubricate and cushion your joints.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-08.mp3"
+        "file": "water-08.mp3",
+        "words": [
+          [
+            "Water",
+            0.0,
+            0.313
+          ],
+          [
+            "helps",
+            0.36,
+            0.604
+          ],
+          [
+            "lubricate",
+            0.685,
+            1.277
+          ],
+          [
+            "and",
+            1.324,
+            1.428
+          ],
+          [
+            "cushion",
+            1.486,
+            1.8
+          ],
+          [
+            "your",
+            1.858,
+            1.985
+          ],
+          [
+            "joints.",
+            2.043,
+            2.694
+          ]
+        ],
+        "dur": 2.74,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "b2fe8d30893c"
       },
       {
         "at": 29.1,
         "text": "It also protects your spinal cord.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-09.mp3"
+        "file": "water-09.mp3",
+        "words": [
+          [
+            "It",
+            0.0,
+            0.174
+          ],
+          [
+            "also",
+            0.232,
+            0.511
+          ],
+          [
+            "protects",
+            0.58,
+            0.952
+          ],
+          [
+            "your",
+            0.987,
+            1.115
+          ],
+          [
+            "spinal",
+            1.161,
+            1.533
+          ],
+          [
+            "cord.",
+            1.591,
+            2.229
+          ]
+        ],
+        "dur": 2.27,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "34654a5bb6dc"
       },
       {
         "at": 31.9,
         "text": "And it carries waste out in your urine.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-10.mp3"
+        "file": "water-10.mp3",
+        "words": [
+          [
+            "And",
+            0.0,
+            0.151
+          ],
+          [
+            "it",
+            0.209,
+            0.279
+          ],
+          [
+            "carries",
+            0.337,
+            0.673
+          ],
+          [
+            "waste",
+            0.743,
+            1.022
+          ],
+          [
+            "out",
+            1.045,
+            1.219
+          ],
+          [
+            "in",
+            1.289,
+            1.382
+          ],
+          [
+            "your",
+            1.44,
+            1.579
+          ],
+          [
+            "urine.",
+            1.649,
+            2.368
+          ]
+        ],
+        "dur": 2.4,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "db71347fbd15"
       },
       {
         "at": 35.2,
         "text": "So what happens when you run low?",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-11.mp3"
+        "file": "water-11.mp3",
+        "words": [
+          [
+            "So",
+            0.0,
+            0.163
+          ],
+          [
+            "what",
+            0.209,
+            0.337
+          ],
+          [
+            "happens",
+            0.383,
+            0.731
+          ],
+          [
+            "when",
+            0.778,
+            0.917
+          ],
+          [
+            "you",
+            0.964,
+            1.045
+          ],
+          [
+            "run",
+            1.126,
+            1.312
+          ],
+          [
+            "low?",
+            1.393,
+            2.043
+          ]
+        ],
+        "dur": 2.09,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "2e2cf5bd4272"
       },
       {
         "at": 38,
         "text": "Even mild dehydration can drain your energy.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-12.mp3"
+        "file": "water-12.mp3",
+        "words": [
+          [
+            "Even",
+            0.0,
+            0.279
+          ],
+          [
+            "mild",
+            0.36,
+            0.639
+          ],
+          [
+            "dehydration",
+            0.685,
+            1.382
+          ],
+          [
+            "can",
+            1.451,
+            1.579
+          ],
+          [
+            "drain",
+            1.637,
+            1.869
+          ],
+          [
+            "your",
+            1.916,
+            2.055
+          ],
+          [
+            "energy.",
+            2.113,
+            2.833
+          ]
+        ],
+        "dur": 2.87,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "6ddc00e475d8"
       },
       {
         "at": 41.6,
         "text": "Thinking can get harder, too.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-13.mp3"
+        "file": "water-13.mp3",
+        "words": [
+          [
+            "Thinking",
+            0.0,
+            0.418
+          ],
+          [
+            "can",
+            0.464,
+            0.58
+          ],
+          [
+            "get",
+            0.627,
+            0.789
+          ],
+          [
+            "harder,",
+            0.859,
+            1.196
+          ],
+          [
+            "too.",
+            1.219,
+            1.811
+          ]
+        ],
+        "dur": 1.85,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "7895e103456b"
       },
       {
         "at": 44.1,
         "text": "Here's something easy to miss.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-14.mp3"
+        "file": "water-14.mp3",
+        "words": [
+          [
+            "Here's",
+            0.0,
+            0.279
+          ],
+          [
+            "something",
+            0.302,
+            0.592
+          ],
+          [
+            "easy",
+            0.685,
+            0.975
+          ],
+          [
+            "to",
+            1.022,
+            1.091
+          ],
+          [
+            "miss.",
+            1.149,
+            1.718
+          ]
+        ],
+        "dur": 1.75,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "928bffdf38e2"
       },
       {
         "at": 46.5,
         "text": "About a fifth of your daily fluid can come from food.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-15.mp3"
+        "file": "water-15.mp3",
+        "words": [
+          [
+            "About",
+            0.0,
+            0.302
+          ],
+          [
+            "a",
+            0.325,
+            0.348
+          ],
+          [
+            "fifth",
+            0.418,
+            0.65
+          ],
+          [
+            "of",
+            0.697,
+            0.743
+          ],
+          [
+            "your",
+            0.801,
+            0.94
+          ],
+          [
+            "daily",
+            0.998,
+            1.277
+          ],
+          [
+            "fluid",
+            1.347,
+            1.741
+          ],
+          [
+            "can",
+            1.811,
+            1.974
+          ],
+          [
+            "come",
+            2.055,
+            2.264
+          ],
+          [
+            "from",
+            2.299,
+            2.45
+          ],
+          [
+            "food.",
+            2.543,
+            3.251
+          ]
+        ],
+        "dur": 3.29,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "cb9ac1ef8221"
       },
       {
         "at": 51.2,
         "text": "Think juicy fruit and crisp vegetables.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-16.mp3"
+        "file": "water-16.mp3",
+        "words": [
+          [
+            "Think",
+            0.0,
+            0.279
+          ],
+          [
+            "juicy",
+            0.36,
+            0.685
+          ],
+          [
+            "fruit",
+            0.755,
+            0.998
+          ],
+          [
+            "and",
+            1.057,
+            1.149
+          ],
+          [
+            "crisp",
+            1.207,
+            1.428
+          ],
+          [
+            "vegetables.",
+            1.463,
+            2.368
+          ]
+        ],
+        "dur": 2.4,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "497a0bd4d841"
       },
       {
         "at": 54.2,
         "text": "Try keeping water beside your plate.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-17.mp3"
+        "file": "water-17.mp3",
+        "words": [
+          [
+            "Try",
+            0.0,
+            0.267
+          ],
+          [
+            "keeping",
+            0.36,
+            0.685
+          ],
+          [
+            "water",
+            0.743,
+            1.01
+          ],
+          [
+            "beside",
+            1.045,
+            1.358
+          ],
+          [
+            "your",
+            1.393,
+            1.509
+          ],
+          [
+            "plate.",
+            1.556,
+            2.183
+          ]
+        ],
+        "dur": 2.22,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "8d3a6a8018b0"
       },
       {
         "at": 57,
         "text": "Drink between meals, and when you exercise.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-18.mp3"
+        "file": "water-18.mp3",
+        "words": [
+          [
+            "Drink",
+            0.0,
+            0.279
+          ],
+          [
+            "between",
+            0.325,
+            0.627
+          ],
+          [
+            "meals,",
+            0.673,
+            1.033
+          ],
+          [
+            "and",
+            1.068,
+            1.196
+          ],
+          [
+            "when",
+            1.231,
+            1.347
+          ],
+          [
+            "you",
+            1.393,
+            1.474
+          ],
+          [
+            "exercise.",
+            1.544,
+            2.461
+          ]
+        ],
+        "dur": 2.51,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "83553e1b19cb"
       },
       {
         "at": 60.6,
         "text": "That glass is doing more than quenching thirst.",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "file": "water-19.mp3"
+        "file": "water-19.mp3",
+        "words": [
+          [
+            "That",
+            0.0,
+            0.29
+          ],
+          [
+            "glass",
+            0.36,
+            0.72
+          ],
+          [
+            "is",
+            0.766,
+            0.848
+          ],
+          [
+            "doing",
+            0.917,
+            1.173
+          ],
+          [
+            "more",
+            1.254,
+            1.498
+          ],
+          [
+            "than",
+            1.533,
+            1.672
+          ],
+          [
+            "quenching",
+            1.753,
+            2.183
+          ],
+          [
+            "thirst.",
+            2.264,
+            2.972
+          ]
+        ],
+        "dur": 3.0,
+        "voice_name": "Nathaniel - Smart, Engaging Educator",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "0bb4464281a8"
       }
     ]
   }
