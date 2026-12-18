@@ -22,119 +22,908 @@
         "text": "One short night. Same task. What changes?",
         "caption": "Same task. What changes?",
         "file": "sleep-focus-00.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "One",
+            0.0,
+            0.32
+          ],
+          [
+            "short",
+            0.48,
+            0.72
+          ],
+          [
+            "night.",
+            0.8,
+            1.44
+          ],
+          [
+            "Same",
+            1.68,
+            1.92
+          ],
+          [
+            "task.",
+            2.0,
+            2.68
+          ],
+          [
+            "What",
+            2.88,
+            3.04
+          ],
+          [
+            "changes?",
+            3.12,
+            4.0
+          ]
+        ],
+        "dur": 3.97,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8061147b9c46"
       },
       {
         "at": 2.8,
         "text": "You might not notice it at first.",
         "caption": "You might not notice",
         "file": "sleep-focus-01.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "You",
+            0.0,
+            0.16
+          ],
+          [
+            "might",
+            0.28,
+            0.4
+          ],
+          [
+            "not",
+            0.52,
+            0.64
+          ],
+          [
+            "notice",
+            0.72,
+            1.04
+          ],
+          [
+            "it",
+            1.12,
+            1.2
+          ],
+          [
+            "at",
+            1.28,
+            1.36
+          ],
+          [
+            "first.",
+            1.44,
+            2.24
+          ]
+        ],
+        "dur": 2.19,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f237ecb8224f"
       },
       {
         "at": 6.05,
         "text": "Try this: tap when the light comes on.",
         "caption": "Tap when the light comes on",
         "file": "sleep-focus-02.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Try",
+            0.0,
+            0.24
+          ],
+          [
+            "this:",
+            0.32,
+            1.04
+          ],
+          [
+            "tap",
+            1.12,
+            1.44
+          ],
+          [
+            "when",
+            1.52,
+            1.68
+          ],
+          [
+            "the",
+            1.72,
+            1.76
+          ],
+          [
+            "light",
+            1.84,
+            2.08
+          ],
+          [
+            "comes",
+            2.16,
+            2.4
+          ],
+          [
+            "on.",
+            2.48,
+            2.96
+          ]
+        ],
+        "dur": 2.93,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "24578a4fbf29"
       },
       {
         "at": 9.45,
         "text": "You have to stay ready, even while nothing happens.",
         "caption": "Stay ready",
         "file": "sleep-focus-03.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "You",
+            0.0,
+            0.16
+          ],
+          [
+            "have",
+            0.32,
+            0.48
+          ],
+          [
+            "to",
+            0.56,
+            0.64
+          ],
+          [
+            "stay",
+            0.8,
+            1.12
+          ],
+          [
+            "ready,",
+            1.2,
+            1.92
+          ],
+          [
+            "even",
+            2.0,
+            2.24
+          ],
+          [
+            "while",
+            2.32,
+            2.48
+          ],
+          [
+            "nothing",
+            2.64,
+            2.96
+          ],
+          [
+            "happens.",
+            3.04,
+            3.84
+          ]
+        ],
+        "dur": 3.79,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "bd2a8aa2cf60"
       },
       {
         "at": 12.85,
         "text": "Here is one response after enough sleep.",
         "caption": "After enough sleep",
         "file": "sleep-focus-04.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Here",
+            0.0,
+            0.24
+          ],
+          [
+            "is",
+            0.32,
+            0.4
+          ],
+          [
+            "one",
+            0.48,
+            0.64
+          ],
+          [
+            "response",
+            0.96,
+            1.28
+          ],
+          [
+            "after",
+            1.44,
+            1.84
+          ],
+          [
+            "enough",
+            2.08,
+            2.48
+          ],
+          [
+            "sleep.",
+            2.56,
+            3.28
+          ]
+        ],
+        "dur": 3.24,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "83473823a2ba"
       },
       {
         "at": 16.25,
         "text": "Now imagine doing it after a short night.",
         "caption": "After a short night",
         "file": "sleep-focus-05.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Now",
+            0.0,
+            0.32
+          ],
+          [
+            "imagine",
+            0.4,
+            0.72
+          ],
+          [
+            "doing",
+            0.8,
+            1.04
+          ],
+          [
+            "it",
+            1.12,
+            1.2
+          ],
+          [
+            "after",
+            1.28,
+            1.52
+          ],
+          [
+            "a",
+            1.6,
+            1.76
+          ],
+          [
+            "short",
+            1.92,
+            2.08
+          ],
+          [
+            "night.",
+            2.16,
+            2.88
+          ]
+        ],
+        "dur": 2.85,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "44e374cb0175"
       },
       {
         "at": 20.05,
         "text": "You can still react quickly sometimes.",
         "caption": "Sometimes you’re still quick",
         "file": "sleep-focus-06.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "You",
+            0.0,
+            0.16
+          ],
+          [
+            "can",
+            0.24,
+            0.32
+          ],
+          [
+            "still",
+            0.4,
+            0.64
+          ],
+          [
+            "react",
+            0.72,
+            1.04
+          ],
+          [
+            "quickly",
+            1.2,
+            1.6
+          ],
+          [
+            "sometimes.",
+            1.68,
+            2.64
+          ]
+        ],
+        "dur": 2.59,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2c178df6b180"
       },
       {
         "at": 23.55,
         "text": "Then one signal goes by before you respond.",
         "caption": "Then one signal slips by",
         "file": "sleep-focus-07.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Then",
+            0.0,
+            0.32
+          ],
+          [
+            "one",
+            0.56,
+            0.72
+          ],
+          [
+            "signal",
+            0.8,
+            1.12
+          ],
+          [
+            "goes",
+            1.2,
+            1.36
+          ],
+          [
+            "by",
+            1.52,
+            1.76
+          ],
+          [
+            "before",
+            1.84,
+            2.16
+          ],
+          [
+            "you",
+            2.24,
+            2.32
+          ],
+          [
+            "respond.",
+            2.6,
+            3.2
+          ]
+        ],
+        "dur": 3.16,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "fc57c2a22030"
       },
       {
         "at": 27.25,
         "text": "The task did not get harder.",
         "caption": "The task didn’t get harder",
         "file": "sleep-focus-08.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "The",
+            0.0,
+            0.16
+          ],
+          [
+            "task",
+            0.24,
+            0.64
+          ],
+          [
+            "did",
+            0.72,
+            0.96
+          ],
+          [
+            "not",
+            1.04,
+            1.28
+          ],
+          [
+            "get",
+            1.36,
+            1.52
+          ],
+          [
+            "harder.",
+            1.6,
+            2.32
+          ]
+        ],
+        "dur": 2.27,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2a9c077228e3"
       },
       {
         "at": 31.05,
         "text": "Keeping your attention steady did.",
         "caption": "Steady attention gets harder",
         "file": "sleep-focus-09.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Keeping",
+            0.0,
+            0.32
+          ],
+          [
+            "your",
+            0.4,
+            0.48
+          ],
+          [
+            "attention",
+            0.76,
+            1.04
+          ],
+          [
+            "steady",
+            1.2,
+            1.6
+          ],
+          [
+            "did.",
+            1.76,
+            2.4
+          ]
+        ],
+        "dur": 2.35,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "56b819647428"
       },
       {
         "at": 35.05,
         "text": "In sleep studies, shorter sleep can mean more lapses.",
         "caption": "Shorter sleep can mean more lapses",
         "file": "sleep-focus-10.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "In",
+            0.0,
+            0.16
+          ],
+          [
+            "sleep",
+            0.24,
+            0.48
+          ],
+          [
+            "studies,",
+            0.56,
+            1.36
+          ],
+          [
+            "shorter",
+            1.44,
+            1.76
+          ],
+          [
+            "sleep",
+            1.84,
+            2.24
+          ],
+          [
+            "can",
+            2.32,
+            2.48
+          ],
+          [
+            "mean",
+            2.6,
+            2.72
+          ],
+          [
+            "more",
+            2.8,
+            2.96
+          ],
+          [
+            "lapses.",
+            3.04,
+            4.0
+          ]
+        ],
+        "dur": 3.97,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b159199fef7f"
       },
       {
         "at": 39.05,
         "text": "In real life, that can feel like losing your place.",
         "caption": "You lose your place",
         "file": "sleep-focus-11.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "In",
+            0.0,
+            0.16
+          ],
+          [
+            "real",
+            0.28,
+            0.4
+          ],
+          [
+            "life,",
+            0.48,
+            1.04
+          ],
+          [
+            "that",
+            1.12,
+            1.2
+          ],
+          [
+            "can",
+            1.32,
+            1.44
+          ],
+          [
+            "feel",
+            1.56,
+            1.68
+          ],
+          [
+            "like",
+            1.8,
+            1.92
+          ],
+          [
+            "losing",
+            2.0,
+            2.32
+          ],
+          [
+            "your",
+            2.4,
+            2.48
+          ],
+          [
+            "place.",
+            2.56,
+            3.36
+          ]
+        ],
+        "dur": 3.32,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d55da61a6ed7"
       },
       {
         "at": 43.05,
         "text": "Give yourself enough time to sleep, not just time in bed.",
         "caption": "Make time for sleep",
         "file": "sleep-focus-12.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Give",
+            0.0,
+            0.24
+          ],
+          [
+            "yourself",
+            0.36,
+            0.72
+          ],
+          [
+            "enough",
+            0.8,
+            1.2
+          ],
+          [
+            "time",
+            1.28,
+            1.52
+          ],
+          [
+            "to",
+            1.6,
+            1.68
+          ],
+          [
+            "sleep,",
+            1.84,
+            2.64
+          ],
+          [
+            "not",
+            2.72,
+            2.88
+          ],
+          [
+            "just",
+            2.96,
+            3.12
+          ],
+          [
+            "time",
+            3.28,
+            3.44
+          ],
+          [
+            "in",
+            3.48,
+            3.52
+          ],
+          [
+            "bed.",
+            3.68,
+            4.32
+          ]
+        ],
+        "dur": 4.28,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7914f4686ae4"
       },
       {
         "at": 47.25,
         "text": "Try getting up around the same time each day.",
         "caption": "A steady wake time",
         "file": "sleep-focus-13.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Try",
+            0.0,
+            0.32
+          ],
+          [
+            "getting",
+            0.48,
+            0.64
+          ],
+          [
+            "up",
+            0.72,
+            0.88
+          ],
+          [
+            "around",
+            1.04,
+            1.2
+          ],
+          [
+            "the",
+            1.28,
+            1.36
+          ],
+          [
+            "same",
+            1.44,
+            1.68
+          ],
+          [
+            "time",
+            1.76,
+            2.08
+          ],
+          [
+            "each",
+            2.2,
+            2.32
+          ],
+          [
+            "day.",
+            2.4,
+            2.96
+          ]
+        ],
+        "dur": 2.93,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2d54c2a3684d"
       },
       {
         "at": 51.35,
         "text": "And leave a little time to wind down before bed.",
         "caption": "Make time to wind down",
         "file": "sleep-focus-14.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "And",
+            0.0,
+            0.24
+          ],
+          [
+            "leave",
+            0.32,
+            0.48
+          ],
+          [
+            "a",
+            0.56,
+            0.6
+          ],
+          [
+            "little",
+            0.64,
+            0.88
+          ],
+          [
+            "time",
+            0.96,
+            1.28
+          ],
+          [
+            "to",
+            1.4,
+            1.52
+          ],
+          [
+            "wind",
+            1.68,
+            1.84
+          ],
+          [
+            "down",
+            1.92,
+            2.32
+          ],
+          [
+            "before",
+            2.48,
+            2.64
+          ],
+          [
+            "bed.",
+            2.72,
+            3.28
+          ]
+        ],
+        "dur": 3.24,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "5289f1df10b3"
       },
       {
         "at": 56.05,
         "text": "The point is not a reaction-time score.",
         "caption": "This is not a diagnostic test",
         "file": "sleep-focus-15.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "The",
+            0.0,
+            0.16
+          ],
+          [
+            "point",
+            0.24,
+            0.48
+          ],
+          [
+            "is",
+            0.56,
+            0.72
+          ],
+          [
+            "not",
+            0.8,
+            1.04
+          ],
+          [
+            "a",
+            1.12,
+            1.2
+          ],
+          [
+            "reaction-time",
+            1.28,
+            2.08
+          ],
+          [
+            "score.",
+            2.16,
+            2.8
+          ]
+        ],
+        "dur": 2.77,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "66fd1a4e8ac7"
       },
       {
         "at": 60.15,
         "text": "Sleep helps you stay with the task.",
         "caption": "Sleep helps you stay on task",
         "file": "sleep-focus-16.mp3",
-        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "words": [
+          [
+            "Sleep",
+            0.0,
+            0.48
+          ],
+          [
+            "helps",
+            0.56,
+            0.8
+          ],
+          [
+            "you",
+            0.88,
+            1.04
+          ],
+          [
+            "stay",
+            1.2,
+            1.36
+          ],
+          [
+            "with",
+            1.44,
+            1.6
+          ],
+          [
+            "the",
+            1.64,
+            1.68
+          ],
+          [
+            "task.",
+            1.76,
+            2.56
+          ]
+        ],
+        "dur": 2.51,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "aff0ec75234d"
       }
     ]
   }
