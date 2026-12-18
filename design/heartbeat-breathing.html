@@ -61,7 +61,7 @@ window.draw=t=>{
  if(ticksOn){ticks(886,'IN',5,l,cyan);ticks(958,'OUT',4,l,gold);}
  else{pill(ctx,126,937,468,64,21);ctx.fillStyle='#061b25e0';ctx.fill();ctx.strokeStyle='#75bcc64a';ctx.lineWidth=2;ctx.stroke();line(360,970,['A SMALL CHANGE IN PACE','CLOSER TOGETHER','FARTHER APART','','NERVES ADJUST THE TIMING','ONE PART OF THE SYSTEM','','HEARTBEATS FOLLOW A PATTERN'][i],25,i===5?gold:cyan);}
  const c=cu.find(a=>t>=a.at&&t<a.at+a.dur+.10);
- if(c){const w=c.words||[],active=w.findIndex(j=>t-c.at>=j[1]&&t-c.at<=j[2]+.08),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
+ if(c){const w=c.words||[],active=w.findLastIndex(j=>t-c.at>=j[1]),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
  for(let j=0;j<8;j++){ctx.fillStyle=j<=i?cyan:'#1c4a53';ctx.fillRect(57+j*77,1207,68,4);}
  return out.toDataURL('image/jpeg',.88).split(',')[1];
 };
