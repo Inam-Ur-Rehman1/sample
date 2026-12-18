@@ -51,6 +51,19 @@
       "attribution_required": false,
       "generated": "2026-12-18",
       "sha256": "157418e8bcf758e8779c87e2c221503ee3d305cc12a3ac3cd1bac97cd9974ae2"
+    },
+    {
+      "file": "score-heartbeat-breathing.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. 64-second original light science documentary underscore. Sparse felt keys, airy low pads and soft percussive textures with NO pronounced rhythmic beat, since the subject is heartbeat spacing. Quiet opening, gently contrasting middle, soft resolved ending. No vocals or named musical references. Instrumental only, leave space for speech.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "017a54bf523ad7887d736bf3e2d1c6d2ae522ec36c8f740de5d59951b149974d"
     }
   ]
 }
