@@ -23,7 +23,93 @@
         "caption": "Take one bite. Before it even reaches your stomach, your body is already breaking it down.",
         "file": "digestion-00.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Take",
+            0.0,
+            0.32
+          ],
+          [
+            "one",
+            0.48,
+            0.72
+          ],
+          [
+            "bite.",
+            0.8,
+            1.44
+          ],
+          [
+            "Before",
+            1.68,
+            2.0
+          ],
+          [
+            "it",
+            2.08,
+            2.16
+          ],
+          [
+            "even",
+            2.24,
+            2.48
+          ],
+          [
+            "reaches",
+            2.64,
+            3.04
+          ],
+          [
+            "your",
+            3.12,
+            3.28
+          ],
+          [
+            "stomach,",
+            3.36,
+            4.0
+          ],
+          [
+            "your",
+            4.08,
+            4.24
+          ],
+          [
+            "body",
+            4.36,
+            4.48
+          ],
+          [
+            "is",
+            4.56,
+            4.8
+          ],
+          [
+            "already",
+            4.88,
+            5.36
+          ],
+          [
+            "breaking",
+            5.44,
+            5.76
+          ],
+          [
+            "it",
+            5.84,
+            5.92
+          ],
+          [
+            "down.",
+            6.12,
+            6.56
+          ]
+        ],
+        "dur": 6.53,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "f47138826e98"
       },
       {
         "at": 7.25,
@@ -31,7 +117,83 @@
         "caption": "Chewing breaks food into smaller pieces. Saliva moistens it and starts breaking down starch.",
         "file": "digestion-01.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Chewing",
+            0.0,
+            0.4
+          ],
+          [
+            "breaks",
+            0.56,
+            0.88
+          ],
+          [
+            "food",
+            0.96,
+            1.2
+          ],
+          [
+            "into",
+            1.28,
+            1.44
+          ],
+          [
+            "smaller",
+            1.52,
+            1.92
+          ],
+          [
+            "pieces.",
+            2.0,
+            2.8
+          ],
+          [
+            "Saliva",
+            3.04,
+            3.52
+          ],
+          [
+            "moistens",
+            3.6,
+            4.08
+          ],
+          [
+            "it",
+            4.2,
+            4.32
+          ],
+          [
+            "and",
+            4.4,
+            4.56
+          ],
+          [
+            "starts",
+            4.64,
+            4.96
+          ],
+          [
+            "breaking",
+            5.04,
+            5.36
+          ],
+          [
+            "down",
+            5.44,
+            5.68
+          ],
+          [
+            "starch.",
+            5.76,
+            6.64
+          ]
+        ],
+        "dur": 6.61,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "ea145d56aa67"
       },
       {
         "at": 14.25,
@@ -39,7 +201,68 @@
         "caption": "After you swallow, waves of muscle push food down the esophagus.",
         "file": "digestion-02.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "After",
+            0.0,
+            0.32
+          ],
+          [
+            "you",
+            0.4,
+            0.48
+          ],
+          [
+            "swallow,",
+            0.56,
+            1.28
+          ],
+          [
+            "waves",
+            1.44,
+            1.76
+          ],
+          [
+            "of",
+            1.84,
+            1.92
+          ],
+          [
+            "muscle",
+            2.08,
+            2.48
+          ],
+          [
+            "push",
+            2.64,
+            2.88
+          ],
+          [
+            "food",
+            2.96,
+            3.28
+          ],
+          [
+            "down",
+            3.36,
+            3.52
+          ],
+          [
+            "the",
+            3.6,
+            3.64
+          ],
+          [
+            "esophagus.",
+            3.68,
+            4.72
+          ]
+        ],
+        "dur": 4.68,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "7c4e21e65611"
       },
       {
         "at": 21.25,
@@ -47,7 +270,73 @@
         "caption": "Your stomach churns the food and mixes it with acid and enzymes.",
         "file": "digestion-03.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.24
+          ],
+          [
+            "stomach",
+            0.32,
+            0.64
+          ],
+          [
+            "churns",
+            0.8,
+            1.2
+          ],
+          [
+            "the",
+            1.28,
+            1.36
+          ],
+          [
+            "food",
+            1.44,
+            1.76
+          ],
+          [
+            "and",
+            1.92,
+            2.08
+          ],
+          [
+            "mixes",
+            2.16,
+            2.48
+          ],
+          [
+            "it",
+            2.56,
+            2.64
+          ],
+          [
+            "with",
+            2.72,
+            2.96
+          ],
+          [
+            "acid",
+            3.2,
+            3.44
+          ],
+          [
+            "and",
+            3.52,
+            3.6
+          ],
+          [
+            "enzymes.",
+            3.68,
+            4.72
+          ]
+        ],
+        "dur": 4.68,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "48fa6b688d3a"
       },
       {
         "at": 30.25,
@@ -55,7 +344,103 @@
         "caption": "In your small intestine, enzymes from the pancreas help break the meal down further. Bile helps with fats.",
         "file": "digestion-04.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "In",
+            0.0,
+            0.16
+          ],
+          [
+            "your",
+            0.24,
+            0.32
+          ],
+          [
+            "small",
+            0.4,
+            0.64
+          ],
+          [
+            "intestine,",
+            0.72,
+            1.6
+          ],
+          [
+            "enzymes",
+            1.76,
+            2.16
+          ],
+          [
+            "from",
+            2.24,
+            2.32
+          ],
+          [
+            "the",
+            2.36,
+            2.4
+          ],
+          [
+            "pancreas",
+            2.48,
+            3.12
+          ],
+          [
+            "help",
+            3.2,
+            3.44
+          ],
+          [
+            "break",
+            3.52,
+            3.68
+          ],
+          [
+            "the",
+            3.76,
+            3.8
+          ],
+          [
+            "meal",
+            3.84,
+            4.08
+          ],
+          [
+            "down",
+            4.16,
+            4.4
+          ],
+          [
+            "further.",
+            4.48,
+            5.28
+          ],
+          [
+            "Bile",
+            5.6,
+            6.0
+          ],
+          [
+            "helps",
+            6.08,
+            6.4
+          ],
+          [
+            "with",
+            6.48,
+            6.56
+          ],
+          [
+            "fats.",
+            6.64,
+            7.44
+          ]
+        ],
+        "dur": 7.39,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "5d848ec93fa3"
       },
       {
         "at": 40.25,
@@ -63,7 +448,113 @@
         "caption": "Most nutrients are absorbed through the wall of the small intestine. From there, your body can put them to use.",
         "file": "digestion-05.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Most",
+            0.0,
+            0.32
+          ],
+          [
+            "nutrients",
+            0.4,
+            0.96
+          ],
+          [
+            "are",
+            1.04,
+            1.12
+          ],
+          [
+            "absorbed",
+            1.2,
+            1.68
+          ],
+          [
+            "through",
+            1.76,
+            1.84
+          ],
+          [
+            "the",
+            1.92,
+            2.0
+          ],
+          [
+            "wall",
+            2.08,
+            2.32
+          ],
+          [
+            "of",
+            2.36,
+            2.4
+          ],
+          [
+            "the",
+            2.44,
+            2.48
+          ],
+          [
+            "small",
+            2.56,
+            2.8
+          ],
+          [
+            "intestine.",
+            2.88,
+            3.76
+          ],
+          [
+            "From",
+            4.0,
+            4.16
+          ],
+          [
+            "there,",
+            4.24,
+            4.8
+          ],
+          [
+            "your",
+            4.88,
+            5.04
+          ],
+          [
+            "body",
+            5.16,
+            5.28
+          ],
+          [
+            "can",
+            5.36,
+            5.52
+          ],
+          [
+            "put",
+            5.6,
+            5.68
+          ],
+          [
+            "them",
+            5.76,
+            5.84
+          ],
+          [
+            "to",
+            5.92,
+            6.0
+          ],
+          [
+            "use.",
+            6.08,
+            6.72
+          ]
+        ],
+        "dur": 6.69,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "7f3d8d274449"
       },
       {
         "at": 50.25,
@@ -71,7 +562,68 @@
         "caption": "Farther along, the large intestine absorbs more water from what's left.",
         "file": "digestion-06.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Farther",
+            0.0,
+            0.4
+          ],
+          [
+            "along,",
+            0.48,
+            1.04
+          ],
+          [
+            "the",
+            1.12,
+            1.2
+          ],
+          [
+            "large",
+            1.36,
+            1.52
+          ],
+          [
+            "intestine",
+            1.64,
+            2.16
+          ],
+          [
+            "absorbs",
+            2.28,
+            2.72
+          ],
+          [
+            "more",
+            2.8,
+            3.04
+          ],
+          [
+            "water",
+            3.12,
+            3.44
+          ],
+          [
+            "from",
+            3.52,
+            3.68
+          ],
+          [
+            "what's",
+            3.76,
+            4.0
+          ],
+          [
+            "left.",
+            4.08,
+            4.72
+          ]
+        ],
+        "dur": 4.68,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "9ed01ccf7355"
       },
       {
         "at": 58.25,
@@ -79,7 +631,78 @@
         "caption": "Digestion starts in your mouth. Most nutrient absorption happens in your small intestine.",
         "file": "digestion-07.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Digestion",
+            0.0,
+            0.64
+          ],
+          [
+            "starts",
+            0.72,
+            1.12
+          ],
+          [
+            "in",
+            1.2,
+            1.28
+          ],
+          [
+            "your",
+            1.36,
+            1.52
+          ],
+          [
+            "mouth.",
+            1.76,
+            2.28
+          ],
+          [
+            "Most",
+            2.56,
+            2.8
+          ],
+          [
+            "nutrient",
+            2.88,
+            3.28
+          ],
+          [
+            "absorption",
+            3.36,
+            3.92
+          ],
+          [
+            "happens",
+            4.0,
+            4.4
+          ],
+          [
+            "in",
+            4.48,
+            4.56
+          ],
+          [
+            "your",
+            4.64,
+            4.72
+          ],
+          [
+            "small",
+            4.8,
+            5.04
+          ],
+          [
+            "intestine.",
+            5.12,
+            6.08
+          ]
+        ],
+        "dur": 6.03,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "7fc71c6a939c"
       }
     ]
   }
