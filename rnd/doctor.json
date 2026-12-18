@@ -1,0 +1,109 @@
+{
+  "narrator": "Jerry B. - Trusted Doctor & Therapist",
+  "voiceover": [
+    {
+      "voice": "q0PCqBlLEWqtUZJ2DYn7",
+      "file": "doctor-0.mp3",
+      "text": "Which contains more water, your brain or your lungs?",
+      "words": [
+        [
+          "Which",
+          0.0,
+          0.24
+        ],
+        [
+          "contains",
+          0.32,
+          0.72
+        ],
+        [
+          "more",
+          0.8,
+          0.96
+        ],
+        [
+          "water,",
+          1.04,
+          1.76
+        ],
+        [
+          "your",
+          1.84,
+          2.0
+        ],
+        [
+          "brain",
+          2.24,
+          2.48
+        ],
+        [
+          "or",
+          2.64,
+          2.72
+        ],
+        [
+          "your",
+          2.8,
+          2.88
+        ],
+        [
+          "lungs?",
+          2.96,
+          3.76
+        ]
+      ],
+      "dur": 3.71,
+      "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "814fd93754bf"
+    },
+    {
+      "voice": "q0PCqBlLEWqtUZJ2DYn7",
+      "file": "doctor-1.mp3",
+      "text": "Your brain is about seventy-three percent water.",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.24
+        ],
+        [
+          "brain",
+          0.32,
+          0.72
+        ],
+        [
+          "is",
+          0.8,
+          0.88
+        ],
+        [
+          "about",
+          0.96,
+          1.28
+        ],
+        [
+          "seventy-three",
+          1.36,
+          2.0
+        ],
+        [
+          "percent",
+          2.16,
+          2.48
+        ],
+        [
+          "water.",
+          2.56,
+          3.28
+        ]
+      ],
+      "dur": 3.24,
+      "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "37eb6360086c"
+    }
+  ]
+}
