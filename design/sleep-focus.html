@@ -2,10 +2,10 @@
 <canvas id="out" width="720" height="1280"></canvas>
 <script type="module">
 import * as T from "../node_modules/three/build/three.module.js";
-const W=720,H=1280,out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
 const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
 const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
-const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
 const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
 const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
@@ -31,13 +31,13 @@ const chapterBrain=new T.Group();for(const child of head.children.slice(1))chapt
 const ring=new T.Mesh(new T.TorusGeometry(.53,.008,8,80),light);ring.rotation.x=.33;orb.add(ring);
 const dots=[];for(let i=0;i<5;i++)dots.push(ell(light,orb,0,0,0,.022,.022,.022));
 scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
-const cuts=[0,2.7,6.0,9.4,12.8,16.2,20,23.5,27.2,31,35,39,43,47.2,51.3,56,60.1,64];
-const C=Array(17).fill(''); const cu=await fetch('cues.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+const cuts=[0,4.12,6.52,9.63,13.59,17,19.99,23.49,27.19,30.99,34.99,38.99,42.99,47.48,51.29,55.99,60.09,64];
+const cu=await fetch('cues.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
 const titles=['ONE SHORT NIGHT','FOCUS CAN SLIP','THE ATTENTION TEST','THE SIGNAL','RESTED','SHORT SLEEP','A MISSED SIGNAL','NOT EVERY SECOND','THE SAME TASK','STAYING ON IT','MORE LAPSES','WHAT IT FEELS LIKE','PLAN FOR SLEEP','CONSISTENT TIMING','WIND DOWN','ONE TAKEAWAY','SLEEP PROTECTS FOCUS'];
 const labels=['THE SAME TASK CAN FEEL DIFFERENT','SUSTAINED ATTENTION','ILLUSTRATION • NOT A DIAGNOSTIC TEST','WAIT FOR THE LIGHT','ILLUSTRATIVE COMPARISON','ILLUSTRATIVE COMPARISON','LAPSES CAN COME AND GO','FINE ONE MOMENT, DISTRACTED THE NEXT','NO FIXED REACTION-TIME NUMBER','KEEPING TRACK TAKES ATTENTION','NOT A SCORE OR DIAGNOSIS','THE JOB DID NOT CHANGE','GIVE YOURSELF TIME TO SLEEP','SET A STEADY WAKE TIME','MAKE ROOM FOR A WIND-DOWN','IT ISN’T JUST ABOUT FEELING TIRED','STAYING ON TASK'];
 const gold='#ffc574',cyan='#30e7fa',white='#edfbff',dim='#8db7bc';const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y);}
-function signalTile(x,y,name,delay,local,tired){pill(ctx,x,y,272,130,24);ctx.fillStyle=tired?'#281e27e8':'#123b47e8';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tired?'#a88787':'#7fd6e4';ctx.stroke();let p=(local+.1)%1.68;const on=p>.34&&p<.78,answer=p>.34+delay&&p<1.10+delay;ctx.beginPath();ctx.arc(x+37,y+82,11,0,Math.PI*2);ctx.fillStyle=on?cyan:'#284d59';ctx.fill(); if(on){ctx.shadowColor=cyan;ctx.shadowBlur=15;ctx.fill();ctx.shadowBlur=0;}line(x+145,y+34,name,29,tired?gold:cyan);line(x+156,y+83,answer?'TAP':on?'SIGNAL':'WAIT',30,white); }
+function signalTile(x,y,name,delay,local,tired,miss=false){pill(ctx,x,y,272,130,24);ctx.fillStyle=tired?'#281e27e8':'#123b47e8';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tired?'#a88787':'#7fd6e4';ctx.stroke();let p=(local+.1)%1.68;const on=p>.34&&p<.78,answer=!miss&&p>.34+delay&&p<1.10+delay;ctx.beginPath();ctx.arc(x+37,y+82,11,0,Math.PI*2);ctx.fillStyle=on?cyan:'#284d59';ctx.fill(); if(on){ctx.shadowColor=cyan;ctx.shadowBlur=15;ctx.fill();ctx.shadowBlur=0;}line(x+145,y+34,name,29,tired?gold:cyan);line(x+156,y+83,answer?'TAP':on?'SIGNAL':miss&&p>.79?'MISSED':'WAIT',30,white); }
 function progress(i){for(let k=0;k<17;k++){ ctx.fillStyle=k<=i?cyan:'#1c4a53';ctx.fillRect(58+k*36,1207,29,4); }}
 window.draw=(seconds)=>{
  const t=seconds, i=Math.min(cuts.length-2,Math.max(0,cuts.findIndex(x=>x>t)-1)),loc=t-cuts[i],q=smooth(loc/.38);
@@ -57,10 +57,10 @@ window.draw=(seconds)=>{
  const bg=ctx.createRadialGradient(351,610,50,360,630,840);bg.addColorStop(0,sleep?'#1d3947':'#176071');bg.addColorStop(.59,'#082633');bg.addColorStop(1,'#021318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(let n=0;n<48;n++){const x=(n*113.37+2.9*t*(n%3+1))%W,y=(n*53.6-4.9*t+H)%H;ctx.fillStyle=n%4===0?'#a6ecf555':'#8ac3d22b';ctx.fillRect(x,y,n%3+1,n%3+1);}
  if(chapter){ctx.strokeStyle='#32e6ff3d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(360,642,213,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(360,642,237,0,6.283);ctx.stroke();}
- ctx.drawImage(renderer.domElement,0,0);
+ ctx.drawImage(renderer.domElement,0,0,W,H);
  ctx.globalAlpha=.55+.45*q;line(360,89,'SLEEP  /  ENERGY',20,cyan,'system-ui');line(360,154,titles[i],52);
  line(360,209,labels[i],18,sleep?gold:dim,'system-ui');ctx.globalAlpha=1;
- if (mode){signalTile(72,883,'RESTED',.18,loc,false);signalTile(376,883,'SHORT SLEEP',.50,loc,true);}
+ if (mode){signalTile(72,883,'RESTED',.18,loc,false);signalTile(376,883,'SHORT SLEEP',.50,loc,true,i===6||i===10&&Math.floor(loc/1.68)%2===1);}
  else {pill(ctx,143,940,434,64,20);ctx.fillStyle='#102f3ecc';ctx.fill();ctx.strokeStyle='#75bcc64a';ctx.stroke();line(360,973,chapter?'0'+(i<6?1:i<13?2:3)+'  /  SLEEP & FOCUS':'SAME TASK  /  DIFFERENT ALERTNESS',24,cyan);}
  let c=cu.find(a=>t>=a.at&&t<a.at+(a.dur||2.3)+.2);
  if(c){const active=c.words?.findIndex(w=>t-c.at>=w[1]&&t-c.at<=w[2]+.03)??-1;const tok=active>=0?c.words[Math.max(0,active-2)].slice(0,1).concat(c.words.slice(Math.max(0,active-2)+1,Math.max(0,active-2)+5).map(a=>a[0])).join(' '):c.caption||c.text;
