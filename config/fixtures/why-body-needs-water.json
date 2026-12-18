@@ -127,109 +127,850 @@
         "at": 8,
         "text": "Your lungs? About eighty-three percent.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-02.mp3"
+        "file": "water-jerry-02.mp3",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.197
+          ],
+          [
+            "lungs?",
+            0.255,
+            0.72
+          ],
+          [
+            "About",
+            0.964,
+            1.207
+          ],
+          [
+            "eighty-three",
+            1.242,
+            1.625
+          ],
+          [
+            "percent.",
+            1.66,
+            2.368
+          ]
+        ],
+        "dur": 2.4,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "f9881a57cc46"
       },
       {
         "at": 10.95,
         "text": "Water makes up roughly sixty percent of an adult body.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-03.mp3"
+        "file": "water-jerry-03.mp3",
+        "words": [
+          [
+            "Water",
+            0.0,
+            0.302
+          ],
+          [
+            "makes",
+            0.348,
+            0.557
+          ],
+          [
+            "up",
+            0.604,
+            0.708
+          ],
+          [
+            "roughly",
+            0.778,
+            1.08
+          ],
+          [
+            "sixty",
+            1.161,
+            1.498
+          ],
+          [
+            "percent",
+            1.556,
+            1.881
+          ],
+          [
+            "of",
+            1.916,
+            1.962
+          ],
+          [
+            "an",
+            2.009,
+            2.055
+          ],
+          [
+            "adult",
+            2.09,
+            2.368
+          ],
+          [
+            "body.",
+            2.415,
+            3.111
+          ]
+        ],
+        "dur": 3.16,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "30c580040031"
       },
       {
         "at": 15,
         "text": "Watch what happens when you run.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-04.mp3"
+        "file": "water-jerry-04.mp3",
+        "words": [
+          [
+            "Watch",
+            0.0,
+            0.279
+          ],
+          [
+            "what",
+            0.313,
+            0.43
+          ],
+          [
+            "happens",
+            0.476,
+            0.778
+          ],
+          [
+            "when",
+            0.813,
+            0.929
+          ],
+          [
+            "you",
+            0.964,
+            1.045
+          ],
+          [
+            "run.",
+            1.115,
+            1.672
+          ]
+        ],
+        "dur": 1.7,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "ffe58f70e2a6"
       },
       {
         "at": 17.5,
         "text": "You heat up. Sweat forms on your skin.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-05.mp3"
+        "file": "water-jerry-05.mp3",
+        "words": [
+          [
+            "You",
+            0.0,
+            0.174
+          ],
+          [
+            "heat",
+            0.244,
+            0.395
+          ],
+          [
+            "up.",
+            0.464,
+            0.708
+          ],
+          [
+            "Sweat",
+            1.149,
+            1.451
+          ],
+          [
+            "forms",
+            1.509,
+            1.765
+          ],
+          [
+            "on",
+            1.8,
+            1.881
+          ],
+          [
+            "your",
+            1.927,
+            2.032
+          ],
+          [
+            "skin.",
+            2.067,
+            2.694
+          ]
+        ],
+        "dur": 2.74,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "3c674ba49bc8"
       },
       {
         "at": 20.8,
         "text": "As it evaporates, it cools you down.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-06.mp3"
+        "file": "water-jerry-06.mp3",
+        "words": [
+          [
+            "As",
+            0.0,
+            0.163
+          ],
+          [
+            "it",
+            0.221,
+            0.279
+          ],
+          [
+            "evaporates,",
+            0.325,
+            1.045
+          ],
+          [
+            "it",
+            1.254,
+            1.382
+          ],
+          [
+            "cools",
+            1.44,
+            1.707
+          ],
+          [
+            "you",
+            1.741,
+            1.823
+          ],
+          [
+            "down.",
+            1.869,
+            2.508
+          ]
+        ],
+        "dur": 2.53,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "0c8b2c4f0353"
       },
       {
         "at": 24,
         "text": "Now watch your knee.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-07.mp3"
+        "file": "water-jerry-07.mp3",
+        "words": [
+          [
+            "Now",
+            0.0,
+            0.197
+          ],
+          [
+            "watch",
+            0.255,
+            0.453
+          ],
+          [
+            "your",
+            0.488,
+            0.592
+          ],
+          [
+            "knee.",
+            0.639,
+            1.207
+          ]
+        ],
+        "dur": 1.25,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "7db64411d4b5"
       },
       {
         "at": 25.8,
         "text": "Water helps lubricate and cushion your joints.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-08.mp3"
+        "file": "water-jerry-08.mp3",
+        "words": [
+          [
+            "Water",
+            0.0,
+            0.325
+          ],
+          [
+            "helps",
+            0.372,
+            0.58
+          ],
+          [
+            "lubricate",
+            0.639,
+            1.126
+          ],
+          [
+            "and",
+            1.149,
+            1.219
+          ],
+          [
+            "cushion",
+            1.265,
+            1.533
+          ],
+          [
+            "your",
+            1.591,
+            1.695
+          ],
+          [
+            "joints.",
+            1.73,
+            2.415
+          ]
+        ],
+        "dur": 2.46,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "62acaddf56fa"
       },
       {
         "at": 29.1,
         "text": "It also protects your spinal cord.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-09.mp3"
+        "file": "water-jerry-09.mp3",
+        "words": [
+          [
+            "It",
+            0.0,
+            0.151
+          ],
+          [
+            "also",
+            0.186,
+            0.406
+          ],
+          [
+            "protects",
+            0.476,
+            0.882
+          ],
+          [
+            "your",
+            0.917,
+            1.045
+          ],
+          [
+            "spinal",
+            1.091,
+            1.474
+          ],
+          [
+            "cord.",
+            1.533,
+            2.183
+          ]
+        ],
+        "dur": 2.22,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "abdfa04eab07"
       },
       {
         "at": 31.9,
         "text": "And it carries waste out in your urine.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-10.mp3"
+        "file": "water-jerry-10.mp3",
+        "words": [
+          [
+            "And",
+            0.0,
+            0.139
+          ],
+          [
+            "it",
+            0.209,
+            0.267
+          ],
+          [
+            "carries",
+            0.313,
+            0.639
+          ],
+          [
+            "waste",
+            0.708,
+            0.998
+          ],
+          [
+            "out",
+            1.033,
+            1.173
+          ],
+          [
+            "in",
+            1.196,
+            1.242
+          ],
+          [
+            "your",
+            1.289,
+            1.405
+          ],
+          [
+            "urine.",
+            1.451,
+            2.09
+          ]
+        ],
+        "dur": 2.12,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "2df6658c684c"
       },
       {
         "at": 35.2,
         "text": "So what happens when you run low?",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-11.mp3"
+        "file": "water-jerry-11.mp3",
+        "words": [
+          [
+            "So",
+            0.0,
+            0.174
+          ],
+          [
+            "what",
+            0.221,
+            0.348
+          ],
+          [
+            "happens",
+            0.406,
+            0.72
+          ],
+          [
+            "when",
+            0.755,
+            0.871
+          ],
+          [
+            "you",
+            0.906,
+            0.975
+          ],
+          [
+            "run",
+            1.033,
+            1.184
+          ],
+          [
+            "low?",
+            1.242,
+            1.811
+          ]
+        ],
+        "dur": 1.85,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "9feeff4c41b1"
       },
       {
         "at": 38,
         "text": "Even mild dehydration can drain your energy.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-12.mp3"
+        "file": "water-jerry-12.mp3",
+        "words": [
+          [
+            "Even",
+            0.0,
+            0.279
+          ],
+          [
+            "mild",
+            0.337,
+            0.604
+          ],
+          [
+            "dehydration",
+            0.627,
+            1.242
+          ],
+          [
+            "can",
+            1.289,
+            1.405
+          ],
+          [
+            "drain",
+            1.451,
+            1.672
+          ],
+          [
+            "your",
+            1.718,
+            1.834
+          ],
+          [
+            "energy.",
+            1.881,
+            2.554
+          ]
+        ],
+        "dur": 2.59,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "64107f137c94"
       },
       {
         "at": 41.6,
         "text": "Thinking can get harder, too.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-13.mp3"
+        "file": "water-jerry-13.mp3",
+        "words": [
+          [
+            "Thinking",
+            0.0,
+            0.372
+          ],
+          [
+            "can",
+            0.43,
+            0.534
+          ],
+          [
+            "get",
+            0.592,
+            0.72
+          ],
+          [
+            "harder,",
+            0.778,
+            1.068
+          ],
+          [
+            "too.",
+            1.091,
+            1.718
+          ]
+        ],
+        "dur": 1.75,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "ff518978cb9b"
       },
       {
         "at": 44.1,
         "text": "Here's something easy to miss.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-14.mp3"
+        "file": "water-jerry-14.mp3",
+        "words": [
+          [
+            "Here's",
+            0.0,
+            0.279
+          ],
+          [
+            "something",
+            0.302,
+            0.58
+          ],
+          [
+            "easy",
+            0.627,
+            0.813
+          ],
+          [
+            "to",
+            0.848,
+            0.894
+          ],
+          [
+            "miss.",
+            0.952,
+            1.533
+          ]
+        ],
+        "dur": 1.57,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "b895ff03927c"
       },
       {
         "at": 46.5,
         "text": "About a fifth of your daily fluid can come from food.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-15.mp3"
+        "file": "water-jerry-15.mp3",
+        "words": [
+          [
+            "About",
+            0.0,
+            0.279
+          ],
+          [
+            "a",
+            0.313,
+            0.337
+          ],
+          [
+            "fifth",
+            0.453,
+            0.708
+          ],
+          [
+            "of",
+            0.755,
+            0.801
+          ],
+          [
+            "your",
+            0.848,
+            0.964
+          ],
+          [
+            "daily",
+            1.01,
+            1.265
+          ],
+          [
+            "fluid",
+            1.324,
+            1.614
+          ],
+          [
+            "can",
+            1.649,
+            1.753
+          ],
+          [
+            "come",
+            1.811,
+            1.962
+          ],
+          [
+            "from",
+            1.997,
+            2.125
+          ],
+          [
+            "food.",
+            2.206,
+            2.879
+          ]
+        ],
+        "dur": 2.93,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "2d35f6a26f78"
       },
       {
         "at": 51.2,
         "text": "Think juicy fruit and crisp vegetables.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-16.mp3"
+        "file": "water-jerry-16.mp3",
+        "words": [
+          [
+            "Think",
+            0.0,
+            0.255
+          ],
+          [
+            "juicy",
+            0.313,
+            0.604
+          ],
+          [
+            "fruit",
+            0.673,
+            0.859
+          ],
+          [
+            "and",
+            0.894,
+            0.975
+          ],
+          [
+            "crisp",
+            1.022,
+            1.207
+          ],
+          [
+            "vegetables.",
+            1.265,
+            2.09
+          ]
+        ],
+        "dur": 2.12,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "97cb06e6d4ee"
       },
       {
         "at": 54.2,
         "text": "Try keeping water beside your plate.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-17.mp3"
+        "file": "water-jerry-17.mp3",
+        "words": [
+          [
+            "Try",
+            0.0,
+            0.255
+          ],
+          [
+            "keeping",
+            0.313,
+            0.592
+          ],
+          [
+            "water",
+            0.685,
+            0.975
+          ],
+          [
+            "beside",
+            1.033,
+            1.37
+          ],
+          [
+            "your",
+            1.393,
+            1.498
+          ],
+          [
+            "plate.",
+            1.533,
+            2.136
+          ]
+        ],
+        "dur": 2.17,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "9d6b27f7fe72"
       },
       {
         "at": 57,
         "text": "Drink between meals, and when you exercise.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-18.mp3"
+        "file": "water-jerry-18.mp3",
+        "words": [
+          [
+            "Drink",
+            0.0,
+            0.29
+          ],
+          [
+            "between",
+            0.337,
+            0.685
+          ],
+          [
+            "meals,",
+            0.743,
+            1.184
+          ],
+          [
+            "and",
+            1.3,
+            1.463
+          ],
+          [
+            "when",
+            1.521,
+            1.683
+          ],
+          [
+            "you",
+            1.73,
+            1.811
+          ],
+          [
+            "exercise.",
+            1.881,
+            2.833
+          ]
+        ],
+        "dur": 2.87,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "918a7808036b"
       },
       {
         "at": 60.6,
         "text": "That glass is doing more than quenching thirst.",
         "voice": "q0PCqBlLEWqtUZJ2DYn7",
-        "file": "water-jerry-19.mp3"
+        "file": "water-jerry-19.mp3",
+        "words": [
+          [
+            "That",
+            0.0,
+            0.232
+          ],
+          [
+            "glass",
+            0.29,
+            0.58
+          ],
+          [
+            "is",
+            0.627,
+            0.708
+          ],
+          [
+            "doing",
+            0.766,
+            1.033
+          ],
+          [
+            "more",
+            1.115,
+            1.312
+          ],
+          [
+            "than",
+            1.347,
+            1.474
+          ],
+          [
+            "quenching",
+            1.556,
+            1.985
+          ],
+          [
+            "thirst.",
+            2.078,
+            2.879
+          ]
+        ],
+        "dur": 2.93,
+        "voice_name": "q0PCqBlLEWqtUZJ2DYn7",
+        "model": "eleven_multilingual_v2",
+        "licence": "commercial:starter",
+        "hash": "608fd7647bef"
       }
     ]
   }
