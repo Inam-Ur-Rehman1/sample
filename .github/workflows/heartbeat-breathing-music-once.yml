@@ -1,0 +1,48 @@
+name: Heartbeat and Breathing instrumental
+on:
+  push:
+    branches: [codex/stories-heartbeat-breathing]
+    paths: [.github/workflows/heartbeat-breathing-music-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: heartbeat-breathing-music-once
+  cancel-in-progress: false
+jobs:
+  instrumental:
+    if: github.run_attempt == 1 && github.ref_name == 'codex/stories-heartbeat-breathing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/stories-heartbeat-breathing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mutagen numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Generate one score on the existing paid plan
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: heartbeat-breathing
+          MS: "64000"
+          PROMPT: "64-second original light science documentary underscore. Sparse felt keys, airy low pads and soft percussive textures with NO pronounced rhythmic beat, since the subject is heartbeat spacing. Quiet opening, gently contrasting middle, soft resolved ending. No vocals or named musical references. Instrumental only, leave space for speech."
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('music-output/original.mp3') != ''
+        with:
+          name: heartbeat-breathing-music-${{ github.run_id }}
+          path: |
+            music-output/original.mp3
+            public/audio/score-heartbeat-breathing.mp3
+            public/audio/race-tracks.json
+      - name: Commit only the licensed score and record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/race-tracks.json
+          git add -f public/audio/score-heartbeat-breathing.mp3
+          git commit -m "Add licensed score for heartbeat-breathing"
+          git pull --rebase origin codex/stories-heartbeat-breathing
+          git push origin HEAD:codex/stories-heartbeat-breathing
