@@ -1,0 +1,86 @@
+{
+  "id": "digestion",
+  "episode_id": "E03_DIGESTION",
+  "pillar": "BODY_HYDRATION",
+  "hook": "Follow one bite.",
+  "fps": 60,
+  "metadata": {
+    "title": "How Your Body Breaks Down a Meal",
+    "description": "Follow a bite of food from chewing to nutrient absorption. Stylized 3D illustration. Source: NIH NIDDK https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works #digestion #bodyscience",
+    "tags": [
+      "digestion",
+      "small intestine",
+      "body science"
+    ],
+    "pinned_comment": "Which part of digestion surprised you?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.25,
+        "text": "Take one bite. Before it even reaches your stomach, your body is already breaking it down.",
+        "caption": "Take one bite. Before it even reaches your stomach, your body is already breaking it down.",
+        "file": "digestion-00.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 7.25,
+        "text": "Chewing breaks food into smaller pieces. Saliva moistens it and starts breaking down starch.",
+        "caption": "Chewing breaks food into smaller pieces. Saliva moistens it and starts breaking down starch.",
+        "file": "digestion-01.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 14.25,
+        "text": "After you swallow, waves of muscle push food down the esophagus.",
+        "caption": "After you swallow, waves of muscle push food down the esophagus.",
+        "file": "digestion-02.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 21.25,
+        "text": "Your stomach churns the food and mixes it with acid and enzymes.",
+        "caption": "Your stomach churns the food and mixes it with acid and enzymes.",
+        "file": "digestion-03.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 30.25,
+        "text": "In your small intestine, enzymes from the pancreas help break the meal down further. Bile helps with fats.",
+        "caption": "In your small intestine, enzymes from the pancreas help break the meal down further. Bile helps with fats.",
+        "file": "digestion-04.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 40.25,
+        "text": "Most nutrients are absorbed through the wall of the small intestine. From there, your body can put them to use.",
+        "caption": "Most nutrients are absorbed through the wall of the small intestine. From there, your body can put them to use.",
+        "file": "digestion-05.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 50.25,
+        "text": "Farther along, the large intestine absorbs more water from what's left.",
+        "caption": "Farther along, the large intestine absorbs more water from what's left.",
+        "file": "digestion-06.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 58.25,
+        "text": "Digestion starts in your mouth. Most nutrient absorption happens in your small intestine.",
+        "caption": "Digestion starts in your mouth. Most nutrient absorption happens in your small intestine.",
+        "file": "digestion-07.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      }
+    ]
+  }
+}
