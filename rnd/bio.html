@@ -1,32 +1,193 @@
-<style>body{margin:0;background:radial-gradient(ellipse at 45% 48%,#174768,#041327 65%,#010711);height:100vh}</style>
-<script type=module>
-import * as T from '../node_modules/three/build/three.module.js'
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,9/16,.01,30),r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
-r.setSize(540,960);document.body.append(r.domElement)
-function group(p,x=0,y=0,z=0){let g=new T.Group();p.add(g);g.position.set(x,y,z);return g}
-const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 N,V;void main(){vec4 p=modelViewMatrix*vec4(position,1.);V=-p.xyz;N=normalMatrix*normal;gl_Position=projectionMatrix*p;}`,fragmentShader:`varying vec3 N,V;void main(){vec3 n=normalize(N),v=normalize(V),a=reflect(-v,n);float f=pow(1.-max(dot(n,v),0.),2.);float s=pow(max(0.,dot(a,normalize(vec3(-1.,1.,.12)))),18.)+pow(max(0.,dot(a,normalize(vec3(1.,.3,-.2)))),32.);gl_FragColor=vec4(vec3(.15,.48,.8)+vec3(.8,.61,.35)*s+vec3(.62,.65,.54)*f,.17+.86*f+.68*s);}`})
-function mesh(p,geo,m,x,y,z){let o=new T.Mesh(geo,m);p.add(o);o.position.set(x,y,z);return o}
-function shell(p,rows){let g=new T.LatheGeometry(rows.map(([y,w])=>new T.Vector2(w,y)),64),a=g.attributes.position;for(let i=0;i<a.count;i++){let [y,w,d,z=0]=rows[i%rows.length];a.setZ(i,a.getZ(i)*d/w+z)}g.computeVertexNormals();return mesh(p,g,glass,0,0,0)}
-function ball(p,m,x,y,z,w,h,d){let o=mesh(p,new T.SphereGeometry(1,28,20),m,x,y,z);o.scale.set(w,h,d);return o}
-function tube(p,m,pts,b){mesh(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),16,b,7),m,0,0,0)}
-const mat=(color,emissive)=>new T.MeshPhongMaterial({color,emissive,shininess:24})
-const blue=mat(0x19cdff,0x00588f),rose=mat(0xff798a,0xa32039),white=new T.MeshBasicMaterial({color:0xffdfbb}),ice=new T.MeshBasicMaterial({color:0x91faff})
-let key=new T.DirectionalLight(0xfffaff,2);key.position.set(-3,4,3);scene.add(key,new T.HemisphereLight(0xaaffff,0x503065,1))
-let chest=group(scene),head=group(chest,0,1.08),lungs=group(chest,0,.25)
-shell(chest,[[-1,.51,.36],[-.45,.58,.38],[0,.71,.42],[.36,.78,.46],[.59,.81,.4],[.7,.76,.33],[.76,.58,.28],[.85,.34,.23],[.94,.21,.21],[1.24,.2,.21]])
-shell(head,[[-.06,.02,.02,.23],[-.04,.14,.15,.19],[.06,.23,.27,.1],[.26,.32,.36,.02],[.44,.35,.4],[.59,.34,.39],[.71,.3,.35],[.8,.21,.25],[.85,.1,.12],[.86,.001,.001]])
-tube(chest,rose,[[0,1.39,0],[0,.77,.04],[0,.39,.08]],.038)
-for(let s of [-1,1]){
- ball(chest,glass,s*.87,-.11,0,.235,.85,.255).rotation.z=s*.18
- let b=group(head,s*.129,.58,-.02)
- ball(b,blue,0,0,0,.14,.184,.31)
- for(let i=-3;i<=3;i++){let pts=[];for(let j=0;j<=22;j++){let a=j*.184-1.11,u=i*.19+.079*Math.sin(1.1*j+i),k=Math.sqrt(1-u*u);pts.push([.15*u,.2*k*Math.sin(a),.323*k*Math.cos(a)])}tube(b,blue,pts,.031);tube(b,ice,pts.map(([x,y,z])=>[x,y*1.12,z*1.086]),.004)}
- let lung=group(lungs,s*.311,0,0);lung.rotation.z=-s*.18
- let l=ball(lung,rose,0,0,0,.224,.39,.245),a=l.geometry.attributes.position
- for(let i=0;i<a.count;i++){let y=a.getY(i);a.setX(i,a.getX(i)*(1-.29*y));if(y<-.65)a.setY(i,-.65+(y+.65)*.48)}l.geometry.computeVertexNormals()
- tube(lungs,white,[[0,.18,.08],[s*.19,.01,.24],[s*.32,-.12,.25],[s*.39,-.24,.2]],.015)
- for(let i=0;i<6;i++){let x=.22+i*.022,y=.01-i*.035,d=i%2?1:-1;tube(lungs,white,[[s*x,y,.25],[s*(x+.065),y+d*.066,.26],[s*(x+.082),y+d*.105,.255]],.006)}
-}
-window.draw=t=>{let h=Math.sin(2*Math.PI*t/4),a=.64*Math.cos(t*.88)-.15;head.rotation.y=-.22*h;head.rotation.x=.09*Math.cos(t*1.57);lungs.scale.set(1+.07*h,1+.11*h,1+.06*h);chest.scale.y=1+.025*h;key.position.x=-3+2*h;let d=4.72-.68*Math.cos(t*1.57);cam.position.set(d*Math.sin(a),.86,d*Math.cos(a));cam.lookAt(0,.82+.14*Math.cos(t*1.57),0);r.render(scene,cam)}
-draw(0)
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(
+      ellipse at 45% 48%,
+      #174768,
+      #041327 65%,
+      #010711
+    );
+    height: 100vh;
+  }
+</style>
+<script type="module">
+  import * as T from "../node_modules/three/build/three.module.js";
+  const scene = new T.Scene(),
+    cam = new T.PerspectiveCamera(36, 9 / 16, 0.01, 30),
+    r = new T.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      preserveDrawingBuffer: true,
+    });
+  r.setSize(540, 960);
+  document.body.append(r.domElement);
+  function group(p, x = 0, y = 0, z = 0) {
+    let g = new T.Group();
+    p.add(g);
+    g.position.set(x, y, z);
+    return g;
+  }
+  const glass = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    vertexShader: `varying vec3 N,V;void main(){vec4 p=modelViewMatrix*vec4(position,1.);V=-p.xyz;N=normalMatrix*normal;gl_Position=projectionMatrix*p;}`,
+    fragmentShader: `varying vec3 N,V;void main(){vec3 n=normalize(N),v=normalize(V),a=reflect(-v,n);float f=pow(1.-max(dot(n,v),0.),2.);float s=pow(max(0.,dot(a,normalize(vec3(-1.,1.,.12)))),18.)+pow(max(0.,dot(a,normalize(vec3(1.,.3,-.2)))),32.);gl_FragColor=vec4(vec3(.15,.48,.8)+vec3(.8,.61,.35)*s+vec3(.62,.65,.54)*f,.17+.86*f+.68*s);}`,
+  });
+  function mesh(p, geo, m, x, y, z) {
+    let o = new T.Mesh(geo, m);
+    p.add(o);
+    o.position.set(x, y, z);
+    return o;
+  }
+  function shell(p, rows) {
+    let g = new T.LatheGeometry(
+        rows.map(([y, w]) => new T.Vector2(w, y)),
+        64,
+      ),
+      a = g.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      let [y, w, d, z = 0] = rows[i % rows.length];
+      a.setZ(i, (a.getZ(i) * d) / w + z);
+    }
+    g.computeVertexNormals();
+    return mesh(p, g, glass, 0, 0, 0);
+  }
+  function ball(p, m, x, y, z, w, h, d) {
+    let o = mesh(p, new T.SphereGeometry(1, 28, 20), m, x, y, z);
+    o.scale.set(w, h, d);
+    return o;
+  }
+  function tube(p, m, pts, b) {
+    mesh(
+      p,
+      new T.TubeGeometry(
+        new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))),
+        16,
+        b,
+        7,
+      ),
+      m,
+      0,
+      0,
+      0,
+    );
+  }
+  const mat = (color, emissive) =>
+    new T.MeshPhongMaterial({ color, emissive, shininess: 24 });
+  const blue = mat(0x19cdff, 0x00588f),
+    rose = mat(0xff798a, 0xa32039),
+    white = new T.MeshBasicMaterial({ color: 0xffdfbb }),
+    ice = new T.MeshBasicMaterial({ color: 0x91faff });
+  let key = new T.DirectionalLight(0xfffaff, 2);
+  key.position.set(-3, 4, 3);
+  scene.add(key, new T.HemisphereLight(0xaaffff, 0x503065, 1));
+  let chest = group(scene),
+    head = group(chest, 0, 1.08),
+    lungs = group(chest, 0, 0.25);
+  shell(chest, [
+    [-1, 0.51, 0.36],
+    [-0.45, 0.58, 0.38],
+    [0, 0.71, 0.42],
+    [0.36, 0.78, 0.46],
+    [0.59, 0.81, 0.4],
+    [0.7, 0.76, 0.33],
+    [0.76, 0.58, 0.28],
+    [0.85, 0.34, 0.23],
+    [0.94, 0.21, 0.21],
+    [1.24, 0.2, 0.21],
+  ]);
+  shell(head, [
+    [-0.06, 0.02, 0.02, 0.23],
+    [-0.04, 0.14, 0.15, 0.19],
+    [0.06, 0.23, 0.27, 0.1],
+    [0.26, 0.32, 0.36, 0.02],
+    [0.44, 0.35, 0.4],
+    [0.59, 0.34, 0.39],
+    [0.71, 0.3, 0.35],
+    [0.8, 0.21, 0.25],
+    [0.85, 0.1, 0.12],
+    [0.86, 0.001, 0.001],
+  ]);
+  tube(
+    chest,
+    rose,
+    [
+      [0, 1.39, 0],
+      [0, 0.77, 0.04],
+      [0, 0.39, 0.08],
+    ],
+    0.038,
+  );
+  for (let s of [-1, 1]) {
+    ball(chest, glass, s * 0.87, -0.11, 0, 0.235, 0.85, 0.255).rotation.z =
+      s * 0.18;
+    let b = group(head, s * 0.129, 0.58, -0.02);
+    ball(b, blue, 0, 0, 0, 0.14, 0.184, 0.31);
+    for (let i = -3; i <= 3; i++) {
+      let pts = [];
+      for (let j = 0; j <= 22; j++) {
+        let a = j * 0.184 - 1.11,
+          u = i * 0.19 + 0.079 * Math.sin(1.1 * j + i),
+          k = Math.sqrt(1 - u * u);
+        pts.push([0.15 * u, 0.2 * k * Math.sin(a), 0.323 * k * Math.cos(a)]);
+      }
+      tube(b, blue, pts, 0.031);
+      tube(
+        b,
+        ice,
+        pts.map(([x, y, z]) => [x, y * 1.12, z * 1.086]),
+        0.004,
+      );
+    }
+    let lung = group(lungs, s * 0.311, 0, 0);
+    lung.rotation.z = -s * 0.18;
+    let l = ball(lung, rose, 0, 0, 0, 0.224, 0.39, 0.245),
+      a = l.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      let y = a.getY(i);
+      a.setX(i, a.getX(i) * (1 - 0.29 * y));
+      if (y < -0.65) a.setY(i, -0.65 + (y + 0.65) * 0.48);
+    }
+    l.geometry.computeVertexNormals();
+    tube(
+      lungs,
+      white,
+      [
+        [0, 0.18, 0.08],
+        [s * 0.19, 0.01, 0.24],
+        [s * 0.32, -0.12, 0.25],
+        [s * 0.39, -0.24, 0.2],
+      ],
+      0.015,
+    );
+    for (let i = 0; i < 6; i++) {
+      let x = 0.201 + i * 0.022,
+        y = 0.01 - i * 0.035,
+        d = i % 2 ? 1 : -1;
+      tube(
+        lungs,
+        white,
+        [
+          [s * x, y, 0.25],
+          [s * (x + 0.045), y + d * 0.046, 0.246],
+          [s * (x + 0.068), y + d * 0.083, 0.198],
+        ],
+        0.006,
+      );
+    }
+  }
+  window.draw = (t) => {
+    let h = Math.sin((2 * Math.PI * t) / 4),
+      a = 0.41 * Math.cos(t * 1.57) - 0.02;
+    head.rotation.y = -0.22 * h;
+    head.rotation.x = 0.09 * Math.cos(t * 1.57);
+    lungs.scale.set(1 + 0.07 * h, 1 + 0.11 * h, 1 + 0.06 * h);
+    chest.scale.y = 1 + 0.025 * h;
+    key.position.x = -3 + 2 * h;
+    let d = 4.72 - 0.68 * Math.cos(t * 1.57);
+    cam.position.set(d * Math.sin(a), 0.86, d * Math.cos(a));
+    cam.lookAt(0, 0.82 + 0.14 * Math.cos(t * 1.57), 0);
+    r.render(scene, cam);
+  };
+  draw(0);
 </script>
