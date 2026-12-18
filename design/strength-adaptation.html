@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Sample E04 • Strength adaptation</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+const body=new T.Group(),head=new T.Group(),arm=new T.Group();figure.add(body);body.add(head,arm);head.position.set(0,1.52,.09);arm.position.set(.41,1.11,.02);
+ell(glass,head,0,0,0,.35,.45,.31);ell(glass,body,0,1.14,0,.14,.22,.15);ell(glass,body,0,.79,0,.55,.47,.27);
+beam(body,[-.39,1,0],[-.54,.56,.12],.12,glass);beam(body,[-.54,.56,.12],[-.32,.46,.47],.09,glass);
+beam(arm,[0,0,0],[.18,-.42,.08],.12,glass);beam(arm,[.18,-.42,.08],[.19,-.51,.42],.09,glass);
+ell(glass,arm,.18,-.51,.47,.11,.08,.15);
+const lift=new T.Group();arm.add(lift);lift.position.set(.19,-.55,.46);
+const metal=new T.MeshStandardMaterial({color:0x4a848d,metalness:.48,roughness:.38});
+const bumper=new T.MeshStandardMaterial({color:0x182d39,roughness:.6});
+const gauge=new T.MeshStandardMaterial({color:0xb4ebee,emissive:0x12a9bd,emissiveIntensity:.38});
+const cylinder=(p,x,r,h,m)=>{const g=new T.Mesh(new T.CylinderGeometry(r,r,h,20),m);g.rotation.z=Math.PI/2;g.position.x=x;p.add(g);return g};
+cylinder(lift,0,.024,.39,metal);
+for(const x of [-.17,.17]){cylinder(lift,x,.093,.069,bumper);cylinder(lift,x+Math.sign(x)*.037,.071,.014,gauge);}
+const scope=new T.Group();body.add(scope);scope.position.set(.245,.88,.30);
+const action=new T.MeshStandardMaterial({color:0x15cce9,emissive:0x00bad3,emissiveIntensity:.63,roughness:.45});
+const atlas=[];const rays=[];const impulses=[];
+const warm=new T.MeshStandardMaterial({color:0xffc274,emissive:0xff9a38,emissiveIntensity:.78});
+for(let i=0;i<5;i++){
+ const x=(i-2)*.095,y=.10+.032*Math.cos(i),z=.03+.035*Math.sin(i);const m=ell(action.clone(),scope,x,y,z,.036,.25,.035);
+ m.rotation.z=.24*(i-2);atlas.push(m);
+ const curve=new T.CatmullRomCurve3([V(-.32,.41,.03),V(-.18,.29,.08),V(x,.26,.09),V(x,y,.09)]);
+ const path=new T.Mesh(new T.TubeGeometry(curve,24,.006,8,false),gauge.clone());scope.add(path);rays.push([path,curve]);
+ impulses.push(ell(warm,scope,0,0,0,.014,.014,.014));
+}
+const muscle=ell(action,arm,.107,-.235,.070,.073,.18,.063);muscle.rotation.z=.33;
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,7,14,21,30,40,50,58,64];
+const cu=await fetch('strength-adaptation-cues.json').then(r=>r.ok?r.json():[]);
+const titles=['SAME WEIGHT','MORE THAN SIZE','MOTOR UNITS','A DIFFERENT SIGNAL','WHAT ONE STUDY SAW','MUSCLES ADAPT TOO','WATCH THE MOVEMENT','TWO WAYS TO GET STRONGER'];
+const labels=['WHY CAN IT FEEL EASIER LATER?','STRENGTH ALSO DEPENDS ON MUSCLE ACTIVATION','ONE NERVE CELL / A GROUP OF MUSCLE FIBERS','PRACTICE CAN CHANGE MUSCLE ACTIVATION','ANKLE TRAINING STUDY / NOT A BICEP EXPERIMENT','RESISTANCE TRAINING CAN INCREASE MUSCLE SIZE','THE MIRROR DOES NOT SHOW THE WHOLE PICTURE','NEURAL ADAPTATION AND MUSCLE GROWTH'];
+const tags=['ONE LIFT','NERVES + MUSCLE','SIGNALS REACH MUSCLE FIBERS','ILLUSTRATION OF ACTIVATION','MOTOR UNIT SIGNALS CHANGED','MUSCLE SIZE','SAME WEIGHT / MORE CONTROL','USE IT BETTER + BUILD MORE'];
+const gold='#ffc574',cyan='#30e7fa',white='#edfbff',dim='#a2c9cf';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,618);}
+window.draw=(t)=>{
+ const i=Math.max(0,Math.min(7,cuts.findIndex(x=>x>t)-1)), loc=t-cuts[i];
+ const close=[2,3,4,5].includes(i), compare=i===6||i===7;
+ const rep=.5-.5*Math.cos(2*Math.PI*loc/(i===0?3.8:3.3));
+ const jitter=i===0?.045*Math.sin(loc*21)*rep:0;
+ body.rotation.y=.12+.1*Math.sin(t*.59);body.position.y=.03;head.rotation.x=.02+.06*rep;
+ arm.rotation.x=close?-.29:-.22-(.67*rep)+jitter;
+ lift.visible=!close;scope.visible=close;muscle.visible=!close;
+ cam.position.set(close?.46:.16+.07*Math.sin(t*.46),close?1.08:1.29,close?2.88:4.55);cam.lookAt(close?.12:.05,close?.99:1.25,0);
+ for(let n=0;n<5;n++){
+  const [path,curve]=rays[n],p=(loc*(i>=3?.94:.70)-.23*n+99)%1;
+  path.visible=i!==5;impulses[n].visible=i!==5&&(i!==2||n<3);
+  impulses[n].position.copy(curve.getPointAt(p));atlas[n].material.emissiveIntensity=i===5?.19:p>.66?.87:.36;
+  const k=i===5?1+.48*Math.min(1,loc/6):1;
+  atlas[n].scale.x=.036*k;atlas[n].scale.z=.035*k;
+ }
+ renderer.render(scene,cam);
+ const bg=ctx.createRadialGradient(351,590,42,360,620,840);bg.addColorStop(0,'#176071');bg.addColorStop(.59,'#082633');bg.addColorStop(1,'#021318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(let n=0;n<45;n++){const x=(n*113.37+2.9*t*(n%3+1))%W,y=(n*53.6-4.9*t+H)%H;ctx.fillStyle=n%4===0?'#a6ecf555':'#8ac3d22b';ctx.fillRect(x,y,n%3+1,n%3+1);}
+ if(close){ctx.strokeStyle='#5adff64f';ctx.lineWidth=2;ctx.beginPath();ctx.arc(374,656,199,0,Math.PI*2);ctx.stroke();}
+ ctx.drawImage(renderer.domElement,0,0,W,H);
+ line(360,89,'BODY  /  MOVEMENT',20,cyan,'system-ui');line(360,154,titles[i],titles[i].length>21?43:52);line(360,211,labels[i],17,dim,'system-ui');
+ pill(ctx,98,922,524,64,20);ctx.fillStyle='#102f3edd';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#75bcc64a';ctx.stroke();line(360,955,tags[i],25,cyan);
+ if(close||compare)line(360,1013,'ILLUSTRATION  /  NOT A MEASUREMENT',16,dim,'system-ui');
+ const c=cu.find(a=>t>=a.at&&t<a.at+a.dur+.12);
+ if(c){const w=c.words||[],active=w.findIndex(j=>t-c.at>=j[1]&&t-c.at<=j[2]+.08),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
+ for(let k=0;k<8;k++){ctx.fillStyle=k<=i?cyan:'#1c4a53';ctx.fillRect(57+k*77,1207,68,4);}
+ return out.toDataURL('image/jpeg',.88).split(',')[1];
+};
+</script>
