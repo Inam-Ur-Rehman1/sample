@@ -2,9 +2,6 @@ name: Segment one voice test
 
 # Generate only changed, explicitly requested Stories dialogue on a working branch.
 on:
-  push:
-    branches: ["codex/design-frosted-bio-mannequin"]
-    paths: ["rnd/doctor.py"]
   workflow_dispatch:
 
 permissions:

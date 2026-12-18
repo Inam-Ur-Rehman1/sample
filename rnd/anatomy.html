@@ -1,0 +1,260 @@
+<script type="importmap">
+  { "imports": { "three": "../node_modules/three/build/three.module.js" } }
+</script>
+<meta charset="utf-8" />
+<body style="margin: 0">
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <script type="module">
+    import * as T from "../node_modules/three/build/three.module.js";
+    import { mergeGeometries } from "../node_modules/three/examples/jsm/utils/BufferGeometryUtils.js";
+    const scene = new T.Scene(),
+      camera = new T.PerspectiveCamera(32, 9 / 16, 2, 2200),
+      renderer = new T.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+    renderer.setSize(1080, 1920);
+    const ctx = out.getContext("2d"),
+      clock = { value: 0 },
+      V = T.Vector3;
+    function group(p, x, y, z) {
+      let o = new T.Group();
+      o.position.set(x, y, z);
+      p.add(o);
+      return o;
+    }
+    const body = group(scene, 0, 0, 0),
+      head = group(body, 0, 105, 0),
+      brain = group(head, 0, 88, -9),
+      chest = group(body, 0, -40, 0);
+    function shader(k, alpha = false) {
+      return new T.ShaderMaterial({
+        uniforms: { time: clock, k: { value: k } },
+        transparent: alpha,
+        depthWrite: !alpha,
+        vertexShader: `attribute float sulc; varying float ao;varying vec3 N,P,W;void main(){ao=sulc;N=normalMatrix*normal;W=position;P=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(P,1.);}`,
+        fragmentShader: `uniform float time,k;varying float ao;varying vec3 N,P,W;
+void main(){vec3 n=normalize(N),v=normalize(-P),r=reflect(-v,n);float f=1.-max(dot(n,v),0.),edge=f*f;
+float d=max(0.,dot(n,normalize(vec3(-.52,.87,.32))));
+float strip=pow(max(0.,1.-abs(r.x-.78)),16.)+pow(max(0.,1.-abs(r.x+.86)),22.);
+float key=pow(max(0.,dot(r,normalize(vec3(-.83,.55,.21)))),34.)+pow(max(0.,dot(r,normalize(vec3(.83,.44,-.28)))),25.);
+float speck=fract(sin(dot(floor(W*1.8),vec3(17.,71.,23.)))*423.1);
+vec3 c;float a=1.;
+if(k==0.){
+c=vec3(.066,.27,.62)+vec3(.88,.79,.74)*edge+vec3(.6,.74,.88)*strip*.63+vec3(1.,.92,.76)*key+vec3(.1,.3,.45)*d;
+a=.105+.87*edge+.27*strip+.32*key+.06*d+.016*speck;
+}else if(k==1.){
+float light=clamp(.74-.32*ao,.14,1.);
+float pulse=exp(-28.*abs(length(W-vec3(0.,15.,78.))*.006-mod(time*.55,1.4)));
+c=(vec3(.005,.32,.61)+vec3(.06,.42,.41)*d+vec3(.22,.98,.91)*pow(f,1.3)+vec3(.34,.57,.66)*key+vec3(.18,.5,.58)*pulse)*light;
+}else if(k==2.){
+c=vec3(1.,.12,.19)+vec3(.14,.25,.31)*d+vec3(.21,.46,.6)*f+vec3(.31)*key+.064*speck;
+a=.44+.47*edge+.12*d;
+}else if(k==3.)c=vec3(1.,.36,.29)+vec3(.24,.45,.35)*(d+.45*f+.18*sin(W.y*.09+time*4.));
+else c=vec3(.74,.19,.26)+vec3(.35,.48,.5)*(d*.65+f);
+gl_FragColor=vec4(c,a);}`,
+      });
+    }
+    const glass = shader(0, true),
+      cortex = shader(1),
+      pink = shader(2, true),
+      artery = shader(3),
+      tissue = shader(4);
+    function add(parent, g, m) {
+      let o = new T.Mesh(g, m);
+      parent.add(o);
+      o.renderOrder = m === glass ? 3 : m === pink ? 2 : 0;
+      return o;
+    }
+    function ball(p, m, x, y, z, w, h, b) {
+      let o = add(p, new T.SphereGeometry(1, 48, 32), m);
+      o.position.set(x, y, z);
+      o.scale.set(w, h, b);
+      return o;
+    }
+    function form(p, m, rows) {
+      let curve = new T.CatmullRomCurve3(
+          rows.map(([y, x, d, z = 0]) => new V(x, y, d)),
+        ),
+        offset = new T.CatmullRomCurve3(
+          rows.map(([y, x, d, z = 0]) => new V(0, y, z)),
+        );
+      let g = new T.LatheGeometry(
+          curve.getPoints(90).map((v) => new T.Vector2(v.x, v.y)),
+          96,
+        ),
+        pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let t = (i % 91) / 90;
+        pos.setZ(
+          i,
+          (pos.getZ(i) * curve.getPoint(t).z) / curve.getPoint(t).x +
+            offset.getPoint(t).z,
+        );
+      }
+      g.computeVertexNormals();
+      return add(p, g, m);
+    }
+    form(head, glass, [
+      [-23, 1, 1, 65],
+      [-20, 27, 27, 48],
+      [-5, 46, 57, 23],
+      [24, 64, 80, 5],
+      [61, 75, 94, -2],
+      [101, 81, 101, -5],
+      [130, 74, 91, -5],
+      [151, 56, 66, -4],
+      [165, 28, 36, -5],
+      [169, 0.1, 0.1, -5],
+    ]);
+    form(body, glass, [
+      [-240, 133, 77],
+      [-140, 149, 88],
+      [-70, 164, 99],
+      [0, 185, 81],
+      [25, 162, 66],
+      [37, 112, 54],
+      [59, 67, 49],
+      [78, 54, 48],
+      [142, 49, 45],
+    ]);
+    for (let s of [-1, 1]) {
+      ball(head, glass, s * 72, 34, -5, 11, 30, 17).rotation.z = -s * 0.19;
+      ball(body, glass, s * 178, -96, -3, 50, 127, 63).rotation.z = s * 0.18;
+      let buf = await (
+          await fetch(s < 0 ? "left.bin" : "right.bin")
+        ).arrayBuffer(),
+        g = new T.BufferGeometry(),
+        data = new T.InterleavedBuffer(new Float32Array(buf, 0, 40968), 4);
+      g.setAttribute("position", new T.InterleavedBufferAttribute(data, 3, 0));
+      g.setAttribute("sulc", new T.InterleavedBufferAttribute(data, 1, 3));
+      g.setIndex(new T.BufferAttribute(new Uint16Array(buf, 163872), 1));
+      g.computeVertexNormals();
+      add(brain, g, cortex);
+      ball(brain, cortex, s * 19, -41, -44, 24, 15, 29);
+    }
+    function tube(pts, r) {
+      return new T.TubeGeometry(new T.CatmullRomCurve3(pts), 10, r, 7);
+    }
+    add(
+      body,
+      tube([new V(0, 91, 4), new V(0, 50, 6), new V(0, -41, 11)], 7),
+      tissue,
+    );
+    ball(body, tissue, 0, 91, 4, 10, 14, 9);
+    for (let i = 0; i < 22; i++) {
+      let ring = add(body, new T.TorusGeometry(7.1, 1.15, 8, 32), tissue);
+      ring.position.set(0, 83 - 5.65 * i, 5 + i * 0.28);
+      ring.rotation.x = 1.57;
+    }
+    let seed = 223,
+      random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let side of [-1, 1]) {
+      let l = group(chest, 0, 0, 0);
+      l.scale.x = side;
+      let g = new T.SphereGeometry(1, 96, 80),
+        p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        let y = p.getY(i),
+          x = p.getX(i),
+          z = p.getZ(i);
+        p.setXYZ(
+          i,
+          64 -
+            14 * y +
+            x * (50 - 9 * y) +
+            (side === 1 ? 8 : 0) * Math.max(-x, 0),
+          -37 +
+            99 * y -
+            18 * x * Math.max(0, -y) +
+            15 * Math.max(0, 1 - x * x) * Math.max(0, -y),
+          z * (61 - 8 * y) - 5,
+        );
+      }
+      g.computeVertexNormals();
+      add(l, g, pink);
+      let branches = [];
+      function grow(a, b, r, n) {
+        let mid = a.clone().lerp(b, 0.52);
+        mid.z += r * 0.45;
+        mid.x += r * 0.33;
+        branches.push(tube([a, mid, b], r));
+        if (n < 1) return;
+        let dir = b.clone().sub(a),
+          len = dir.length();
+        for (let sign of [-1, 1]) {
+          let v = dir
+            .clone()
+            .applyAxisAngle(new V(0, 0, 1), sign * (0.34 + random() * 0.57));
+          v.z += len * (random() - 0.5) * 0.86;
+          let end = b.clone().add(v.multiplyScalar(0.7));
+          for (let j = 0; j < 7; j++) {
+            if (
+              ((end.x - 64 + 0.14 * (end.y + 37)) / 43) ** 2 +
+                ((end.y + 37) / 91) ** 2 +
+                ((end.z + 5) / 50) ** 2 <
+              0.98
+            )
+              break;
+            end.lerp(b, 0.26);
+          }
+          if (end.distanceTo(b) > 1) grow(b, end, r * 0.66, n - 1);
+        }
+      }
+      let hub = new V(49, -20, 8);
+      branches.push(tube([new V(0, 0, 11), new V(23, -13, 10), hub], 5.7));
+      for (let [x, y, z] of [
+        [51, 9, 1],
+        [68, 1, 18],
+        [74, -28, 23],
+        [63, -49, 22],
+        [49, -54, 1],
+        [76, -38, -11],
+        [60, 2, -16],
+      ])
+        grow(hub, new V(x, y, z), 2.35, 6);
+      add(l, mergeGeometries(branches), artery);
+    }
+    const smooth = (x) => (
+      (x = Math.min(1, Math.max(x, 0))),
+      x * x * (3 - 2 * x)
+    );
+    window.draw = (t) => {
+      clock.value = t;
+      let h = Math.sin(1.82 * t - 0.86),
+        pull = smooth((t - 0.13) / 1.85),
+        push = smooth((t - 3.26) / 2.5),
+        a = -0.69 + 0.99 * smooth(t / 3.8) - 1.15 * smooth((t - 3.55) / 5);
+      chest.scale.set(1 + 0.042 * h, 1 + 0.063 * h, 1 + 0.076 * h);
+      body.scale.y = 1 + 0.008 * h;
+      head.rotation.y = 0.108 * Math.sin(t * 1.27);
+      head.rotation.x = 0.072 * Math.sin(t * 1.75);
+      let y = 158 - 110 * pull + 99 * push,
+        dist = 585 + 408 * pull - 437 * push;
+      camera.position.set(dist * Math.sin(a), y + 34, dist * Math.cos(a));
+      camera.lookAt(0, y, 0);
+      renderer.setClearColor(0x03132a);
+      renderer.render(scene, camera);
+      ctx.drawImage(renderer.domElement, 0, 0);
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = 0.33;
+      ctx.filter = "blur(21px)";
+      ctx.drawImage(renderer.domElement, 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.globalAlpha = smooth((t - 4.6) * 3);
+      ctx.shadowBlur = 36;
+      ctx.shadowColor = "#001530";
+      ctx.fillStyle = "#beefff";
+      ctx.font = "bold 42px sans-serif";
+      ctx.fillText("B R A I N   W A T E R", 540, 1370);
+      ctx.font = "bold 154px sans-serif";
+      ctx.fillStyle = "white";
+      ctx.fillText("73%", 540, 1532);
+      ctx.restore();
+      return out.toDataURL("image/jpeg", 0.96).split(",")[1];
+    };
+  </script>
+</body>
