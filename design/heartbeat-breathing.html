@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>Sample E05 • Heartbeat and breathing</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+const body=new T.Group(),head=new T.Group(),arm=new T.Group();figure.add(body);body.add(head,arm);head.position.set(0,1.52,.09);arm.position.set(.41,1.11,.02);
+ell(glass,head,0,0,0,.35,.45,.31);ell(glass,body,0,1.14,0,.14,.22,.15);ell(glass,body,0,.79,0,.55,.47,.27);
+beam(body,[-.39,1,0],[-.54,.56,.12],.12,glass);beam(body,[-.54,.56,.12],[-.32,.46,.47],.09,glass);
+beam(arm,[0,0,0],[.18,-.42,.08],.12,glass);beam(arm,[.18,-.42,.08],[.19,-.51,.42],.09,glass);
+ell(glass,arm,.18,-.51,.47,.11,.08,.15);
+const organ=new T.Group();body.add(organ);organ.position.set(0,.89,.36);
+const lungMat=new T.MeshStandardMaterial({color:0x2696af,transparent:true,opacity:.76,depthWrite:false,emissive:0x006e89,emissiveIntensity:.42,roughness:.47});
+const glow=new T.MeshStandardMaterial({color:0x38ddea,emissive:0x00c1d9,emissiveIntensity:.6,roughness:.47});
+const goldMat=new T.MeshStandardMaterial({color:0xff9e66,emissive:0xc84636,emissiveIntensity:.8,roughness:.48});
+const lungs=[ell(lungMat,organ,-.17,.04,-.012,.143,.23,.092),ell(lungMat,organ,.17,.04,-.012,.143,.23,.092)];lungs[0].rotation.z=-.18;lungs[1].rotation.z=.16;
+const airway=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(0,.39,-.03),V(0,.20,-.02),V(-.10,.105,.009)]),32,.014,8,false),glow);organ.add(airway);
+const branch=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(0,.20,-.02),V(.072,.16,-.01),V(.13,.084,0)]),24,.012,8,false),glow);organ.add(branch);
+const outline=new T.Shape();outline.moveTo(0,-.14);outline.bezierCurveTo(-.12,-.038,-.19,.035,-.13,.115);outline.bezierCurveTo(-.083,.172,-.019,.123,0,.078);outline.bezierCurveTo(.049,.168,.15,.15,.155,.061);outline.bezierCurveTo(.159,-.017,.108,-.087,0,-.14);
+const heart=new T.Mesh(new T.ExtrudeGeometry(outline,{depth:.055,bevelEnabled:true,bevelThickness:.021,bevelSize:.018,bevelSegments:5,steps:1,curveSegments:20}),goldMat);organ.add(heart);heart.position.set(.035,-.023,.105);heart.rotation.z=.15;
+const nerveCurve=new T.CatmullRomCurve3([V(.034,.512,0),V(.043,.37,.05),V(.065,.22,.11),V(.055,.04,.18)]);
+const nerve=new T.Mesh(new T.TubeGeometry(nerveCurve,40,.009,10,false),glow);organ.add(nerve);
+const nerveDot=ell(goldMat,organ,0,0,0,.019,.019,.019);
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,7,14,21,30,40,50,58,64];
+const cu=await fetch('heartbeat-breathing-cues.json').then(r=>r.ok?r.json():[]);
+const titles=['ONE ORDINARY BREATH','BREATHE IN','BREATHE OUT','WATCH THE GAPS','YOUR HEART KEEPS TIME','A NERVE CAN NUDGE IT','THE CHANGE CAN VARY','NOT A METRONOME'];
+const labels=['THE HEART AND LUNGS ARE IN RHYTHM','BEATS OFTEN GET A LITTLE CLOSER','BEATS OFTEN GET A LITTLE FARTHER APART','ILLUSTRATION / NOT A HEART-RATE READING','ITS OWN PACEMAKER STARTS EACH BEAT','THE VAGUS NERVE CAN SLOW THE HEART','NOT EVERYONE SHOWS THE SAME CHANGE','THE TIMING CAN SHIFT WITH EACH BREATH'];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,616);}
+function ticks(y, name, marks, l, color){
+ pill(ctx,78,y,564,65,17);ctx.fillStyle='#061622e6';ctx.fill();ctx.strokeStyle='#398894aa';ctx.lineWidth=1.8;ctx.stroke();
+ line(143,y+32,name,20,color);ctx.beginPath();ctx.moveTo(219,y+33);ctx.lineTo(603,y+33);ctx.strokeStyle='#486b76';ctx.stroke();
+ for(let j=0;j<marks;j++){let x=238+j*(marks===5?85:113);ctx.beginPath();ctx.arc(x,y+33,(Math.floor(l*2)%marks===j)?8:5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+}
+window.draw=t=>{
+ const i=Math.max(0,Math.min(7,cuts.findIndex(x=>x>t)-1)),l=t-cuts[i],ticksOn=i===3||i===6;
+ const breath=i===1?.4+.6*Math.min(1,l/4):i===2?1-.68*Math.min(1,l/4):.52-.4*Math.cos(t*1.61);
+ let phase=i===1?l*1.43:i===2?l*1.05:t*1.22+.19*Math.sin(t*1.61);
+ let pulse=Math.pow(Math.max(0,Math.cos(phase*Math.PI*2)),10);
+ body.rotation.y=.08*Math.sin(t*.44);body.position.y=.04;
+ lungs.forEach((m,j)=>{m.scale.set(.143*(.87+.22*breath),.23*(.87+.23*breath),.091*(.84+.20*breath));m.position.x=(j?1:-1)*(.159+.019*breath)});
+ heart.scale.setScalar(1+.125*pulse);goldMat.emissiveIntensity=.52+.34*pulse;
+ nerve.visible=i===5;nerveDot.visible=i===5;nerveDot.position.copy(nerveCurve.getPointAt((l*.55)%1));
+ cam.position.set(.12*Math.sin(t*.49),1.11,i===4||i===5?3.55:4.47);cam.lookAt(0,i===4||i===5?1.02:1.16,0);
+ renderer.render(scene,cam);
+ const bg=ctx.createRadialGradient(355,590,40,360,628,840);bg.addColorStop(0,'#176071');bg.addColorStop(.59,'#082633');bg.addColorStop(1,'#021318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<45;j++){const x=(j*113.37+2.9*t*(j%3+1))%W,y=(j*53.6-4.9*t+H)%H;ctx.fillStyle=j%4===0?'#a6ecf555':'#8ac3d22b';ctx.fillRect(x,y,j%3+1,4);}
+ ctx.drawImage(renderer.domElement,0,0,W,H);
+ line(360,89,'BODY  /  HEART & LUNGS',20,cyan,'system-ui');line(360,154,titles[i],51);line(360,207,labels[i],17,dim,'system-ui');
+ if(ticksOn){ticks(886,'IN',5,l,cyan);ticks(958,'OUT',4,l,gold);}
+ else{pill(ctx,126,937,468,64,21);ctx.fillStyle='#061b25e0';ctx.fill();ctx.strokeStyle='#75bcc64a';ctx.lineWidth=2;ctx.stroke();line(360,970,['A SMALL CHANGE IN PACE','CLOSER TOGETHER','FARTHER APART','','NERVES ADJUST THE TIMING','ONE PART OF THE SYSTEM','','HEARTBEATS FOLLOW A PATTERN'][i],25,i===5?gold:cyan);}
+ const c=cu.find(a=>t>=a.at&&t<a.at+a.dur+.10);
+ if(c){const w=c.words||[],active=w.findIndex(j=>t-c.at>=j[1]&&t-c.at<=j[2]+.08),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
+ for(let j=0;j<8;j++){ctx.fillStyle=j<=i?cyan:'#1c4a53';ctx.fillRect(57+j*77,1207,68,4);}
+ return out.toDataURL('image/jpeg',.88).split(',')[1];
+};
+</script>
