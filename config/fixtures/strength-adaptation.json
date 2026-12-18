@@ -23,7 +23,78 @@
         "caption": "Same weight. Same person. So why might that lift feel easier after training?",
         "file": "strength-adaptation-00.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Same",
+            0.0,
+            0.28
+          ],
+          [
+            "weight.",
+            0.32,
+            0.8
+          ],
+          [
+            "Same",
+            1.28,
+            1.44
+          ],
+          [
+            "person.",
+            1.52,
+            2.24
+          ],
+          [
+            "So",
+            2.48,
+            2.64
+          ],
+          [
+            "why",
+            2.96,
+            3.12
+          ],
+          [
+            "might",
+            3.2,
+            3.44
+          ],
+          [
+            "that",
+            3.52,
+            3.68
+          ],
+          [
+            "lift",
+            3.76,
+            4.08
+          ],
+          [
+            "feel",
+            4.16,
+            4.4
+          ],
+          [
+            "easier",
+            4.56,
+            5.04
+          ],
+          [
+            "after",
+            5.16,
+            5.28
+          ],
+          [
+            "training?",
+            5.36,
+            6.16
+          ]
+        ],
+        "dur": 6.11,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "da512b0d2840"
       },
       {
         "at": 7.25,
@@ -31,7 +102,88 @@
         "caption": "Getting stronger isn't just about bigger muscles. It can also change how you use them.",
         "file": "strength-adaptation-01.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Getting",
+            0.0,
+            0.32
+          ],
+          [
+            "stronger",
+            0.4,
+            1.04
+          ],
+          [
+            "isn't",
+            1.12,
+            1.44
+          ],
+          [
+            "just",
+            1.52,
+            1.76
+          ],
+          [
+            "about",
+            1.92,
+            2.08
+          ],
+          [
+            "bigger",
+            2.16,
+            2.4
+          ],
+          [
+            "muscles.",
+            2.48,
+            3.36
+          ],
+          [
+            "It",
+            3.44,
+            3.52
+          ],
+          [
+            "can",
+            3.64,
+            3.76
+          ],
+          [
+            "also",
+            3.96,
+            4.16
+          ],
+          [
+            "change",
+            4.24,
+            4.56
+          ],
+          [
+            "how",
+            4.68,
+            4.8
+          ],
+          [
+            "you",
+            4.88,
+            5.04
+          ],
+          [
+            "use",
+            5.12,
+            5.36
+          ],
+          [
+            "them.",
+            5.44,
+            5.92
+          ]
+        ],
+        "dur": 5.88,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "3701eb460797"
       },
       {
         "at": 14.25,
@@ -39,7 +191,93 @@
         "caption": "Your nervous system sends signals to groups of muscle fibers. Those groups are called motor units.",
         "file": "strength-adaptation-02.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.24
+          ],
+          [
+            "nervous",
+            0.28,
+            0.56
+          ],
+          [
+            "system",
+            0.64,
+            1.04
+          ],
+          [
+            "sends",
+            1.12,
+            1.44
+          ],
+          [
+            "signals",
+            1.52,
+            1.92
+          ],
+          [
+            "to",
+            2.0,
+            2.08
+          ],
+          [
+            "groups",
+            2.16,
+            2.48
+          ],
+          [
+            "of",
+            2.52,
+            2.56
+          ],
+          [
+            "muscle",
+            2.72,
+            2.96
+          ],
+          [
+            "fibers.",
+            3.12,
+            3.84
+          ],
+          [
+            "Those",
+            4.08,
+            4.24
+          ],
+          [
+            "groups",
+            4.32,
+            4.72
+          ],
+          [
+            "are",
+            4.8,
+            4.88
+          ],
+          [
+            "called",
+            4.96,
+            5.2
+          ],
+          [
+            "motor",
+            5.44,
+            5.76
+          ],
+          [
+            "units.",
+            5.84,
+            6.64
+          ]
+        ],
+        "dur": 6.61,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "2b6d6efb2418"
       },
       {
         "at": 21.25,
@@ -47,7 +285,98 @@
         "caption": "With practice, the signals that activate your muscles can change. That can help you produce more force.",
         "file": "strength-adaptation-03.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "With",
+            0.0,
+            0.24
+          ],
+          [
+            "practice,",
+            0.56,
+            1.04
+          ],
+          [
+            "the",
+            1.12,
+            1.2
+          ],
+          [
+            "signals",
+            1.44,
+            1.68
+          ],
+          [
+            "that",
+            1.76,
+            1.84
+          ],
+          [
+            "activate",
+            2.08,
+            2.32
+          ],
+          [
+            "your",
+            2.4,
+            2.48
+          ],
+          [
+            "muscles",
+            2.56,
+            2.96
+          ],
+          [
+            "can",
+            3.04,
+            3.2
+          ],
+          [
+            "change.",
+            3.28,
+            4.0
+          ],
+          [
+            "That",
+            4.24,
+            4.4
+          ],
+          [
+            "can",
+            4.48,
+            4.56
+          ],
+          [
+            "help",
+            4.64,
+            4.8
+          ],
+          [
+            "you",
+            4.88,
+            4.96
+          ],
+          [
+            "produce",
+            5.16,
+            5.36
+          ],
+          [
+            "more",
+            5.44,
+            5.68
+          ],
+          [
+            "force.",
+            5.92,
+            6.48
+          ]
+        ],
+        "dur": 6.43,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "81a0382efd08"
       },
       {
         "at": 30.25,
@@ -55,7 +384,93 @@
         "caption": "In one study, researchers saw changes in those signals after people trained a specific ankle movement.",
         "file": "strength-adaptation-04.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "In",
+            0.0,
+            0.16
+          ],
+          [
+            "one",
+            0.24,
+            0.4
+          ],
+          [
+            "study,",
+            0.48,
+            1.04
+          ],
+          [
+            "researchers",
+            1.12,
+            1.68
+          ],
+          [
+            "saw",
+            1.76,
+            2.0
+          ],
+          [
+            "changes",
+            2.08,
+            2.48
+          ],
+          [
+            "in",
+            2.56,
+            2.64
+          ],
+          [
+            "those",
+            2.76,
+            2.88
+          ],
+          [
+            "signals",
+            3.16,
+            3.44
+          ],
+          [
+            "after",
+            3.6,
+            3.76
+          ],
+          [
+            "people",
+            3.84,
+            4.16
+          ],
+          [
+            "trained",
+            4.36,
+            4.56
+          ],
+          [
+            "a",
+            4.64,
+            4.72
+          ],
+          [
+            "specific",
+            5.04,
+            5.36
+          ],
+          [
+            "ankle",
+            5.44,
+            5.76
+          ],
+          [
+            "movement.",
+            5.84,
+            6.64
+          ]
+        ],
+        "dur": 6.61,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "a2f3b6a2b93d"
       },
       {
         "at": 40.25,
@@ -63,7 +478,98 @@
         "caption": "Muscle tissue can change too. Over time, resistance training can increase muscle size as well as strength.",
         "file": "strength-adaptation-05.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Muscle",
+            0.0,
+            0.32
+          ],
+          [
+            "tissue",
+            0.4,
+            0.72
+          ],
+          [
+            "can",
+            0.8,
+            0.88
+          ],
+          [
+            "change",
+            0.96,
+            1.28
+          ],
+          [
+            "too.",
+            1.36,
+            1.76
+          ],
+          [
+            "Over",
+            2.24,
+            2.48
+          ],
+          [
+            "time,",
+            2.68,
+            3.04
+          ],
+          [
+            "resistance",
+            3.16,
+            3.68
+          ],
+          [
+            "training",
+            3.76,
+            4.08
+          ],
+          [
+            "can",
+            4.16,
+            4.24
+          ],
+          [
+            "increase",
+            4.48,
+            4.72
+          ],
+          [
+            "muscle",
+            4.8,
+            5.12
+          ],
+          [
+            "size",
+            5.2,
+            5.6
+          ],
+          [
+            "as",
+            5.68,
+            5.92
+          ],
+          [
+            "well",
+            6.0,
+            6.08
+          ],
+          [
+            "as",
+            6.16,
+            6.24
+          ],
+          [
+            "strength.",
+            6.32,
+            7.04
+          ]
+        ],
+        "dur": 7.0,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "62b622cb9080"
       },
       {
         "at": 50.25,
@@ -71,7 +577,113 @@
         "caption": "So don't judge progress by the mirror alone. The same weight moving with more control can tell you something, too.",
         "file": "strength-adaptation-06.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "So",
+            0.0,
+            0.24
+          ],
+          [
+            "don't",
+            0.48,
+            0.72
+          ],
+          [
+            "judge",
+            0.8,
+            0.96
+          ],
+          [
+            "progress",
+            1.12,
+            1.6
+          ],
+          [
+            "by",
+            1.68,
+            1.76
+          ],
+          [
+            "the",
+            1.84,
+            1.92
+          ],
+          [
+            "mirror",
+            2.0,
+            2.24
+          ],
+          [
+            "alone.",
+            2.32,
+            3.04
+          ],
+          [
+            "The",
+            3.28,
+            3.36
+          ],
+          [
+            "same",
+            3.44,
+            3.68
+          ],
+          [
+            "weight",
+            3.84,
+            4.0
+          ],
+          [
+            "moving",
+            4.08,
+            4.4
+          ],
+          [
+            "with",
+            4.48,
+            4.56
+          ],
+          [
+            "more",
+            4.64,
+            4.8
+          ],
+          [
+            "control",
+            4.88,
+            5.44
+          ],
+          [
+            "can",
+            5.6,
+            5.76
+          ],
+          [
+            "tell",
+            5.84,
+            5.92
+          ],
+          [
+            "you",
+            6.0,
+            6.08
+          ],
+          [
+            "something,",
+            6.28,
+            6.587
+          ],
+          [
+            "too.",
+            6.693,
+            7.12
+          ]
+        ],
+        "dur": 7.08,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "f23620d8a0f8"
       },
       {
         "at": 58.25,
@@ -79,7 +691,83 @@
         "caption": "Getting stronger can mean both using the muscle better and building more of it.",
         "file": "strength-adaptation-07.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Getting",
+            0.0,
+            0.32
+          ],
+          [
+            "stronger",
+            0.4,
+            0.88
+          ],
+          [
+            "can",
+            0.96,
+            1.12
+          ],
+          [
+            "mean",
+            1.24,
+            1.36
+          ],
+          [
+            "both",
+            1.44,
+            1.68
+          ],
+          [
+            "using",
+            1.76,
+            2.08
+          ],
+          [
+            "the",
+            2.16,
+            2.2
+          ],
+          [
+            "muscle",
+            2.24,
+            2.56
+          ],
+          [
+            "better",
+            2.64,
+            3.04
+          ],
+          [
+            "and",
+            3.36,
+            3.68
+          ],
+          [
+            "building",
+            3.84,
+            4.24
+          ],
+          [
+            "more",
+            4.32,
+            4.48
+          ],
+          [
+            "of",
+            4.56,
+            4.64
+          ],
+          [
+            "it.",
+            4.76,
+            5.12
+          ]
+        ],
+        "dur": 5.07,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "c0f9bc92d5e2"
       }
     ]
   }
