@@ -1,0 +1,204 @@
+<meta charset="utf-8" />
+<body style="margin: 0; background: #001020">
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <script type="module">
+    import * as T from "../node_modules/three/build/three.module.js";
+    const scene = new T.Scene(),
+      cam = new T.OrthographicCamera(-470, 470, 836, -836, 1, 4000);
+    const r = new T.WebGLRenderer({
+      antialias: true,
+      preserveDrawingBuffer: true,
+    });
+    r.setSize(1080, 1920);
+    const map = await new T.TextureLoader().loadAsync("./atlas.png");
+    const time = { value: 0 },
+      ctx = out.getContext("2d");
+    const torso = new T.Group(),
+      head = new T.Group();
+    scene.add(torso);
+    torso.add(head);
+    head.position.y = -550;
+    // Sweep transverse elliptical sections. Project frontal art into rest-space UVs.
+    function model(parent, kind, rows, side = 1, cy = 0) {
+      let pos = [],
+        idx = [],
+        uv = [],
+        n = 96;
+      let path = new T.CatmullRomCurve3(
+        rows.map(([y, l, h]) => new T.Vector3(l, y, h)),
+      ).getPoints(120);
+      path.forEach(({ x: l, y, z: h }, i) => {
+        for (let j = 0; j <= n; j++) {
+          let u = (j * 2 * Math.PI) / n,
+            w = (h - l) / 2,
+            x = side * ((l + h) / 2 + w * Math.sin(u)),
+            z =
+              w * Math.cos(u) * [0.45, 0.92, 1.43, 0.95, 0.84][kind] +
+              [0, 0, 36, 28, 125][kind];
+          if (kind === 2)
+            z +=
+              3 *
+              Math.sin(0.13 * x + 0.8 * Math.sin(y * 0.1)) *
+              Math.sin(0.09 * y + x * 0.03);
+          pos.push(x, -y + cy, z);
+          uv.push((470 + x) / 941, 1 - y / 1672);
+          let a = i * (n + 1) + j;
+          if (i && j) idx.push(a - n - 2, a - 1, a, a - n - 2, a, a - n - 1);
+        }
+      });
+      let g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      let m = new T.ShaderMaterial({
+        side: T.DoubleSide,
+        uniforms: { map: { value: map }, t: time, k: { value: kind } },
+        vertexShader: `varying vec2 v;varying vec3 N;void main(){v=uv;N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `
+uniform sampler2D map;uniform float t,k;varying vec2 v;varying vec3 N;
+void main(){
+vec3 c=texture2D(map,clamp(v,vec2(.001),vec2(.999))).rgb;
+vec3 n=normalize(N);if(n.z<0.)n=-n;
+float spec=pow(max(0.,dot(n,normalize(vec3(.65*sin(t*1.7),.32,.78)))),50.);
+float wave=exp(-pow(abs(length((v-vec2(.5,.84))*vec2(1.,1.78))-mod(t*.52,.48))*27.,2.));
+if(k==2.)c+=vec3(.15,.61,.82)*wave*(.15+c.g*.5)+spec*.13;
+else if(k==3.)c+=vec3(.23,.09,.04)*(.5+.5*sin(t*3.+v.y*13.))*c.r;
+else c+=vec3(.51,.8,1.)*spec*.26+vec3(.1,.23,.36)*pow(1.-n.z,3.);
+gl_FragColor=vec4(c,1.);}`,
+      });
+      let o = new T.Mesh(g, m);
+      parent.add(o);
+      return o;
+    }
+    const sym = (rows) => rows.map(([y, w]) => [y, -w, w]);
+    model(
+      torso,
+      0,
+      sym([
+        [475, 140],
+        [597, 157],
+        [720, 163],
+        [778, 220],
+        [848, 355],
+        [881, 470],
+        [1000, 548],
+        [1690, 550],
+      ]),
+    );
+    model(
+      head,
+      1,
+      sym([
+        [88, 3],
+        [96, 55],
+        [133, 131],
+        [211, 193],
+        [300, 221],
+        [390, 213],
+        [460, 200],
+        [524, 182],
+        [587, 159],
+        [628, 106],
+        [667, 49],
+        [678, 2],
+      ]),
+      1,
+      550,
+    );
+    let lungs = [];
+    for (let s of [-1, 1]) {
+      model(
+        head,
+        2,
+        [
+          [130, 8, 35],
+          [143, 2, 71],
+          [195, 1, 131],
+          [262, 2, 168],
+          [316, 3, 180],
+          [351, 8, 165],
+          [376, 28, 148],
+          [395, 88, 129],
+          [397, 108, 112],
+        ],
+        s,
+        550,
+      );
+      model(
+        head,
+        4,
+        [
+          [390, 213, 219],
+          [415, 207, 230],
+          [485, 193, 215],
+          [520, 186, 191],
+        ],
+        s,
+        550,
+      ).position.z = -128;
+      let lung = model(
+        torso,
+        3,
+        [
+          [916, 92, 104],
+          [934, 65, 143],
+          [1008, 45, 223],
+          [1070, 37, 268],
+          [1170, 30, 310],
+          [1290, 25, 333],
+          [1364, 35, 337],
+          [1399, 100, 338],
+          [1442, 226, 332],
+          [1485, 296, 310],
+        ],
+        s,
+        1060,
+      );
+      lung.position.y = -1060;
+      lungs.push(lung);
+    }
+    let smooth = (x) => {
+      x = Math.min(1, Math.max(0, x));
+      return x * x * (3 - 2 * x);
+    };
+    window.draw = (t) => {
+      time.value = t;
+      let breath = Math.sin(t * 1.66 - 0.7),
+        zoom = smooth((t - 3.45) / 2.3),
+        pull = smooth(t / 1.7);
+      torso.scale.set(
+        1 + 0.009 * breath,
+        1 + 0.006 * breath,
+        1 + 0.03 * breath,
+      );
+      torso.position.y = 12 * breath;
+      for (let l of lungs)
+        l.scale.set(1 + 0.02 * breath, 1 + 0.035 * breath, 1 + 0.065 * breath);
+      head.rotation.y = 0.06 * Math.sin(t * 1.29);
+      head.rotation.x = 0.035 * Math.cos(t * 1.55);
+      let angle = 0.14 * Math.cos(t * 0.85),
+        y = -826 + 360 * (1 - pull) + 391 * zoom;
+      cam.position.set(1800 * Math.sin(angle), y, 1800 * Math.cos(angle));
+      cam.lookAt(0, y, 0);
+      cam.zoom = 1 + 0.84 * (1 - pull) + (0.92 + 0.09 * Math.sin(t)) * zoom;
+      cam.updateProjectionMatrix();
+      r.setClearColor(0x021329);
+      r.render(scene, cam);
+      ctx.drawImage(r.domElement, 0, 0);
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.shadowColor = "#001029";
+      ctx.shadowBlur = 26;
+      ctx.globalAlpha = smooth((t - 3.95) * 3);
+      ctx.font = "bold 42px sans-serif";
+      ctx.fillStyle = "#bceeff";
+      ctx.fillText("B R A I N   W A T E R", 540, 1320);
+      ctx.font = "bold 168px sans-serif";
+      ctx.fillStyle = "white";
+      ctx.fillText("73%", 540, 1495);
+      ctx.restore();
+      return out.toDataURL("image/jpeg", 0.96).split(",")[1];
+    };
+  </script>
+</body>
