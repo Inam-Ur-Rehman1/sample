@@ -1,0 +1,48 @@
+name: Sleep Focus instrumental
+on:
+  push:
+    branches: [codex/stories-sleep-focus]
+    paths: [.github/workflows/sleep-focus-music-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: sleep-focus-music-once
+  cancel-in-progress: false
+jobs:
+  instrumental:
+    if: github.run_attempt == 1 && github.ref_name == 'codex/stories-sleep-focus'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/stories-sleep-focus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mutagen numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Generate one score on the existing paid plan
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: sleep-focus
+          MS: "64000"
+          PROMPT: "64-second minimal dark-teal science-documentary underscore. 88 BPM with soft electric piano notes, low heartbeat-like pulse, muted ticking percussion. Immediate unobtrusive opening, tiny accents near 6, 13, and 20 seconds, stripped-down middle for dialogue, warm lift near 43 seconds, gentle resolved ending. No vocals, no branded or copyrighted music references. Leave space for narration."
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('music-output/original.mp3') != ''
+        with:
+          name: sleep-focus-music-${{ github.run_id }}
+          path: |
+            music-output/original.mp3
+            public/audio/score-sleep-focus.mp3
+            public/audio/race-tracks.json
+      - name: Commit only the licensed score and record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/race-tracks.json
+          git add -f public/audio/score-sleep-focus.mp3
+          git commit -m "Add licensed score for sleep-focus"
+          git pull --rebase origin codex/stories-sleep-focus
+          git push origin HEAD:codex/stories-sleep-focus
