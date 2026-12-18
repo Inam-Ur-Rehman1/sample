@@ -1,0 +1,48 @@
+name: Digestion instrumental
+on:
+  push:
+    branches: [codex/stories-digestion]
+    paths: [.github/workflows/digestion-music-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: digestion-music-once
+  cancel-in-progress: false
+jobs:
+  instrumental:
+    if: github.run_attempt == 1 && github.ref_name == 'codex/stories-digestion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/stories-digestion
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mutagen numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Generate one score on the existing paid plan
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: digestion
+          MS: "64000"
+          PROMPT: "64-second original understated science-documentary instrumental. 94 BPM, felt mallets, soft deep pulse and sparse brushed percussion. Soft curious opening and gradually moving texture to complement a meal traveling through the digestive tract. Small accents at 14, 21, 30 and 40 seconds, clear unobtrusive resolve at 64 seconds. No vocals, no branded or copyrighted music references. Leave space for narration."
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('music-output/original.mp3') != ''
+        with:
+          name: digestion-music-${{ github.run_id }}
+          path: |
+            music-output/original.mp3
+            public/audio/score-digestion.mp3
+            public/audio/race-tracks.json
+      - name: Commit only the licensed score and record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/race-tracks.json
+          git add -f public/audio/score-digestion.mp3
+          git commit -m "Add licensed score for digestion"
+          git pull --rebase origin codex/stories-digestion
+          git push origin HEAD:codex/stories-digestion
