@@ -1,0 +1,86 @@
+{
+  "id": "strength-adaptation",
+  "episode_id": "E04_STRENGTH_ADAPTATION",
+  "pillar": "MOVEMENT",
+  "hook": "Why does the same lift start to feel easier?",
+  "fps": 60,
+  "metadata": {
+    "title": "Why the Same Weight Can Feel Easier After Training",
+    "description": "Strength can change before a visible change in size. An illustrative lift explains neural adaptation and muscle growth, not a workout prescription. Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC6441907/ and https://pubmed.ncbi.nlm.nih.gov/41843416/ #strength #bodyscience",
+    "tags": [
+      "strength training",
+      "motor units",
+      "body science"
+    ],
+    "pinned_comment": "Have you noticed an everyday movement getting easier with practice?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.25,
+        "text": "Same weight. Same person. So why might that lift feel easier after training?",
+        "caption": "Same weight. Same person. So why might that lift feel easier after training?",
+        "file": "strength-adaptation-00.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 7.25,
+        "text": "Getting stronger isn't just about bigger muscles. It can also change how you use them.",
+        "caption": "Getting stronger isn't just about bigger muscles. It can also change how you use them.",
+        "file": "strength-adaptation-01.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 14.25,
+        "text": "Your nervous system sends signals to groups of muscle fibers. Those groups are called motor units.",
+        "caption": "Your nervous system sends signals to groups of muscle fibers. Those groups are called motor units.",
+        "file": "strength-adaptation-02.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 21.25,
+        "text": "With practice, the signals that activate your muscles can change. That can help you produce more force.",
+        "caption": "With practice, the signals that activate your muscles can change. That can help you produce more force.",
+        "file": "strength-adaptation-03.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 30.25,
+        "text": "In one study, researchers saw changes in those signals after people trained a specific ankle movement.",
+        "caption": "In one study, researchers saw changes in those signals after people trained a specific ankle movement.",
+        "file": "strength-adaptation-04.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 40.25,
+        "text": "Muscle tissue can change too. Over time, resistance training can increase muscle size as well as strength.",
+        "caption": "Muscle tissue can change too. Over time, resistance training can increase muscle size as well as strength.",
+        "file": "strength-adaptation-05.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 50.25,
+        "text": "So don't judge progress by the mirror alone. The same weight moving with more control can tell you something, too.",
+        "caption": "So don't judge progress by the mirror alone. The same weight moving with more control can tell you something, too.",
+        "file": "strength-adaptation-06.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 58.25,
+        "text": "Getting stronger can mean both using the muscle better and building more of it.",
+        "caption": "Getting stronger can mean both using the muscle better and building more of it.",
+        "file": "strength-adaptation-07.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      }
+    ]
+  }
+}
