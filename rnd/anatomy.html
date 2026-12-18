@@ -10,6 +10,7 @@
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(32, 9 / 16, 2, 2200),
       renderer = new T.WebGLRenderer({
+        alpha: true,
         antialias: true,
         preserveDrawingBuffer: true,
       });
@@ -219,41 +220,211 @@ gl_FragColor=vec4(c,a);}`,
       (x = Math.min(1, Math.max(x, 0))),
       x * x * (3 - 2 * x)
     );
+    const font = await new FontFace("Anton", "url(anton.woff2)").load();
+    document.fonts.add(font);
+    const cyan = "#00e5ff",
+      white = "#f5ffff",
+      tau = Math.PI * 2;
+    const isolated = brain.clone();
+    scene.add(isolated);
+    isolated.position.set(0, 0, 0);
+    const dust = Array.from({ length: 185 }, () => [
+      random() * 1080,
+      random() * 1920,
+      random() * 2 + 0.4,
+      random() * 6,
+    ]);
+    function text(str, y, size, color = white, x = 540) {
+      ctx.fillStyle = color;
+      ctx.font = size + "px Anton";
+      ctx.textAlign = "center";
+      ctx.fillText(str, x, y);
+    }
+    function title(str, y, size, color, age) {
+      ctx.save();
+      let p = 1 - smooth(age * 4.6);
+      ctx.translate(-108 * p, 0);
+      ctx.globalAlpha *= 1 - 0.8 * p;
+      for (let i = 0; i < 7; i++) {
+        ctx.save();
+        ctx.globalAlpha *= p * 0.095;
+        ctx.translate(-i * 9 * p, 0);
+        text(str, y, size, color);
+        ctx.restore();
+      }
+      text(str, y, size, color);
+      ctx.restore();
+    }
+    function circle(x, y, r, c, width = 0, start = 0, end = tau) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, start, end);
+      if (width) {
+        ctx.strokeStyle = c;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = c;
+        ctx.fill();
+      }
+    }
+    function card(x, label, t, start, active) {
+      let p = smooth((t - start) * 5);
+      if (!p) return;
+      ctx.save();
+      ctx.globalAlpha *= p;
+      ctx.translate(x, 1550 + 120 * (1 - p) - 18 * active);
+      let grad = ctx.createLinearGradient(-190, -112, 190, 112);
+      grad.addColorStop(0, "#256477df");
+      grad.addColorStop(1, "#021b24f5");
+      ctx.beginPath();
+      ctx.roundRect(-184, -126, 368, 252, 40);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.shadowColor = cyan;
+      ctx.shadowBlur = active * 28;
+      ctx.lineWidth = 2 + active * 2;
+      ctx.strokeStyle = active ? cyan : "#ffffff88";
+      ctx.stroke();
+      ctx.translate(0, -38);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 6;
+      for (let s of [-1, 1]) {
+        ctx.save();
+        ctx.scale(s, 1);
+        ctx.strokeStyle = white;
+        let path =
+          label === "BRAIN"
+            ? "M 0 -40 C 9 -58 34 -49 34 -32 C 49 -31 55 -14 48 -5 C 66 11 54 29 41 30 C 38 52 9 52 0 38 Z"
+            : "M 14 -26 C 28 -69 63 8 54 32 Q 53 45 36 38 L 16 30 Q 8 28 14 -26 Z";
+        ctx.stroke(new Path2D(path));
+        ctx.strokeStyle = cyan;
+        ctx.stroke(
+          new Path2D(
+            label === "BRAIN"
+              ? "M 34 -32 Q 20 -33 20 -17 M 48 -5 Q 31 -9 29 7 M 0 0 Q 16 3 13 20 M 41 30 Q 38 18 28 21"
+              : "M 0 -50 V -8 L 33 13 M 22 6 L 22 17 M 23 7 L 35 2",
+          ),
+        );
+        ctx.restore();
+      }
+      text(label, 126, 56, active ? cyan : white, 0);
+      ctx.restore();
+    }
+    function ring(t, p) {
+      ctx.save();
+      ctx.translate(540, 825);
+      ctx.scale(p, p);
+      ctx.shadowColor = cyan;
+      ctx.shadowBlur = 34;
+      circle(0, 0, 376, cyan, 6);
+      ctx.shadowBlur = 0;
+      circle(0, 0, 422, "#e0ffffb0", 2);
+      for (let i = 0; i < 100; i++) {
+        let a = (i * tau) / 100 + t * 0.12;
+        circle(
+          0,
+          0,
+          398,
+          i % 5 ? "#70e4ef88" : white,
+          i % 5 ? 5 : 15,
+          a,
+          a + 0.004,
+        );
+      }
+      for (let i = 0; i < 3; i++) {
+        let a = t * 0.9 + (i * tau) / 3;
+        ctx.shadowBlur = 22;
+        circle(Math.cos(a) * 422, Math.sin(a) * 422, 10, cyan);
+      }
+      ctx.restore();
+    }
+    renderer.setClearColor(0, 0);
     window.draw = (t) => {
+      let b = t - 3.93,
+        h = Math.sin(t * 1.87 - 0.65),
+        cut = b >= 0,
+        pan = smooth(t / 3.9);
       clock.value = t;
-      let h = Math.sin(1.82 * t - 0.86),
-        pull = smooth((t - 0.13) / 1.85),
-        push = smooth((t - 3.26) / 2.5),
-        a = -0.69 + 0.99 * smooth(t / 3.8) - 1.15 * smooth((t - 3.55) / 5);
-      chest.scale.set(1 + 0.042 * h, 1 + 0.063 * h, 1 + 0.076 * h);
-      body.scale.y = 1 + 0.008 * h;
-      head.rotation.y = 0.108 * Math.sin(t * 1.27);
-      head.rotation.x = 0.072 * Math.sin(t * 1.75);
-      let y = 158 - 110 * pull + 99 * push,
-        dist = 585 + 408 * pull - 437 * push;
-      camera.position.set(dist * Math.sin(a), y + 34, dist * Math.cos(a));
-      camera.lookAt(0, y, 0);
-      renderer.setClearColor(0x03132a);
+      body.visible = !cut;
+      isolated.visible = cut;
+      let bg = ctx.createRadialGradient(
+        520 + 130 * Math.sin(t),
+        800,
+        30,
+        540,
+        840,
+        1080,
+      );
+      bg.addColorStop(0, "#096076");
+      bg.addColorStop(0.47, "#073b4c");
+      bg.addColorStop(1, "#021318");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+      for (let [x, y, r, q] of dust)
+        circle(
+          x + 22 * Math.sin(q + t * 0.55),
+          (y + 1920 - t * r * 9) % 1920,
+          r,
+          "#c2faff66",
+        );
+      if (!cut) {
+        chest.scale.set(1 + 0.052 * h, 1 + 0.085 * h, 1 + 0.09 * h);
+        body.scale.y = 1 + 0.011 * h;
+        head.rotation.y = 0.15 * Math.sin(t * 1.5);
+        head.rotation.x = 0.068 * Math.cos(t * 1.65);
+        let a = -0.72 + 1.17 * pan,
+          d = 1108 + 145 * smooth(t * 1.12) - 90 * pan,
+          y = 110 - 31 * pan;
+        camera.position.set(d * Math.sin(a), y + 35, d * Math.cos(a));
+        camera.lookAt(0, y, 0);
+      } else {
+        ring(t, 0.8 + 0.2 * smooth(b * 4));
+        isolated.rotation.set(
+          0.18 * Math.sin(b * 1.45),
+          -1.05 + b * 0.61,
+          0.08 * Math.cos(b * 1.3),
+        );
+        let d = 835 + 164 * smooth(b * 3) - 83 * smooth((b - 1) / 3);
+        camera.position.set(0, 55, d);
+        camera.lookAt(0, -39, 0);
+      }
       renderer.render(scene, camera);
       ctx.drawImage(renderer.domElement, 0, 0);
       ctx.save();
       ctx.globalCompositeOperation = "screen";
-      ctx.globalAlpha = 0.33;
-      ctx.filter = "blur(21px)";
+      ctx.globalAlpha = 0.29;
+      ctx.filter = "blur(18px)";
       ctx.drawImage(renderer.domElement, 0, 0);
       ctx.restore();
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.globalAlpha = smooth((t - 4.6) * 3);
-      ctx.shadowBlur = 36;
-      ctx.shadowColor = "#001530";
-      ctx.fillStyle = "#beefff";
-      ctx.font = "bold 42px sans-serif";
-      ctx.fillText("B R A I N   W A T E R", 540, 1370);
-      ctx.font = "bold 154px sans-serif";
-      ctx.fillStyle = "white";
-      ctx.fillText("73%", 540, 1532);
-      ctx.restore();
+      if (!cut) {
+        let fade = ctx.createLinearGradient(0, 1180, 0, 1850);
+        fade.addColorStop(0, "#02131800");
+        fade.addColorStop(0.8, "#021318fa");
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 1180, 1080, 740);
+        title("WHICH CONTAINS", 154, 83, white, t + 0.24);
+        title("MORE WATER?", 288, 136, cyan, t + 0.16);
+        card(319, "BRAIN", t, 1.64, t >= 2.16 && t < 2.85 ? 1 : 0);
+        card(761, "LUNGS", t, 1.79, t >= 2.96 ? 1 : 0);
+        if (t > 2.03) text("OR", 1564, 39);
+      } else {
+        circle(540, 144, 52, cyan);
+        text("01", 168, 56, "#021318");
+        title("YOUR BRAIN", 339, 129, white, b);
+        let v = smooth((b - 1.05) / 0.55);
+        if (v > 0) {
+          ctx.save();
+          ctx.globalAlpha = v;
+          title("ABOUT", 1362, 50, white, b - 1.05);
+          title("73%", 1578, 222, cyan, b - 1.05);
+          title("WATER", 1658, 73, white, b - 1.15);
+          ctx.restore();
+        }
+      }
+      let flash = Math.max(0, 1 - Math.abs(b) * 8);
+      ctx.fillStyle = "rgba(100,242,255," + flash * 0.61 + ")";
+      ctx.fillRect(0, 0, 1080, 1920);
       return out.toDataURL("image/jpeg", 0.96).split(",")[1];
     };
   </script>

@@ -10,3 +10,7 @@ Install the repository dependencies and Python packages nilearn==0.14.1, nibabel
     bash rnd/export-preview.sh output/anatomy output/review.m4a output/segment-1.mp4
 
 The instrumental comes from the hydration branch. The two paid ElevenLabs clips are included. No new synthesis is required.
+
+## Segment 1, fourth review
+
+The narrator timing in doctor.json drives the edit. The two comparison highlights precede a cut at 3.93 seconds to the same pair of cortical meshes, independently rotated. The 01 marker identifies the first organ. The spoken value appears at 5.38 seconds. Both options are valid anatomical examples so no right/wrong overlay is used. The music bed is mixed with the original two licensed clips and generated transients from cues.py. Anton is distributed under the SIL Open Font License in anton-LICENSE.
