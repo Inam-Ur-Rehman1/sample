@@ -54,7 +54,7 @@ window.draw=(t)=>{
  body.rotation.y=.12+.1*Math.sin(t*.59);body.position.y=.03;head.rotation.x=.02+.06*rep;
  arm.rotation.x=close?-.29:-.22-(.67*rep)+jitter;
  lift.visible=!close;scope.visible=close;muscle.visible=!close;
- cam.position.set(close?.46:.16+.07*Math.sin(t*.46),close?1.08:1.29,close?2.88:4.55);cam.lookAt(close?.12:.05,close?.99:1.25,0);
+ cam.position.set(close?.46:.31+.055*Math.sin(t*.46),close?1.08:1.29,close?2.88:5.65);cam.lookAt(close?.12:.20,close?.99:1.25,0);
  for(let n=0;n<5;n++){
   const [path,curve]=rays[n],p=(loc*(i>=3?.94:.70)-.23*n+99)%1;
   path.visible=i!==5;impulses[n].visible=i!==5&&(i!==2||n<3);
