@@ -23,7 +23,88 @@
         "caption": "Take an ordinary breath. Your heart may change its pace before you've even finished it.",
         "file": "heartbeat-breathing-00.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Take",
+            0.0,
+            0.24
+          ],
+          [
+            "an",
+            0.36,
+            0.48
+          ],
+          [
+            "ordinary",
+            0.72,
+            0.96
+          ],
+          [
+            "breath.",
+            1.04,
+            1.84
+          ],
+          [
+            "Your",
+            2.0,
+            2.16
+          ],
+          [
+            "heart",
+            2.24,
+            2.56
+          ],
+          [
+            "may",
+            2.68,
+            2.8
+          ],
+          [
+            "change",
+            2.96,
+            3.12
+          ],
+          [
+            "its",
+            3.24,
+            3.36
+          ],
+          [
+            "pace",
+            3.56,
+            3.76
+          ],
+          [
+            "before",
+            3.92,
+            4.08
+          ],
+          [
+            "you've",
+            4.16,
+            4.24
+          ],
+          [
+            "even",
+            4.32,
+            4.56
+          ],
+          [
+            "finished",
+            4.64,
+            4.96
+          ],
+          [
+            "it.",
+            5.04,
+            5.44
+          ]
+        ],
+        "dur": 5.41,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "3dddf96311be"
       },
       {
         "at": 7.25,
@@ -31,7 +112,78 @@
         "caption": "As you breathe in, the gaps between beats often get a little shorter.",
         "file": "heartbeat-breathing-01.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "As",
+            0.0,
+            0.24
+          ],
+          [
+            "you",
+            0.28,
+            0.32
+          ],
+          [
+            "breathe",
+            0.48,
+            0.72
+          ],
+          [
+            "in,",
+            0.88,
+            1.44
+          ],
+          [
+            "the",
+            1.52,
+            1.68
+          ],
+          [
+            "gaps",
+            1.72,
+            2.0
+          ],
+          [
+            "between",
+            2.08,
+            2.48
+          ],
+          [
+            "beats",
+            2.56,
+            3.04
+          ],
+          [
+            "often",
+            3.2,
+            3.36
+          ],
+          [
+            "get",
+            3.44,
+            3.52
+          ],
+          [
+            "a",
+            3.6,
+            3.68
+          ],
+          [
+            "little",
+            3.76,
+            4.0
+          ],
+          [
+            "shorter.",
+            4.16,
+            4.96
+          ]
+        ],
+        "dur": 4.91,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "261df80c06ef"
       },
       {
         "at": 14.25,
@@ -39,7 +191,103 @@
         "caption": "As you breathe out, those gaps often get a little longer. The beat keeps going the whole time.",
         "file": "heartbeat-breathing-02.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "As",
+            0.0,
+            0.24
+          ],
+          [
+            "you",
+            0.28,
+            0.32
+          ],
+          [
+            "breathe",
+            0.4,
+            0.64
+          ],
+          [
+            "out,",
+            0.72,
+            1.28
+          ],
+          [
+            "those",
+            1.4,
+            1.52
+          ],
+          [
+            "gaps",
+            1.6,
+            2.0
+          ],
+          [
+            "often",
+            2.08,
+            2.4
+          ],
+          [
+            "get",
+            2.48,
+            2.64
+          ],
+          [
+            "a",
+            2.72,
+            2.8
+          ],
+          [
+            "little",
+            2.88,
+            3.12
+          ],
+          [
+            "longer.",
+            3.2,
+            3.96
+          ],
+          [
+            "The",
+            4.24,
+            4.32
+          ],
+          [
+            "beat",
+            4.4,
+            4.64
+          ],
+          [
+            "keeps",
+            4.72,
+            4.96
+          ],
+          [
+            "going",
+            5.04,
+            5.36
+          ],
+          [
+            "the",
+            5.48,
+            5.6
+          ],
+          [
+            "whole",
+            5.76,
+            5.92
+          ],
+          [
+            "time.",
+            6.0,
+            6.72
+          ]
+        ],
+        "dur": 6.69,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "55fc7fa361a5"
       },
       {
         "at": 21.25,
@@ -47,7 +295,93 @@
         "caption": "Here's that difference side by side. We're showing the spacing, not using anyone's measured heart rate.",
         "file": "heartbeat-breathing-03.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Here's",
+            0.0,
+            0.28
+          ],
+          [
+            "that",
+            0.32,
+            0.48
+          ],
+          [
+            "difference",
+            0.72,
+            0.96
+          ],
+          [
+            "side",
+            1.08,
+            1.2
+          ],
+          [
+            "by",
+            1.28,
+            1.44
+          ],
+          [
+            "side.",
+            1.52,
+            2.12
+          ],
+          [
+            "We're",
+            2.32,
+            2.48
+          ],
+          [
+            "showing",
+            2.56,
+            2.72
+          ],
+          [
+            "the",
+            2.8,
+            2.88
+          ],
+          [
+            "spacing,",
+            3.2,
+            3.76
+          ],
+          [
+            "not",
+            3.84,
+            4.0
+          ],
+          [
+            "using",
+            4.16,
+            4.32
+          ],
+          [
+            "anyone's",
+            4.4,
+            4.88
+          ],
+          [
+            "measured",
+            4.96,
+            5.2
+          ],
+          [
+            "heart",
+            5.28,
+            5.52
+          ],
+          [
+            "rate.",
+            5.6,
+            6.16
+          ]
+        ],
+        "dur": 6.11,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "1344b80fa76b"
       },
       {
         "at": 30.25,
@@ -55,7 +389,93 @@
         "caption": "Your heart has its own pacemaker. Nerves that work without you thinking can nudge its timing.",
         "file": "heartbeat-breathing-04.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Your",
+            0.0,
+            0.24
+          ],
+          [
+            "heart",
+            0.32,
+            0.64
+          ],
+          [
+            "has",
+            0.8,
+            0.88
+          ],
+          [
+            "its",
+            0.96,
+            1.12
+          ],
+          [
+            "own",
+            1.2,
+            1.44
+          ],
+          [
+            "pacemaker.",
+            1.52,
+            2.56
+          ],
+          [
+            "Nerves",
+            2.88,
+            3.2
+          ],
+          [
+            "that",
+            3.28,
+            3.36
+          ],
+          [
+            "work",
+            3.44,
+            3.68
+          ],
+          [
+            "without",
+            3.84,
+            4.0
+          ],
+          [
+            "you",
+            4.08,
+            4.16
+          ],
+          [
+            "thinking",
+            4.24,
+            4.72
+          ],
+          [
+            "can",
+            4.8,
+            5.04
+          ],
+          [
+            "nudge",
+            5.12,
+            5.36
+          ],
+          [
+            "its",
+            5.44,
+            5.6
+          ],
+          [
+            "timing.",
+            5.68,
+            6.4
+          ]
+        ],
+        "dur": 6.35,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "f6b27cb5f9e4"
       },
       {
         "at": 40.25,
@@ -63,7 +483,103 @@
         "caption": "One important route is the vagus nerve. Its slowing influence on the heart can vary across a breath.",
         "file": "heartbeat-breathing-05.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "One",
+            0.0,
+            0.24
+          ],
+          [
+            "important",
+            0.48,
+            0.72
+          ],
+          [
+            "route",
+            0.8,
+            1.12
+          ],
+          [
+            "is",
+            1.2,
+            1.36
+          ],
+          [
+            "the",
+            1.4,
+            1.44
+          ],
+          [
+            "vagus",
+            1.6,
+            2.0
+          ],
+          [
+            "nerve.",
+            2.08,
+            2.72
+          ],
+          [
+            "Its",
+            2.96,
+            3.2
+          ],
+          [
+            "slowing",
+            3.28,
+            3.6
+          ],
+          [
+            "influence",
+            3.68,
+            4.16
+          ],
+          [
+            "on",
+            4.24,
+            4.32
+          ],
+          [
+            "the",
+            4.36,
+            4.4
+          ],
+          [
+            "heart",
+            4.48,
+            4.88
+          ],
+          [
+            "can",
+            4.96,
+            5.2
+          ],
+          [
+            "vary",
+            5.28,
+            5.68
+          ],
+          [
+            "across",
+            5.76,
+            6.0
+          ],
+          [
+            "a",
+            6.04,
+            6.08
+          ],
+          [
+            "breath.",
+            6.16,
+            6.8
+          ]
+        ],
+        "dur": 6.77,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "28e62fb40339"
       },
       {
         "at": 50.25,
@@ -71,7 +587,108 @@
         "caption": "Breathing isn't the only influence on heart rate. The size of this change also varies from person to person.",
         "file": "heartbeat-breathing-06.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "Breathing",
+            0.0,
+            0.48
+          ],
+          [
+            "isn't",
+            0.56,
+            0.8
+          ],
+          [
+            "the",
+            0.92,
+            1.04
+          ],
+          [
+            "only",
+            1.2,
+            1.36
+          ],
+          [
+            "influence",
+            1.44,
+            1.92
+          ],
+          [
+            "on",
+            2.0,
+            2.08
+          ],
+          [
+            "heart",
+            2.2,
+            2.32
+          ],
+          [
+            "rate.",
+            2.4,
+            2.96
+          ],
+          [
+            "The",
+            3.2,
+            3.36
+          ],
+          [
+            "size",
+            3.52,
+            3.68
+          ],
+          [
+            "of",
+            3.72,
+            3.76
+          ],
+          [
+            "this",
+            3.84,
+            4.0
+          ],
+          [
+            "change",
+            4.08,
+            4.48
+          ],
+          [
+            "also",
+            4.68,
+            4.88
+          ],
+          [
+            "varies",
+            5.04,
+            5.36
+          ],
+          [
+            "from",
+            5.44,
+            5.6
+          ],
+          [
+            "person",
+            5.68,
+            6.0
+          ],
+          [
+            "to",
+            6.08,
+            6.16
+          ],
+          [
+            "person.",
+            6.24,
+            6.96
+          ]
+        ],
+        "dur": 6.92,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "f0a802aa40f8"
       },
       {
         "at": 58.25,
@@ -79,7 +696,83 @@
         "caption": "The takeaway: your heartbeat isn't a metronome. Its timing can shift with each breath.",
         "file": "heartbeat-breathing-07.mp3",
         "voice": "3m7vfX9Fk5ZT5FdTpGPy",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "words": [
+          [
+            "The",
+            0.0,
+            0.16
+          ],
+          [
+            "takeaway:",
+            0.24,
+            1.28
+          ],
+          [
+            "your",
+            1.36,
+            1.52
+          ],
+          [
+            "heartbeat",
+            1.6,
+            2.16
+          ],
+          [
+            "isn't",
+            2.24,
+            2.64
+          ],
+          [
+            "a",
+            2.68,
+            2.72
+          ],
+          [
+            "metronome.",
+            2.8,
+            3.76
+          ],
+          [
+            "Its",
+            3.88,
+            4.0
+          ],
+          [
+            "timing",
+            4.08,
+            4.48
+          ],
+          [
+            "can",
+            4.6,
+            4.72
+          ],
+          [
+            "shift",
+            4.8,
+            5.12
+          ],
+          [
+            "with",
+            5.24,
+            5.36
+          ],
+          [
+            "each",
+            5.44,
+            5.6
+          ],
+          [
+            "breath.",
+            5.76,
+            6.4
+          ]
+        ],
+        "dur": 6.35,
+        "voice_name": "3m7vfX9Fk5ZT5FdTpGPy",
+        "licence": "commercial:starter",
+        "hash": "49238d02bcc1"
       }
     ]
   }
