@@ -12,6 +12,19 @@
       "attribution_required": false,
       "generated": "2026-12-17",
       "sha256": "8d14bc4104ce0fe7e90a1ebd8e363880da0edf50334c7ae283ccfd9d0ae45500"
+    },
+    {
+      "file": "score-sleep-focus.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. 64-second minimal dark-teal science-documentary underscore. 88 BPM with soft electric piano notes, low heartbeat-like pulse, muted ticking percussion. Immediate unobtrusive opening, tiny accents near 6, 13, and 20 seconds, stripped-down middle for dialogue, warm lift near 43 seconds, gentle resolved ending. No vocals, no branded or copyrighted music references. Leave space for narration.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "35e89482fa7b7b9f8671db6bf2851655a480a47cc8a7ed4c01164c677c0289a4"
     }
   ]
 }
