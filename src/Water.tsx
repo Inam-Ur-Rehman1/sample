@@ -3,7 +3,9 @@ import {AbsoluteFill,Composition,registerRoot,useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {DoubleSide,Vector3} from 'three';
-import {NightActor} from '../rnd/tooling-benchmark/stickman/NightActor';
+import {GlassRunner} from './GlassRunner';
+import {staticFile,delayRender,continueRender} from 'remotion';
+const fontReady=delayRender();const face=new FontFace('Anton','url('+staticFile('anton.woff2')+')');face.load().then(f=>{document.fonts.add(f);continueRender(fontReady)});
 import {Glow,paint,sequence} from '../rnd/tooling-benchmark/stickman/NightMaterials';
 import {runningStride} from '../rnd/tooling-benchmark/stickman/stride';
 import {triumphCycle} from '../rnd/tooling-benchmark/stickman/triumph';
@@ -11,8 +13,8 @@ import {solve} from '../rnd/tooling-benchmark/stickman/rig';
 import {B,Tube,Plane,Sign,Shadow,Bottle,loop,P,cyan,gold,clamp,ramp} from './Stage';
 import {Brain,Lungs,Joint,Spine,Kidneys,Oval,Link,aqua,coral,bone} from './Anatomy';
 import lines from './water/words.json';
-const mint='#64ffce',sun='#ffd464',sky='#8deaff';
-const cuts=[0,1.43,3.5,5.42,7.3,9,10.7,13,15,17.5,19,20.8,22.56,24,25.8,27.24,29.1,31.9,33.74,35.2,38,39.94,41.6,44.1,46.5,48.7,51.2,52.7,54.2,55.68,57,58.77,60.6,62.48,64];
+const mint='#00edff',sun='#ffd464',sky='#8deaff';
+const cuts=[0,1.43,3.5,5.42,7.3,9,10.95,13,15,17.5,19,20.8,22.56,24,25.8,27.24,29.1,31.9,33.74,35.2,38,39.94,41.6,44.1,46.5,48.7,51.2,52.7,54.2,55.68,57,58.77,60.6,62.48,64];
 function Lens({eye,look}:{eye:P;look:P}){
  const cam=useThree(s=>s.camera);
  useLayoutEffect(()=>{cam.position.set(...eye);cam.lookAt(...look);cam.updateMatrixWorld()},[cam,eye,look]);return null
@@ -20,7 +22,7 @@ function Lens({eye,look}:{eye:P;look:P}){
 function Back({t,hot}:{t:number;hot:boolean}){
  const [map]=useState(()=>paint(512,1024,ctx=>{
  const g=ctx.createRadialGradient(245,510,36,240,511,536);
- g.addColorStop(0,'#287784');g.addColorStop(.56,'#103857');g.addColorStop(1,'#07182c');
+ g.addColorStop(0,'#15606b');g.addColorStop(.56,'#07303d');g.addColorStop(1,'#00131a');
  ctx.fillStyle=g;ctx.fillRect(0,0,512,1024);
  for(let y=0;y<1024;y+=22)for(let x=0;x<512;x+=22){ctx.fillStyle='#a5efef29';ctx.fillRect(x,y,1.5,1.5)}
  }));
@@ -82,14 +84,14 @@ function World({t}:{t:number}){
   aim([.11*Math.sin(t*2),1.38,2.78],[0,1.49,0]);
   prop=<>{[-1,1].map(j=><group key={j} position={[j*.45,1.65+.026*Math.sin(t*4+j),.09]} scale={(j===-1)===(a<1.43)?.55:.37}>
   {j<0?<Brain t={t}/>:<Lungs t={t}/>}</group>)}</>
- }else if(t<10.7||t>=25.8&&t<35.2){
-  show=false;const brain=t<7.3,lung=t<10.7;
+ }else if(t<10.95||t>=25.8&&t<35.2){
+  show=false;const brain=t<8,lung=t<10.95;
   const dist=brain?2.04:lung?2.16:t<29.1?1.68:2.41;
   aim([Math.sin(t*1.65)*.28,1.05+.12*q,dist-.23*q],[0,1,0]);
   prop=<group position-y={1}>{brain?<Brain t={t}/>:lung?<Lungs t={t}/>:t<29.1?<Joint t={t}/>:t<31.9?<Spine t={t}/>:<Kidneys t={t}/>}</group>
  }else if(t<15){
-  aim([.4-.1*(t-10.7),1.05,3.66-.14*q],[0,1,0]);
-  prop=<>{loop(10,i=><Tube key={i} p={[-.61,.32+i*.139,0]} r={.044} h={.102} c={i<6*ramp(t,10.7,12.94)?cyan:'#365876'} lit/>)}
+  aim([.4-.1*(t-10.95),1.05,3.66-.14*q],[0,1,0]);
+  prop=<>{loop(10,i=><Tube key={i} p={[-.61,.32+i*.139,0]} r={.044} h={.102} c={i<6*ramp(t,10.95,12.94)?cyan:'#365876'} lit/>)}
   <Glow at={[0,.82,-.44]} color={aqua} w={2} h={2.4} opacity={.65}/></>
  }else if(run){
   aim([1.13*Math.sin(t*1.1),.94,3.57-.22*q],[0,1,0]);
@@ -126,7 +128,7 @@ function World({t}:{t:number}){
  <hemisphereLight args={['#e0f9ff','#85b3c1',1.71]}/><directionalLight position={[-2,4,3]} intensity={2.03} color="#fff4e6"/>
  <directionalLight position={[2,2,-3]} intensity={1.75} color={cyan}/><Back t={t} hot={heat}/>
  {run?<Track t={t}/>:show&&<><Tube p={[0,-.057,0]} r={.83} h={.105} c="#2c5d77"/><Tube p={[0,-.087,0]} r={.84} h={.018} c={mint} lit/></>}
- {show&&<><NightActor role="hero" look="contrast" seconds={t} pose={pose} hands="fist"/><Shadow p={[0,.013,.078]} w={1.23} h={.66}/></>}
+ {show&&<><GlassRunner pose={pose} t={t}/><Shadow p={[0,.013,.078]} w={1.23} h={.66}/></>}
  {prop}</>
 }
 const labels=[
@@ -163,16 +165,16 @@ function Water(){
  const color=i===5||i>=11&&i<14?sun:mint;
  const pct=({1:73,2:83,3:60,15:20} as Record<number,number>)[i];
  const gauge=pct?Math.min(1,(t-l.at)*1.25)*pct/100:i===5?.84:i===6?1-.7*ramp(t,20.8,23.6):.94-.74*ramp(t,35.2,39);
- const label=t>=62.48?labels[0]:labels[i];
+ const label=labels[i];
  return <AbsoluteFill style={{fontFamily:'DejaVu Sans',fontWeight:700,color:'white',background:'#071a30'}}>
  <ThreeCanvas width={1080} height={1920} gl={{antialias:true}} camera={{fov:51,near:.035,far:40}}><World t={t}/></ThreeCanvas>
  <AbsoluteFill style={{background:'linear-gradient(#03132dce,transparent 31%,transparent 65%,#041125f5 94%)'}}/>
- <div style={{position:'absolute',left:63,top:169,width:910,textAlign:'center'}}>
+ <div style={{position:'absolute',left:80,top:128,width:920,textAlign:'center'}}>
  <div style={{fontSize:37,letterSpacing:4,color}}>{label[1]}</div>
- <div style={{fontSize:Math.min(97,1340/label[0].length),letterSpacing:-3.2,marginTop:12,textShadow:'0 5px 17px #01182e'}}>{label[0]}</div>
- {(pct||[5,6,11,12].includes(i))&&<div style={{display:'flex',gap:6,width:526,height:19,margin:'28px auto'}}>{loop(20,n=><div key={n} style={{flex:1,borderRadius:4,background:'#437088',overflow:'hidden'}}><div style={{height:19,width:clamp(20*gauge-n)*100+'%',background:color}}/></div>)}</div>}
+ <div style={{fontFamily:'Anton',fontWeight:400,fontSize:Math.min(119,1550/label[0].length),letterSpacing:.4,marginTop:9,transform:'translateY('+18*(1-ramp(t,l.at,l.at+.22))+'px)',textShadow:'0 5px 17px #01182e'}}>{label[0]}</div>
+ {(pct||[5,6,11,12].includes(i))&&<div style={{display:'flex',gap:6,width:526,height:19,margin:'28px auto'}}>{loop(20,n=><div key={n} style={{flex:1,borderRadius:4,background:'#28525d',overflow:'hidden'}}><div style={{height:19,width:clamp(20*gauge-n)*100+'%',background:color}}/></div>)}</div>}
  </div>
- {active&&<div style={{position:'absolute',top:1420,left:55,width:919,textAlign:'center',fontSize:Math.min(78,1350/cap.map(a=>a[0]).join(' ').length),textTransform:'uppercase',letterSpacing:-1.6,WebkitTextStroke:'10px #041629',paintOrder:'stroke fill',textShadow:'0 5px 11px #010817'}}>
+ {active&&<div style={{position:'absolute',top:1390,left:80,width:920,borderRadius:36,padding:'22px 0',border:'2px solid #94f8ff88',background:'linear-gradient(120deg,#285564aa,#021e29bb)',boxShadow:'0 0 38px #1dc9dd33',fontFamily:'Anton',fontWeight:400,textAlign:'center',fontSize:Math.min(78,1350/cap.map(a=>a[0]).join(' ').length),textTransform:'uppercase',letterSpacing:1,WebkitTextStroke:'3px #041629',paintOrder:'stroke fill',textShadow:'0 5px 11px #010817'}}>
  {cap.map((x,k)=><span key={k} style={{color:pg+k===j?color:'white'}}>{x[0]} </span>)}</div>}
  <div style={{position:'absolute',top:1570,left:143,width:763,height:5,background:'#ffffff34'}}><div style={{height:5,width:t/64*100+'%',background:color}}/></div>
  </AbsoluteFill>

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3,4,5,6,7]
+        part: [1,2,3,4,5,6,7]
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -25,7 +25,7 @@ jobs:
         run: |
           first=$((PART * 480))
           last=$((first + 479))
-          npx remotion render src/Water.tsx Water "part-$PART.mp4" --frames="$first-$last" --codec=h264 --video-bitrate=3050k --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=94 --gl=swangle --concurrency=3 --timeout=120000 --muted
+          npx remotion render src/Water.tsx Water "part-$PART.mp4" --frames="$first-$last" --codec=h264 --video-bitrate=4800k --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=94 --gl=swangle --concurrency=3 --timeout=120000 --muted
       - uses: actions/upload-artifact@v4
         with:
           name: water-part-${{ matrix.part }}
