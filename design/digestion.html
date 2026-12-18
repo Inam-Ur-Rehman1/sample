@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>Sample E03 • Digestion</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+const body=new T.Group(),head=new T.Group(),arm=new T.Group();figure.add(body);body.add(head,arm);head.position.set(0,1.52,.09);arm.position.set(.41,1.11,.02);
+ell(glass,head,0,0,0,.35,.45,.31);ell(glass,body,0,1.14,0,.14,.22,.15);ell(glass,body,0,.79,0,.55,.47,.27);
+beam(body,[-.39,1,0],[-.54,.56,.12],.12,glass);beam(body,[-.54,.56,.12],[-.32,.46,.47],.09,glass);
+beam(arm,[0,0,0],[.18,-.42,.08],.12,glass);beam(arm,[.18,-.42,.08],[.19,-.51,.42],.09,glass);
+ell(glass,arm,.18,-.51,.47,.11,.08,.15);
+head.rotation.x=-.04;
+const map=new T.Group();body.add(map);
+const glow=new T.MeshStandardMaterial({color:0x0de4ed,emissive:0x00a7bf,emissiveIntensity:0.95,roughness:.48});
+const water=new T.MeshStandardMaterial({color:0xc3faff,emissive:0x65cafe,emissiveIntensity:1.0});
+const warm=new T.MeshStandardMaterial({color:0xffc678,emissive:0xff9f40,emissiveIntensity:.65});
+const organs=[];
+function node(n,x,y,z,sx,sy,sz){const mat=glow.clone(), m=ell(mat,map,x,y,z,sx,sy,sz);organs[n]??=[];organs[n].push(m);return m;}
+function tube(n,p,r){
+ const curve=new T.CatmullRomCurve3(p.map(i=>V(...i)));const m=new T.Mesh(new T.TubeGeometry(curve,54,r,10,false),glow.clone());map.add(m);organs[n]??=[];organs[n].push(m);return curve;
+}
+node(0,0,1.36,.35,.098,.033,.043);
+const swallow=tube(1,[[0,1.35,.33],[0,1.20,.24],[.018,1.02,.23],[.08,.85,.24]],.024);
+const stomach=node(2,.105,.81,.25,.105,.100,.046);stomach.rotation.z=.48;
+const intestine=tube(3,[[.11,.75,.26],[.15,.67,.28],[-.11,.67,.29],[-.14,.61,.29],[.11,.61,.29],[.14,.55,.29],[-.10,.55,.29],[-.11,.50,.29],[.04,.50,.29]],.017);
+const colon=tube(4,[[.03,.49,.28],[-.20,.46,.25],[-.23,.63,.24],[-.21,.72,.22],[.2,.72,.22],[.22,.59,.24],[.20,.46,.26],[.08,.43,.25],[.05,.39,.24]],.023);
+const enzyme=tube(5,[[-.155,.80,.27],[-.12,.76,.29],[-.045,.744,.30],[.09,.73,.29]],.011);
+const bile=tube(5,[[-.095,.93,.26],[-.08,.86,.26],[-.04,.81,.29],[.09,.732,.30]],.009);
+const bite=ell(warm,map,0,0,.3,.041,.041,.041);
+const flow=Array.from({length:13},()=>ell(warm,map,0,0,.34,.012,.012,.012));
+const h2o=Array.from({length:8},()=>ell(water,map,0,0,.34,.009,.009,.009));
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,7,14,21,30,40,50,58,64],focus=[[0],[0],[1],[2],[3,5],[3],[4],[0,1,2,3,4]];
+const cu=await fetch('digestion-cues.json').then(r=>r.ok?r.json():[]);
+const titles=['FOLLOW ONE BITE','CHEWING + SALIVA','THE SWALLOW','THE STOMACH','BREAK IT DOWN','ABSORB NUTRIENTS','ABSORB MORE WATER','THE WHOLE JOURNEY'];
+const labels=['DIGESTION STARTS BEFORE THE STOMACH','SALIVA STARTS BREAKING DOWN STARCH','MUSCLE WAVES PUSH FOOD DOWN','ACID + ENZYMES + MIXING','PANCREATIC ENZYMES AND BILE ENTER HERE','MOST NUTRIENTS CROSS THE INTESTINAL WALL','THE LARGE INTESTINE','FROM THE MOUTH TO THE INTESTINES'];
+const tags=['MOUTH','MOUTH','ESOPHAGUS','STOMACH','SMALL INTESTINE','SMALL INTESTINE','LARGE INTESTINE','DIGESTIVE TRACT'];
+const gold='#ffc574',cyan='#30e7fa',white='#edfbff',dim='#a2c9cf';
+const clamp=x=>Math.max(0,Math.min(1,x));
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function place(o,v,z=0){o.position.copy(v);o.position.z+=z;}
+window.draw=(t)=>{
+ const i=Math.max(0,Math.min(7,cuts.findIndex(x=>x>t)-1)), loc=t-cuts[i];
+ body.rotation.y=.08*Math.sin(t*.8);body.position.y=.04;
+ arm.rotation.x=i<2?-.26-.27*Math.exp(-loc):-.20;
+ cam.position.set(.19*Math.sin(t*.35),i<3?1.13:.94,i===7?4.53:3.72);cam.lookAt(0,i<3?1.06:.96,0);
+ organs.forEach((xs,n)=>xs.forEach(m=>{m.material.color.set(focus[i].includes(n)?0x04dafa:0x175b64);m.material.emissiveIntensity=focus[i].includes(n)?1.05+.09*Math.sin(t*4):.08;}));
+ stomach.scale.set(.105*(1+(i===3?.10*Math.sin(t*5):0)),.10,.046);
+ bite.visible=i===0||i===2;
+ if(i===0)bite.position.set(.33*(1-clamp(loc/.85)),1.36,.41);
+ if(i===2)place(bite,swallow.getPointAt(clamp(loc/3.2)),.03);
+ for(let k=0;k<flow.length;k++){
+  const m=flow[k],u=(loc*.35+k/flow.length)%1; m.visible=[1,3,4,5].includes(i);
+  if(i===1){m.position.set(.062*Math.cos(k*1.4+loc*3),1.36+.018*Math.sin(k+loc*7),.396);m.scale.setScalar(.012*(1-.57*clamp(loc/3)));}
+  else if(i===3){const a=loc*3+k*(Math.PI*2/flow.length);m.position.set(.10+.069*Math.cos(a),.80+.055*Math.sin(a),.305);m.scale.setScalar(.010);}
+  else if(i===4){place(m,(k%3===0?bile:k%3===1?enzyme:intestine).getPointAt(u),.023);m.scale.setScalar(.009);}
+  else if(i===5){const p=intestine.getPointAt((k+.5)/flow.length);p.z+=.023+.075*u;p.x+=.05*u*Math.cos(k);p.y+=.04*u*Math.sin(k);place(m,p);m.scale.setScalar(.009*(1-.4*u));}
+ }
+ h2o.forEach((m,k)=>{m.visible=i===6;if(m.visible){const u=(loc*.45+k*.17)%1,p=colon.getPointAt((k+.5)/h2o.length);p.x+=(p.x<0?-1:1)*u*.09;place(m,p,.03+u*.04);}});
+ renderer.render(scene,cam);
+ const bg=ctx.createRadialGradient(351,600,40,360,630,860);bg.addColorStop(0,'#176071');bg.addColorStop(.59,'#082633');bg.addColorStop(1,'#021318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(let n=0;n<45;n++){const x=(n*113.37+2.9*t*(n%3+1))%W,y=(n*53.6-4.9*t+H)%H;ctx.fillStyle=n%4===0?'#a6ecf555':'#8ac3d22b';ctx.fillRect(x,y,n%3+1,n%3+1);}
+ ctx.drawImage(renderer.domElement,0,0,W,H);
+ line(360,89,'BODY  /  DIGESTION',20,cyan,'system-ui');line(360,154,titles[i],52);line(360,211,labels[i],18,dim,'system-ui');
+ pill(ctx,141,924,438,62,20);ctx.fillStyle='#102f3edd';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#75bcc64a';ctx.stroke();line(360,955,tags[i],26,cyan);
+ if(i===4){line(360,1012,'ENZYMES + BILE',20,gold,'system-ui');}
+ const c=cu.find(a=>t>=a.at&&t<a.at+a.dur+.12);
+ if(c){const w=c.words||[],active=w.findIndex(j=>t-c.at>=j[1]&&t-c.at<=j[2]+.08),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
+ for(let k=0;k<8;k++){ctx.fillStyle=k<=i?cyan:'#1c4a53';ctx.fillRect(57+k*77,1207,68,4);}
+ return out.toDataURL('image/jpeg',.88).split(',')[1];
+};
+</script>
