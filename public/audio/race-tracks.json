@@ -25,6 +25,19 @@
       "attribution_required": false,
       "generated": "2026-12-18",
       "sha256": "35e89482fa7b7b9f8671db6bf2851655a480a47cc8a7ed4c01164c677c0289a4"
+    },
+    {
+      "file": "score-digestion.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. 64-second original understated science-documentary instrumental. 94 BPM, felt mallets, soft deep pulse and sparse brushed percussion. Soft curious opening and gradually moving texture to complement a meal traveling through the digestive tract. Small accents at 14, 21, 30 and 40 seconds, clear unobtrusive resolve at 64 seconds. No vocals, no branded or copyrighted music references. Leave space for narration.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "720d180b2154aa3b2785b6a7610c0a37365d3bcbf1fbaad5b9c1c6f981d6caaa"
     }
   ]
 }
