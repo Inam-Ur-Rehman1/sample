@@ -1,0 +1,86 @@
+{
+  "id": "heartbeat-breathing",
+  "episode_id": "E05_HEARTBEAT_BREATHING",
+  "pillar": "BODY_HYDRATION",
+  "hook": "Does your heart keep the same time through a breath?",
+  "fps": 60,
+  "metadata": {
+    "title": "Why Your Heartbeat Changes as You Breathe",
+    "description": "An illustrative comparison of how heartbeat spacing can change as you breathe. This is not a heart-rate assessment or breathing exercise. Source: https://www.nature.com/articles/s41569-025-01160-z #heart #breathing #bodyscience",
+    "tags": [
+      "heart rate",
+      "breathing",
+      "body science"
+    ],
+    "pinned_comment": "What other everyday body rhythms are you curious about?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.25,
+        "text": "Take an ordinary breath. Your heart may change its pace before you've even finished it.",
+        "caption": "Take an ordinary breath. Your heart may change its pace before you've even finished it.",
+        "file": "heartbeat-breathing-00.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 7.25,
+        "text": "As you breathe in, the gaps between beats often get a little shorter.",
+        "caption": "As you breathe in, the gaps between beats often get a little shorter.",
+        "file": "heartbeat-breathing-01.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 14.25,
+        "text": "As you breathe out, those gaps often get a little longer. The beat keeps going the whole time.",
+        "caption": "As you breathe out, those gaps often get a little longer. The beat keeps going the whole time.",
+        "file": "heartbeat-breathing-02.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 21.25,
+        "text": "Here's that difference side by side. We're showing the spacing, not using anyone's measured heart rate.",
+        "caption": "Here's that difference side by side. We're showing the spacing, not using anyone's measured heart rate.",
+        "file": "heartbeat-breathing-03.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 30.25,
+        "text": "Your heart has its own pacemaker. Nerves that work without you thinking can nudge its timing.",
+        "caption": "Your heart has its own pacemaker. Nerves that work without you thinking can nudge its timing.",
+        "file": "heartbeat-breathing-04.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 40.25,
+        "text": "One important route is the vagus nerve. Its slowing influence on the heart can vary across a breath.",
+        "caption": "One important route is the vagus nerve. Its slowing influence on the heart can vary across a breath.",
+        "file": "heartbeat-breathing-05.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 50.25,
+        "text": "Breathing isn't the only influence on heart rate. The size of this change also varies from person to person.",
+        "caption": "Breathing isn't the only influence on heart rate. The size of this change also varies from person to person.",
+        "file": "heartbeat-breathing-06.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 58.25,
+        "text": "The takeaway: your heartbeat isn't a metronome. Its timing can shift with each breath.",
+        "caption": "The takeaway: your heartbeat isn't a metronome. Its timing can shift with each breath.",
+        "file": "heartbeat-breathing-07.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      }
+    ]
+  }
+}
