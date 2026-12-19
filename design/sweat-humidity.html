@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><title>Sample E06 • Sweat and humidity</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+const body=new T.Group(),head=new T.Group(),arm=new T.Group();figure.add(body);body.add(head,arm);head.position.set(0,1.52,.09);arm.position.set(.41,1.11,.02);
+ell(glass,head,0,0,0,.35,.45,.31);ell(glass,body,0,1.14,0,.14,.22,.15);ell(glass,body,0,.79,0,.55,.47,.27);
+beam(body,[-.39,1,0],[-.54,.56,.12],.12,glass);beam(body,[-.54,.56,.12],[-.32,.46,.47],.09,glass);
+beam(arm,[0,0,0],[.18,-.42,.08],.12,glass);beam(arm,[.18,-.42,.08],[.19,-.51,.42],.09,glass);
+ell(glass,arm,.18,-.51,.47,.11,.08,.15);
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cu=await fetch('sweat-humidity-cues.json').then(r=>r.ok?r.json():[]);
+const titles=['TWO DROPS OF SWEAT','START AT THE SKIN','WHERE COOLING HAPPENS','DRIER AIR','MORE HUMID AIR','A DRIP IS NOT COOLING','ONE THING CHANGED','EVAPORATION IS THE KEY'];
+const labels=['SAME SKIN • SAME TEMPERATURE','SWEAT GLANDS BRING MOISTURE TO THE SURFACE','TURNING LIQUID INTO VAPOR TAKES HEAT','MORE OF THE SWEAT CAN EVAPORATE','LESS EVAPORATES UNDER THE SAME CONDITIONS','WETNESS DOES NOT MEASURE HEAT LOSS','SAME TEMPERATURE AND AIRFLOW','GETTING WET IS NOT THE SAME AS COOLING'];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function drop(x,y,s,color,alpha=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha=alpha;
+ const g=ctx.createRadialGradient(-.25,-.12,0,0,.05,1.22);g.addColorStop(0,'#ecfeff');g.addColorStop(.42,color);g.addColorStop(1,'#117b97');
+ ctx.beginPath();ctx.moveTo(0,-1.34);ctx.bezierCurveTo(-.30,-.8,-.77,-.29,-.77,.23);ctx.bezierCurveTo(-.77,1.21,.77,1.21,.77,.23);ctx.bezierCurveTo(.77,-.29,.30,-.8,0,-1.34);ctx.fillStyle=g;ctx.fill();ctx.restore();
+}
+function skin(x,y,bias){
+ const g=ctx.createLinearGradient(0,y,0,y+74);g.addColorStop(0,bias?'#d19462':'#dca475');g.addColorStop(.16,'#926b66');g.addColorStop(1,'#272d42');
+ pill(ctx,x-126,y,252,80,20);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#fec59079';ctx.lineWidth=1.5;ctx.stroke();
+ ctx.strokeStyle='#ffd8bb42';for(let j=0;j<6;j++){ctx.beginPath();ctx.moveTo(x-104+j*40,y+12);ctx.lineTo(x-111+j*40,y+62);ctx.stroke();}
+}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+function molecular(x,y,l,num,color,i,steamy){
+ for(let j=0;j<num;j++){
+   const u=(l*(steamy?.36:.49)+j*.79+4)%1,dx=Math.sin(j*4.43+u*2)*Math.min(96,26+u*100);
+   ctx.beginPath();ctx.arc(x+dx,y-u*170,(j%3===0?5:3)*(1-u*.45),0,6.284);
+   ctx.globalAlpha=(1-u)*.85;ctx.fillStyle=color;ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+function compare(x,y,humid,i,l){
+ const tint=humid?gold:cyan;card(x-150,y-260,300,400);line(x,y-220,humid?'HUMID AIR':'DRIER AIR',28,tint);
+ skin(x,y,humid);
+ if(i===0){drop(x,y-46,41,cyan);return}
+ if(humid)for(let j=0;j<36;j++){
+   const f=(j*89.53)%1,v=(j*47.28)%1;ctx.globalAlpha=.18;ctx.fillStyle='#b5e5ed';ctx.beginPath();ctx.arc(x-122+244*f,y-188+150*v,3,0,6.283);ctx.fill();
+ }ctx.globalAlpha=1;
+ const u=(l*.20)%1;
+ drop(x,y-37,Math.max(12,humid?38-9*u:40-28*u),cyan);
+ molecular(x,y-60,l,humid?7:21,humid?'#99d7df':'#b8f6ff',i,humid);
+ if(i>=4&&humid){
+   drop(x+104,y+13+74*((l*.8)%1),15,'#85e9ff');
+   drop(x-79,y-7,13,'#7fe6fc',.72);
+ }
+ line(x,y+107,humid?'LESS EVAPORATION':'MORE EVAPORATION',20,tint);
+}
+window.draw=t=>{
+ const i=Math.max(0,Math.min(7,cuts.findIndex(x=>x>t)-1)),l=t-cuts[i],double=i===0||i>=3;
+ body.rotation.y=.11*Math.sin(t*.63);body.position.y=.05;arm.rotation.x=-.20-.09*Math.sin(t*.8);
+ cam.position.set(.08*Math.sin(t*.54),1.19,5.08);cam.lookAt(0,1.24,0);renderer.render(scene,cam);
+ const bg=ctx.createRadialGradient(355,590,40,360,628,840);bg.addColorStop(0,'#176071');bg.addColorStop(.59,'#082633');bg.addColorStop(1,'#021318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<45;j++){const x=(j*113.37+2.9*t*(j%3+1))%W,y=(j*53.6-4.9*t+H)%H;ctx.fillStyle=j%4===0?'#a6ecf555':'#8ac3d22b';ctx.fillRect(x,y,j%3+1,4);}
+ const sw=renderer.domElement.width,sh=renderer.domElement.height;
+ if(double){
+   ctx.drawImage(renderer.domElement,0,0,sw,sh,18,200,330,587);ctx.drawImage(renderer.domElement,0,0,sw,sh,372,200,330,587);
+   compare(185,777,false,i,l);compare(535,777,true,i,l);
+   if(i>=3){pill(ctx,122,941,476,68,18);ctx.fillStyle='#061b25ee';ctx.fill();line(360,974,i===5?'VISIBLE DRIPS ≠ COOLING':i===6?'SAME TEMPERATURE AND AIRFLOW':'ILLUSTRATIVE / SAME CONDITIONS',23,cyan);}
+ } else {
+   ctx.drawImage(renderer.domElement,0,0,sw,sh,0,183,720,1280);
+   card(137,450,446,470);skin(360,730,0);
+   drop(360,i===1?813-76*Math.min(1,l*.32):687,36,cyan);
+   if(i===1){ctx.strokeStyle='#ffd1ae';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(349,871);ctx.bezierCurveTo(295,840,365,820,360,745);ctx.stroke();line(360,864,'SWEAT GLAND',21,gold);}
+   else {molecular(360,655,l,25,'#bcf9ff',i,false);line(360,857,'LIQUID → VAPOR',24,cyan);}
+   pill(ctx,162,941,396,68,18);ctx.fillStyle='#061b25ee';ctx.fill();line(360,974,i===1?'SWEAT REACHES THE SURFACE':'EVAPORATION TAKES HEAT',23,cyan);
+ }
+ line(360,89,'BODY  /  TEMPERATURE',20,cyan,'system-ui');line(360,154,titles[i],titles[i].length>22?43:51);line(360,207,labels[i],17,dim,'system-ui');
+ const c=cu.find(a=>t>=a.at&&t<a.at+a.dur+.10);
+ if(c){const w=c.words||[],active=w.findLastIndex(j=>t-c.at>=j[1]),start=Math.max(0,active<0?0:Math.floor(active/4)*4);const tok=w.length?w.slice(start,start+4).map(j=>j[0]).join(' '):c.text; pill(ctx,60,1074,600,86,19);ctx.fillStyle='#041924ea';ctx.fill();line(360,1117,tok.toUpperCase(),tok.length>42?20:30,white);}
+ for(let j=0;j<8;j++){ctx.fillStyle=j<=i?cyan:'#1c4a53';ctx.fillRect(57+j*77,1207,68,4);}
+ return out.toDataURL('image/jpeg',.88).split(',')[1];
+};
+</script>
