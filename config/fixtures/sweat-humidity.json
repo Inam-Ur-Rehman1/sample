@@ -1,0 +1,86 @@
+{
+  "id": "sweat-humidity",
+  "episode_id": "E06_SWEAT_HUMIDITY",
+  "pillar": "BODY_HYDRATION",
+  "hook": "Two drops. Which one takes more heat away?",
+  "fps": 60,
+  "metadata": {
+    "title": "What Humidity Does to the Way Sweat Cools You",
+    "description": "Two illustrative skin surfaces, the same temperature and airflow, and one difference: humidity. See why visible sweat and evaporative cooling are not the same. Controlled studies: https://pubmed.ncbi.nlm.nih.gov/42632044/ and https://pubmed.ncbi.nlm.nih.gov/25197888/. #sweat #humidity #bodyscience",
+    "tags": [
+      "sweat",
+      "evaporative cooling",
+      "humidity"
+    ],
+    "pinned_comment": "Did you expect more visible sweat to mean less cooling?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.25,
+        "text": "Two drops of sweat. Same skin, same temperature. Which one takes more heat away?",
+        "caption": "Two drops of sweat. Same skin, same temperature. Which one takes more heat away?",
+        "file": "sweat-humidity-00.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 9.25,
+        "text": "When your body needs to shed heat, sweat glands release moisture onto your skin.",
+        "caption": "When your body needs to shed heat, sweat glands release moisture onto your skin.",
+        "file": "sweat-humidity-01.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 18.25,
+        "text": "The cooling happens when that liquid turns into vapor. Evaporation takes heat from the surface.",
+        "caption": "The cooling happens when that liquid turns into vapor. Evaporation takes heat from the surface.",
+        "file": "sweat-humidity-02.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 27.25,
+        "text": "In drier air, more of that sweat can evaporate. Watch the drop shrink as vapor leaves the skin.",
+        "caption": "In drier air, more of that sweat can evaporate. Watch the drop shrink as vapor leaves the skin.",
+        "file": "sweat-humidity-03.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 36.25,
+        "text": "In more humid air, there’s already more water vapor around you. Less sweat evaporates under the same conditions.",
+        "caption": "In more humid air, there’s already more water vapor around you. Less sweat evaporates under the same conditions.",
+        "file": "sweat-humidity-04.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 45.25,
+        "text": "Sweat can collect and drip off. A visible drip isn't proof that your skin is cooling faster.",
+        "caption": "Sweat can collect and drip off. A visible drip isn't proof that your skin is cooling faster.",
+        "file": "sweat-humidity-05.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 54.25,
+        "text": "The air temperature and airflow here are the same. Only the moisture in the air has changed.",
+        "caption": "The air temperature and airflow here are the same. Only the moisture in the air has changed.",
+        "file": "sweat-humidity-06.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      },
+      {
+        "at": 63.25,
+        "text": "So the next time the air feels sticky, remember: getting wet and cooling down are not the same thing.",
+        "caption": "So the next time the air feels sticky, remember: getting wet and cooling down are not the same thing.",
+        "file": "sweat-humidity-07.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy",
+        "model": "eleven_v4"
+      }
+    ]
+  }
+}
