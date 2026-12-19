@@ -1,0 +1,48 @@
+name: Sweat and Humidity instrumental
+on:
+  push:
+    branches: [codex/stories-sweat-humidity]
+    paths: [.github/workflows/sweat-humidity-music-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: sweat-humidity-music-once
+  cancel-in-progress: false
+jobs:
+  instrumental:
+    if: github.run_attempt == 1 && github.ref_name == 'codex/stories-sweat-humidity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/stories-sweat-humidity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mutagen numpy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Generate one score on the existing paid plan
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: sweat-humidity
+          MS: "72000"
+          PROMPT: "72-second original science documentary instrumental. Soft water-like plucks, understated warm synth texture and light wooden percussion, around 92 BPM. Different subtle tonal colors for the dry and humid side-by-side experiment. End softly and clearly. No vocals or named references; leave room for the narration."
+        run: python scripts/reference_music.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('music-output/original.mp3') != ''
+        with:
+          name: sweat-humidity-music-${{ github.run_id }}
+          path: |
+            music-output/original.mp3
+            public/audio/score-sweat-humidity.mp3
+            public/audio/race-tracks.json
+      - name: Commit only the licensed score and record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/race-tracks.json
+          git add -f public/audio/score-sweat-humidity.mp3
+          git commit -m "Add licensed score for sweat-humidity"
+          git pull --rebase origin codex/stories-sweat-humidity
+          git push origin HEAD:codex/stories-sweat-humidity
