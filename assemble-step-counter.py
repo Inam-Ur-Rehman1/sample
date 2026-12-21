@@ -5,18 +5,22 @@ root=Path.cwd()
 assets=root
 fix=json.loads((assets/'episode-input/timed-fixture.json').read_text())
 vo=fix['race']['voiceover']
-assert len(vo)==8 and fix['id']=='step-counter' and all(c.get('licence','').startswith('commercial:') for c in vo)
+assert len(vo)==8 and fix['id']=='step-counter' and all((c['model'],c['licence'],c['voice'])==('Kokoro-82M','Apache-2.0','am_michael') for c in vo)
 worst=max((vo[i]['at']+vo[i]['dur']-vo[i+1]['at'] for i in range(len(vo)-1)),default=0)
 assert worst<=.14, f'Retime audio cues before muxing; overlap up to {worst:.3f} s'
 assert vo[-1]['at']+vo[-1]['dur']<=72
-music=assets/'public/audio/score-step-counter.mp3'
+music=assets/'public/audio/score-heartbeat-breathing.mp3'
 manifest=json.loads((assets/'public/audio/race-tracks.json').read_text())['tracks']
 licensed=[x for x in manifest if x.get('file')==music.name]
 assert len(licensed)==1
 l=licensed[0]
-assert l['source']=='elevenlabs:music' and l['model']=='music_v2' and l['instrumental'] and l['licence'].startswith('commercial:') and l['music_length_ms']==72000
+assert l['source']=='elevenlabs:music' and l['model']=='music_v2' and l['instrumental'] and l['licence'].startswith('commercial:') and l['music_length_ms']==64000
 assert hashlib.sha256(music.read_bytes()).hexdigest()==l['sha256']
 def run(a):return sp.run(a,check=True)
+source=music
+music=assets/'episode-input/heartbeat-72.wav'
+run(['ffmpeg','-v','error','-y','-i',str(source),'-af','aresample=48000,atempo=0.888888889,apad,atrim=duration=72','-c:a','pcm_s24le',str(music)])
+Path('qa/step-counter-music.json').write_text(json.dumps(dict(source=source.name,source_sha256=l['sha256'],model=l['model'],licence=l['licence'],adapted_sha256=hashlib.sha256(music.read_bytes()).hexdigest(),seconds=72),indent=2))
 with TemporaryDirectory(dir=root) as td:
  D=Path(td); premix=D/'mix.wav'
  cmd=['ffmpeg','-v','error','-y']; filters=[]
@@ -31,7 +35,7 @@ with TemporaryDirectory(dir=root) as td:
  norm='loudnorm=I=-14:TP=-3.1:LRA=7'
  j=json.loads(re.findall(r'\{[^{}]+\}',sp.run(['ffmpeg','-hide_banner','-i',str(premix),'-af',norm+':print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr)[-1])
  params=':'.join(y+'='+j[x] for x,y in zip(('input_i','input_tp','input_lra','input_thresh','target_offset'),('measured_I','measured_TP','measured_LRA','measured_thresh','offset')))
- run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000','-c:a','aac','-b:a','320k','episode-audio.m4a'])
+ run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000,volume=-0.20dB','-c:a','aac','-b:a','320k','episode-audio.m4a'])
 if '--audio-only' in sys.argv:sys.exit()
 parts=root/'parts';parts.mkdir(exist_ok=True)
 def frame_count(p):
@@ -58,7 +62,7 @@ assert abs(float(v['duration'])-72)<.001 and abs(float(a['duration'])-72)<.025 a
 av=sp.run(['ffmpeg','-hide_banner','-i',str(out),'-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True).stderr.rsplit('Summary:',1)[1]
 lu=float(re.search(r'I:\s*([-\d.]+) LUFS',av)[1]);peak=float(re.search(r'Peak:\s*([-\d.]+) dBFS',av)[1]);assert -14.3<=lu<=-13.7 and peak<=-2, (lu,peak)
 meta=fix['metadata'];assert len(meta['title'])<65 and '#shorts' not in json.dumps(meta).lower()
-meta['description']+=' Original AI-generated instrumental.'
+meta['description']+=' Narrated with Kokoro-82M (am_michael). Instrumental adapted from our Heartbeat and Breathing episode.'
 (release/'step-counter.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 receipt={'media':media,'lufs':lu,'true_peak':peak,'files':{p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in release.glob('step-counter.*')}}
 Path('release-qa.json').write_text(json.dumps(receipt,indent=2)+'\n')
