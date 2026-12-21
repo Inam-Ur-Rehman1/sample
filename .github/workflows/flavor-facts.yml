@@ -11,9 +11,21 @@ jobs:
       - run: |
           python - <<'PY'
           import urllib.request,re
-          page=urllib.request.urlopen('https://www.nidcd.nih.gov/health/taste-disorders',timeout=45).read().decode()
-          s=' '.join(re.sub('<[^>]*>', ' ',page).lower().split())
+          import html
+          s=''
+          for slug in ('taste-disorders','smell-disorders'):
+              try:
+                  page=urllib.request.urlopen('https://www.nidcd.nih.gov/health/'+slug,timeout=45).read().decode()
+                  s+=' '+' '.join(html.unescape(re.sub('<[^>]*>', ' ',page)).lower().split())
+              except Exception as e:
+                  print('::warning::'+slug+' '+type(e).__name__)
+          missing=[]
           for word in ['taste buds','sweet','sour','smell','nose','aroma','flavor','texture','temperature']:
-              assert word in s,word
-              print(word,s[s.index(word)-35:s.index(word)+65])
+              if word not in s: missing.append(word)
+              else:
+                  k=s.index(word)
+                  print('::notice::'+word+' '+s[max(0,k-68):k+90].replace('%',' percent'))
+          if missing:
+              print('::error::Missing '+str(missing))
+              raise SystemExit(1)
           PY
