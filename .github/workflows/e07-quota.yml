@@ -1,0 +1,25 @@
+name: E07 read-only quota check
+on:
+  push:
+    branches: [codex/stories-step-counter]
+    paths: [.github/workflows/e07-quota.yml]
+permissions: {}
+jobs:
+  quota:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check available credits without generation
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,datetime
+          req=urllib.request.Request('https://api.elevenlabs.io/v1/user/subscription',headers={'xi-api-key':os.environ['ELEVENLABS_API_KEY']})
+          with urllib.request.urlopen(req,timeout=20) as response:
+              data=json.load(response)
+          print('Available credits',int(data['character_limit'])-int(data['character_count']))
+          reset=data.get('next_character_count_reset_unix')
+          if reset:
+              print('Reset UTC',datetime.datetime.fromtimestamp(int(reset),datetime.timezone.utc).isoformat())
+          PY
