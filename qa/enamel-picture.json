@@ -1,0 +1,34 @@
+{
+  "enamel-part-0.mp4": {
+    "bytes": 893970,
+    "sha256": "5fef03cee6f6031265a709f8f9df9b2fce3a9f7f8d0371b43de81d43ba5cb981"
+  },
+  "enamel-part-1.mp4": {
+    "bytes": 1823623,
+    "sha256": "375f931094dba4117fb7ad1e765edd407edd5521b4fe7b1727b465a645ce98f4"
+  },
+  "enamel-part-2.mp4": {
+    "bytes": 2554490,
+    "sha256": "5312cdf7760608e04bd7da12b4778e0691ded52fa77a4a159af257c5bb818697"
+  },
+  "enamel-part-3.mp4": {
+    "bytes": 2259438,
+    "sha256": "7b03f76a2549f4ca72acf6c7a736b5e599917f5b356a377e6565654c9816f4d3"
+  },
+  "enamel-part-4.mp4": {
+    "bytes": 1823443,
+    "sha256": "12023ec75a31348834d7577ee6f35b13c24c6a1b695b6a63ed5080631b7654a2"
+  },
+  "enamel-part-5.mp4": {
+    "bytes": 1961625,
+    "sha256": "8026ea47978c3f78171bddba149378aab2d6f86d049889d91987b9c8fbe3c43d"
+  },
+  "enamel-part-6.mp4": {
+    "bytes": 1620363,
+    "sha256": "313768dd0b80a3ed846edfab667eef47c404e5788829fc7fc4f40ebe838cae3c"
+  },
+  "enamel-part-7.mp4": {
+    "bytes": 887282,
+    "sha256": "f4a73ae879f02934bcc9267cf9a479266c436d4f6b138ff2558ea0961bc340b3"
+  }
+}
