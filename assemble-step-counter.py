@@ -25,7 +25,8 @@ with TemporaryDirectory(dir=root) as td:
   cmd+=['-i',str(p)]
   filters.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={round(cue["at"]*1000)}:all=1[v{i}]')
  cmd+=['-i',str(music)]; n=len(vo)
- filters += [f'[{n}:a]atrim=duration=72,aresample=48000,volume=-9dB,afade=t=out:st=71.1:d=0.9[m]', ''.join(f'[v{i}]' for i in range(n))+f'[m]amix=inputs={n+1}:normalize=0,acompressor=threshold=0.18:ratio=2.4:attack=4:release=95,apad,atrim=end=72[x]']
+ from step_counter_mix import premix_graph
+ filters += premix_graph(n)
  run(cmd+['-filter_complex',';'.join(filters),'-map','[x]','-c:a','pcm_f32le',str(premix)])
  norm='loudnorm=I=-14:TP=-3.1:LRA=7'
  j=json.loads(re.findall(r'\{[^{}]+\}',sp.run(['ffmpeg','-hide_banner','-i',str(premix),'-af',norm+':print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr)[-1])
