@@ -19,6 +19,9 @@ jobs:
                   s+=' '+' '.join(html.unescape(re.sub('<[^>]*>', ' ',page)).lower().split())
               except Exception as e:
                   print('::warning::'+slug+' '+type(e).__name__)
+          evidence=re.findall(r".{0,115}\b(?:stuffy|blocked|congested|channel)\b.{0,130}",s)
+          assert evidence
+          for sentence in evidence[:5]:print("::notice::"+sentence)
           missing=[]
           for word in ['taste buds','sweet','sour','smell','nose','aroma','flavor','texture','temperature']:
               if word not in s: missing.append(word)

@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8"><title>Sample E12 • Flavor</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const red=new T.MeshStandardMaterial({color:0xe82e48,roughness:.36,emissive:0x400014});
+const leaf=new T.MeshStandardMaterial({color:0x58dc87});
+function berry(g,x,y,size){
+ const b=new T.Group();g.add(b);b.position.set(x,y,0);b.scale.setScalar(size);
+ const geo=new T.SphereGeometry(1,48,32),a=geo.attributes.position;
+ for(let j=0;j<a.count;j++){
+ let k=.74+.27*a.getY(j);a.setXYZ(j,a.getX(j)*k,a.getY(j),a.getZ(j)*k)
+ }
+ geo.computeVertexNormals();b.add(new T.Mesh(geo,red));
+ for(let j=-3;j<4;j++){
+ let h=j*.246,r=Math.sqrt(1-h*h)*(.74+.27*h),n=Math.ceil(19*r);
+ for(let k=0;k<n;k++){let q=k*tau/n+j*.31;ell(amber,b,r*Math.cos(q),h,r*Math.sin(q),.035,.058,.035)}
+ }
+ for(let j=0;j<7;j++){let q=tau*j/7;beam(b,[0,1,0],[.55*Math.sin(q),.79,.55*Math.cos(q)],.095,leaf)}
+ beam(b,[0,.96,0],[.08,1.24,0],.045,leaf);return b
+}
+const fruits=[berry(groups[0],0,-.12,.96),berry(groups[3],-.69,0,.58),berry(groups[7],0,0,.76)];
+const apple=groups[3];for(let s of [-1,1])ell(leaf,apple,.66+s*.125,0,0,.42,.51,.46);
+beam(apple,[.66,.45,0],[.56,.79,0],.041,amber);
+const bud=groups[1];ell(glass,bud,0,-.19,0,.8,.92,.61);
+for(let j=-3;j<=3;j++)ell(j%2?light:moonMat,bud,j*.171,-.18,0,.092,.7,.12).rotation.z=j*.11;
+const dissolved=Array.from({length:14},()=>ell(amber,bud,0,0,.22,.045,.045,.045));
+for(let s of [-1,1]){
+ const g=groups[2];ell(glass,g,s*.64,0,0,.56,.56,.56);
+ if(s<0){let a=new T.Mesh(new T.BoxGeometry(.51,.51,.51),moonMat);g.add(a);a.position.x=-.64;a.rotation.set(.43,.55,0)}
+ else{ell(amber,g,.64,0,0,.29,.41,.27).rotation.z=-.55}
+}
+const plumes=[];
+for(let j=0;j<5;j++){
+ const p=groups[4];ell(red,p,(j-2)*.31,-.62,0,.21,.18+(j%2)*.13,.31);
+ plumes.push(Array.from({length:5},()=>ell(amber,p,0,0,.14,.04,.04,.04)))
+}
+const paths=[],dots=[];
+for(let i of [5,6]){
+ const p=groups[i];
+ tube(p,[[.61,-1.07,0],[.57,-.82,0],[-.5,-.82,0],[-.78,-.68,0],[-.8,-.39,0],[-.68,-.2,0],[-1.06,-.09,0],[-.62,.55,0],[-.56,.96,0],[.26,1.2,0],[.94,.77,0],[1.06,-.11,0],[.87,-1.09,0]],.038,moonMat);
+ tube(p,[[-.78,-.41,0],[.23,-.4,0]],.065,red);
+ paths[i]=tube(p,[[-.54,-.33,.08],[.36,-.28,.08],[.42,.34,.08],[-.17,.53,.08],[-.68,.16,.08]],.135,glass);
+ for(let j=0;j<6;j++)ell(light,p,j*.116-.39,.69,0,.044,.083,.06);
+ dots[i]=Array.from({length:16},()=>ell(amber,p,0,0,.21,.041,.041,.041));
+ if(i===6)ell(red,p,.4,.064,.1,.175,.155,.14)
+}
+const labels=['STILL SWEET?','INSIDE A TASTE BUD','TWO TASTES','WHICH FRUIT?','CHEWING RELEASES','A HIDDEN ROUTE','A STUFFY NOSE','ONE FLAVOR'];
+const facts=['WHERE DID THE FLAVOR GO?','DISSOLVED IN SALIVA','SWEET   +   SOUR','BOTH CAN BE SWEET AND TART','AROMA MOLECULES','THROAT TO NOSE','LESS AROMA GETS THROUGH','TASTE   +   SMELL'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach((g,j)=>g.visible=i===j);
+ figure.rotation.y=.31*Math.sin(.9*t);figure.rotation.x=.08*Math.cos(t);
+ fruits.forEach(b=>b.rotation.y=t*.47);
+ dissolved.forEach((a,j)=>a.position.set(.38*Math.cos(3*j+t),1.14-(u*.4+j*.19)%.82,.16));
+ groups[2].children[1].rotation.y=t;
+ plumes.forEach((row,j)=>row.forEach((a,k)=>{let f=(k/5+u*.39+j*.11)%1;a.position.set((j-2)*.31+.09*Math.sin(t*4+k+j),-.44+f*1.49,.14);a.scale.setScalar(.057*Math.sin(Math.PI*f))}));
+ if(i===5||i===6)dots[i].forEach((a,j)=>{let f=(j/16+u*.26)%1;a.position.copy(paths[i].getPointAt(f));a.visible=i===5||a.position.y<-.07;a.position.z+=.09});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ if(i===7)for(let [j,s] of ['SMELL','TASTE','TEXTURE','TEMPERATURE'].entries()){
+ let a=j*tau/4+.14*Math.sin(t);let x=360+177*Math.cos(a),y=548+197*Math.sin(a);
+ fill(x-75,y-22,150,44,18,'#092636');line(x,y,s,22,cyan)
+ }
+ line(360,91,'FLAVOR    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED VIEW   /   NOT TO SCALE',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
