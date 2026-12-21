@@ -1,0 +1,62 @@
+{
+  "id": "flavor",
+  "episode_id": "E12_FLAVOR",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Why does a strawberry taste less like a strawberry when your nose is stuffed up? You might still notice the sweetness.",
+  "metadata": {
+    "title": "Why Food Tastes Bland With a Stuffy Nose",
+    "description": "Follow strawberry aroma from the mouth to the nose. Simplified anatomy. Source: NIDCD, https://www.nidcd.nih.gov/health/taste-disorders . Original 3D animation with AI narration.",
+    "tags": [
+      "flavor",
+      "smell",
+      "taste buds"
+    ],
+    "pinned_comment": "Which food tastes most different when you have a cold?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Why does a strawberry taste less like a strawberry when your nose is stuffed up? You might still notice the sweetness.",
+        "file": "flavor-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Take a bite. Substances from the fruit dissolve in saliva and reach tiny sensory cells inside your taste buds.",
+        "file": "flavor-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Those cells send messages to your brain. For this berry, two tastes stand out. Sweetness, and a little sourness.",
+        "file": "flavor-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "But sweet and sour could describe an apple, too. So how do you know which fruit you're eating?",
+        "file": "flavor-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "Watch what happens as you chew. The crushed fruit releases tiny aroma molecules that can travel up behind your mouth.",
+        "file": "flavor-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "There's a passage from your throat to your nose. Aroma molecules reach smell receptors high inside your nasal cavity.",
+        "file": "flavor-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "With a stuffy nose, that route can get blocked. Less aroma reaches those receptors, so familiar foods can seem bland.",
+        "file": "flavor-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Your brain combines smell with taste, texture and temperature. Together, those clues give that strawberry its familiar flavor.",
+        "file": "flavor-07.mp3"
+      }
+    ]
+  }
+}

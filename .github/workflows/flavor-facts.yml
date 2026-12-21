@@ -1,0 +1,19 @@
+name: E12 verify flavor mechanisms
+on:
+  push:
+    branches: [codex/stories-flavor]
+    paths: [.github/workflows/flavor-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re
+          page=urllib.request.urlopen('https://www.nidcd.nih.gov/health/taste-disorders',timeout=45).read().decode()
+          s=' '.join(re.sub('<[^>]*>', ' ',page).lower().split())
+          for word in ['taste buds','sweet','sour','smell','nose','aroma','flavor','texture','temperature']:
+              assert word in s,word
+              print(word,s[s.index(word)-35:s.index(word)+65])
+          PY
