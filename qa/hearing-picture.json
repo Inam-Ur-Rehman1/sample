@@ -1,0 +1,34 @@
+{
+  "hearing-part-0.mp4": {
+    "bytes": 693236,
+    "sha256": "a6533f8ae65d40476000715c6bc688b9dfa3057a9f2675aeecb77119cb7ecc52"
+  },
+  "hearing-part-1.mp4": {
+    "bytes": 1714506,
+    "sha256": "daaaec54cbad05039e40c31f4654a7cb29c638828b54144a14490ead41ee7914"
+  },
+  "hearing-part-2.mp4": {
+    "bytes": 963334,
+    "sha256": "d9db2e740f908e6d09b2d99fe15ad89c7d6856e3078da30ee6a50688baf17070"
+  },
+  "hearing-part-3.mp4": {
+    "bytes": 1167105,
+    "sha256": "85d01eb7d058748b8c3f15944ad15f1ac0df8f4bf408071aa3d8fda325ac6d81"
+  },
+  "hearing-part-4.mp4": {
+    "bytes": 1900491,
+    "sha256": "eb22921168eecbccd630c55da0d551b81ce46cfe83068efcf1758ee6c3a6d6f7"
+  },
+  "hearing-part-5.mp4": {
+    "bytes": 1239768,
+    "sha256": "2cab86ed1ae6b383abb8f65c478c4ccf17096c8e8165759b445ffb0b200b2026"
+  },
+  "hearing-part-6.mp4": {
+    "bytes": 2302958,
+    "sha256": "9b5557e607cf18dc49d4dd06ced8926b271cffb9b0e8db0334cf5ce0e059900f"
+  },
+  "hearing-part-7.mp4": {
+    "bytes": 1012811,
+    "sha256": "36c13d311477c08462b524c8679815bf091ded948e72f89a36d1db34372d10ae"
+  }
+}
