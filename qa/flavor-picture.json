@@ -1,0 +1,34 @@
+{
+  "flavor-part-0.mp4": {
+    "bytes": 1477040,
+    "sha256": "eb3f9a5831ea7cd50e7c2140d7642111253b9cec83473460850679d52e5ed842"
+  },
+  "flavor-part-1.mp4": {
+    "bytes": 1330866,
+    "sha256": "17cbe38a2c2226fd24e8b1efefe22f1b23d1763717067d979db5c6242c67d86e"
+  },
+  "flavor-part-2.mp4": {
+    "bytes": 959395,
+    "sha256": "dc8ace0c95f20f467cb93ed1c75214a5ed87cbdeb1d3a4c27c5069b4371d2e84"
+  },
+  "flavor-part-3.mp4": {
+    "bytes": 1191599,
+    "sha256": "d0993dcdb71569dbbd677dc3ee4747678ead456c2870a7a2d375d74800ef9ff6"
+  },
+  "flavor-part-4.mp4": {
+    "bytes": 1075458,
+    "sha256": "6efccbbbdb9e98e55ce842d88ee12b1a3cf9fef90790d71327c8d07ef95ac133"
+  },
+  "flavor-part-5.mp4": {
+    "bytes": 1384271,
+    "sha256": "4c5e9d912ee44f73dd8831618778b6eac6abb8b30a48182d68c96844fc97d188"
+  },
+  "flavor-part-6.mp4": {
+    "bytes": 1206623,
+    "sha256": "d2b931188d3edd5e63669b84a8028a445723b4f79f4a69691a15da537980463b"
+  },
+  "flavor-part-7.mp4": {
+    "bytes": 1670279,
+    "sha256": "24c940bbe2719867c9c9312e72e977e4afb150795858607e8059e5dff6a316a2"
+  }
+}
