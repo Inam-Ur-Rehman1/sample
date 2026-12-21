@@ -29,4 +29,6 @@ jobs:
           git add config/fixtures/flavor.json
           git add -f public/voiceovers/flavor-*.mp3
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'E12 local Kokoro narration with token timings'
+          git fetch origin codex/stories-flavor
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com rebase FETCH_HEAD
           git push origin HEAD:codex/stories-flavor
