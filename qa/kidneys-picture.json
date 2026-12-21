@@ -1,0 +1,34 @@
+{
+  "kidneys-part-0.mp4": {
+    "bytes": 1557547,
+    "sha256": "5adbb5475e1f226330247ea660fa8a0ecb998e209961cc6866bfe9139f5db50c"
+  },
+  "kidneys-part-1.mp4": {
+    "bytes": 1160540,
+    "sha256": "f19b659a1b258c7a866ac76e5730f9da56ade35424716433ee3126ee1c235c67"
+  },
+  "kidneys-part-2.mp4": {
+    "bytes": 1422405,
+    "sha256": "0b3ff30f6d3f80b310fb148986ef9c8379fcccb24eb34ed490b8b9e3de0e21dc"
+  },
+  "kidneys-part-3.mp4": {
+    "bytes": 1432430,
+    "sha256": "9281d1efc60ae3e70920bd0592e83bd2f3dee7e175423513bff235a10e2b54db"
+  },
+  "kidneys-part-4.mp4": {
+    "bytes": 1438279,
+    "sha256": "f513eb625b7ee9494f0c288b5a5c3025645f59a3f8a0d36e9aab3a962fa836b9"
+  },
+  "kidneys-part-5.mp4": {
+    "bytes": 1634098,
+    "sha256": "367c625fe10d2bad9eda920baa7a3030334625242141587ef88d33c1709a7a89"
+  },
+  "kidneys-part-6.mp4": {
+    "bytes": 1622004,
+    "sha256": "d4c9fbb07ca6980248c5289a3b5e3b8702df4b84f518822d7adc86158385a3f9"
+  },
+  "kidneys-part-7.mp4": {
+    "bytes": 1391965,
+    "sha256": "463b44f1cae1c7a65a17074012bfacd17279eea5349ee5fae0cdd23e5fcaa63d"
+  }
+}
