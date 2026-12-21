@@ -1,6 +1,7 @@
 import json, subprocess
 from pathlib import Path
 assets=Path('episode-input')
+assets.mkdir(exist_ok=True)
 src=json.loads(Path('config/fixtures/step-counter.json').read_text())
 assert src['id']=='step-counter' and src['episode_id']=='E07_STEP_COUNTER'
 cuts=[0,9,18,27,36,45,54,63,72]

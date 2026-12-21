@@ -34,8 +34,21 @@ jobs:
       - name: Voice the requested fixtures (paid-plan check first; the key is never printed)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python scripts/generate-race-vo.py $(python -c "import json;print(' '.join(json.load(open('config/vo-request.json'))['fixtures']))")
+        run: |
+          if [[ "$GITHUB_REF_NAME" == "codex/stories-step-counter" ]]; then
+            python scripts/step_counter_voice.py
+            exit 0
+          fi
+          python scripts/generate-race-vo.py $(python -c "import json;print(' '.join(json.load(open('config/vo-request.json'))['fixtures']))")
 
+      - name: Preserve E07 progress if narration stops early
+        if: failure() && github.ref_name == 'codex/stories-step-counter'
+        uses: actions/upload-artifact@v4
+        with:
+          name: step-counter-progress-${{ github.run_id }}
+          path: |
+            public/voiceovers/step-counter-*.mp3
+            config/fixtures/step-counter.json
       - name: Commit the clips
         run: |
           git config user.name "github-actions[bot]"
