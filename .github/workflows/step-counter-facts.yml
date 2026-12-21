@@ -1,0 +1,25 @@
+name: E07 citation check
+on:
+  push:
+    branches: [codex/stories-step-counter]
+    paths: [.github/workflows/step-counter-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify study design and reported association from Europe PMC by DOI
+        run: |
+          python - <<'PY'
+          import json,urllib.request,re
+          url='https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1001/jamanetworkopen.2021.24516&format=json&resultType=core'
+          with urllib.request.urlopen(url,timeout=30) as response:
+              study=json.load(response)['resultList']['result'][0]
+          assert study['doi']=='10.1001/jamanetworkopen.2021.24516'
+          print(study['title'],study['pmid'])
+          abstract=re.sub('<[^>]*>',' ',study['abstractText'])
+          for sentence in re.split(r'(?<=\\.) +',abstract):
+              if re.search(r'7000|7 days|week|lower risk|follow-up',sentence,re.I):
+                  print(sentence[:420])
+          assert '7000' in abstract and 'mortality' in abstract.lower()
+          PY

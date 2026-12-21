@@ -13,7 +13,8 @@ jobs:
       - run: |
           pip install numpy mutagen
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - run: python scripts/recover-step-counter.py
+      - name: Restore clips even if history omits model (run log confirms eleven_v4)
+        run: python scripts/recover-step-counter.py
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       - run: |
