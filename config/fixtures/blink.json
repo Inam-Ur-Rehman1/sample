@@ -1,0 +1,62 @@
+{
+  "id": "blink",
+  "episode_id": "E08_BLINK",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Your eyes are wet right now, even if you haven't cried all day. Watch what happens when you blink.",
+  "metadata": {
+    "title": "Where Do Your Tears Go When You Blink?",
+    "description": "Follow a tear from the gland above your eye to the drain beside your nose. Simplified anatomy. Source: National Eye Institute, https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work/how-tears-work . Original 3D animation with AI narration.",
+    "tags": [
+      "eyes",
+      "tear film",
+      "blinking"
+    ],
+    "pinned_comment": "Did you know your eyes drain into your nose?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Your eyes are wet right now, even if you haven't cried all day. Watch what happens when you blink.",
+        "file": "blink-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Each time your upper lid sweeps down and opens again, it spreads a thin film of tears across your eye.",
+        "file": "blink-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "That film helps keep the surface smooth. Light passes through it on the way into your eye, helping you see clearly.",
+        "file": "blink-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "So where does the liquid come from? Look above the outer corner of your eye. That's where a tear gland sits.",
+        "file": "blink-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "The gland supplies the watery part of your tears. That water helps wash away tiny particles, like specks of dust.",
+        "file": "blink-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Water needs a little help staying put. Glands in your eyelids release oil that slows down evaporation from the surface.",
+        "file": "blink-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "And where do used tears go? Look near your nose. Tiny openings along the eyelids lead into drainage channels.",
+        "file": "blink-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Those channels carry tears into your nose. That's one reason your nose can run when you cry. Now, blink again.",
+        "file": "blink-07.mp3"
+      }
+    ]
+  }
+}
