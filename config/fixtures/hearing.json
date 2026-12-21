@@ -1,0 +1,62 @@
+{
+  "id": "hearing",
+  "episode_id": "E09_HEARING",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Hear that tap? By the time you recognize it, your ear has turned tiny movements in the air into electrical signals.",
+  "metadata": {
+    "title": "How Your Ear Turns a Tap Into Sound",
+    "description": "Follow one tap through the eardrum, middle ear and cochlea. Simplified anatomy and slowed motion. Source: NIDCD, https://www.nidcd.nih.gov/health/how-do-we-hear . Original 3D animation with AI narration.",
+    "tags": [
+      "hearing",
+      "sound waves",
+      "cochlea"
+    ],
+    "pinned_comment": "What was the quietest sound you noticed today?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Hear that tap? By the time you recognize it, your ear has turned tiny movements in the air into electrical signals.",
+        "file": "hearing-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Start at the table. A tap makes the surface vibrate. Those vibrations send a sound wave through the air.",
+        "file": "hearing-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Your outer ear collects that wave and directs it down the ear canal. At the far end sits your eardrum.",
+        "file": "hearing-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "The eardrum moves back and forth. On the other side, three tiny bones pass that motion along and amplify it.",
+        "file": "hearing-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "The last bone pushes against a small opening into the inner ear. Inside that spiral, called the cochlea, fluid moves.",
+        "file": "hearing-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "A wave travels along a membrane inside the cochlea. Different parts respond best to different pitches, from high to low.",
+        "file": "hearing-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Sensory cells ride that wave. Tiny bundles on top bend, opening channels that let charged particles enter the cells.",
+        "file": "hearing-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Your auditory nerve carries electrical signals to your brain. Your brain makes sense of them. And there's that tap again.",
+        "file": "hearing-07.mp3"
+      }
+    ]
+  }
+}
