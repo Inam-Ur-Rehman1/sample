@@ -1,0 +1,62 @@
+{
+  "id": "kidneys",
+  "episode_id": "E10_KIDNEYS",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Your kidneys filter water out of your blood. Then they take most of it right back. Why do both?",
+  "metadata": {
+    "title": "Why Your Kidneys Take Water Back",
+    "description": "Follow a drop through a nephron. Simplified anatomy, not to scale. Source: NIDDK, https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work . Original 3D animation with AI narration.",
+    "tags": [
+      "kidneys",
+      "nephron",
+      "filtration"
+    ],
+    "pinned_comment": "Which part surprised you more, filtering or taking water back?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Your kidneys filter water out of your blood. Then they take most of it right back. Why do both?",
+        "file": "kidneys-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Follow one drop of water. It arrives in a kidney through an artery that branches into smaller blood vessels.",
+        "file": "kidneys-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Zoom in. Each kidney has about a million tiny filtering units called nephrons. Our drop enters one of them.",
+        "file": "kidneys-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "Inside a little cluster of blood vessels, water and small molecules pass through a filter. Blood cells stay behind.",
+        "file": "kidneys-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "Here's the catch. Along with waste, the filter lets useful things through too. So the next step is sorting.",
+        "file": "kidneys-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "The filtered fluid flows along a tiny tube. Nearby blood vessels pick up most of the water and useful nutrients.",
+        "file": "kidneys-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Our drop is back in the bloodstream. Meanwhile, extra water and waste left in the tube become part of your urine.",
+        "file": "kidneys-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "That urine travels down to your bladder. So the filter lets water through, and the tube helps bring most of it back.",
+        "file": "kidneys-07.mp3"
+      }
+    ]
+  }
+}

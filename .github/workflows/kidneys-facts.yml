@@ -1,0 +1,19 @@
+name: E10 verify kidneys mechanisms
+on:
+  push:
+    branches: [codex/stories-kidneys]
+    paths: [.github/workflows/kidneys-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re
+          page=urllib.request.urlopen('https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work',timeout=45).read().decode()
+          s=' '.join(re.sub('<[^>]*>', ' ',page).lower().split())
+          for word in ['artery','million','nephron','blood cells','tubule','water','nutrients','urine','bladder']:
+              assert word in s,word
+              print(word,s[s.index(word)-35:s.index(word)+65])
+          PY
