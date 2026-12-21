@@ -1,0 +1,62 @@
+{
+  "id": "enamel",
+  "episode_id": "E11_ENAMEL",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Can a tooth repair itself? Look closely at this white spot. What happens next depends on whether the surface stays intact.",
+  "metadata": {
+    "title": "Can a Tooth Repair Itself?",
+    "description": "Early enamel mineral loss can reverse. A cavity needs dental care. Simplified animation. Source: NIDCR, https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process . Original 3D animation with AI narration.",
+    "tags": [
+      "enamel",
+      "dental health",
+      "fluoride"
+    ],
+    "pinned_comment": "What surprised you about the role of saliva?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Can a tooth repair itself? Look closely at this white spot. What happens next depends on whether the surface stays intact.",
+        "file": "enamel-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "That hard outer layer is enamel. Zoom in, and you'll find a sticky film called plaque sitting on top.",
+        "file": "enamel-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Every time you sip a sugary drink, bacteria in that film can use the sugar to make acids.",
+        "file": "enamel-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "Those acids pull minerals out of the enamel. Over time, a patch that loses minerals can start looking chalky white.",
+        "file": "enamel-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "Now watch the arrows change direction. Your saliva carries calcium and phosphate, minerals that can move back into weakened enamel.",
+        "file": "enamel-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Fluoride in toothpaste helps that repair process. It also makes enamel more resistant to the next round of acid.",
+        "file": "enamel-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "But if mineral loss keeps winning, the surface can break down. Once a hole forms, a dentist needs to treat it.",
+        "file": "enamel-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "So give your teeth breaks between sugary drinks. Brush twice a day with fluoride toothpaste to help protect that surface.",
+        "file": "enamel-07.mp3"
+      }
+    ]
+  }
+}
