@@ -1,0 +1,62 @@
+{
+  "id": "light-path",
+  "episode_id": "E13_LIGHT_PATH",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Look at this yellow star. Does a tiny picture of it travel from your eye to your brain? Here's the surprise.",
+  "metadata": {
+    "title": "How Light Becomes an Image",
+    "description": "Follow light from a star on your screen to the retina, then follow electrical signals toward the brain. Simplified anatomy. Source: National Eye Institute, https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work . Original 3D animation with AI narration.",
+    "tags": [
+      "vision",
+      "retina",
+      "optic nerve"
+    ],
+    "pinned_comment": "Which part of the eye surprised you most?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Look at this yellow star. Does a tiny picture of it travel from your eye to your brain? Here's the surprise.",
+        "file": "light-path-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Light from the star first passes through the cornea. That clear dome at the front of your eye bends the light.",
+        "file": "light-path-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Next comes the pupil. It looks like a black dot, but it's actually an opening that lets light through.",
+        "file": "light-path-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "Watch the colored ring around that opening. It's called the iris. It adjusts how much light enters your eye.",
+        "file": "light-path-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "Just behind the pupil sits a clear lens. Together, the lens and cornea focus light onto the retina.",
+        "file": "light-path-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "The retina lines the back of your eye. Special cells there, called photoreceptors, turn light into electrical signals.",
+        "file": "light-path-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Those signals pass through other cells in the retina. Then the optic nerve carries information toward your brain.",
+        "file": "light-path-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "So what travels down that nerve? Electrical signals. Your brain uses them to build the image you see. There's the star again.",
+        "file": "light-path-07.mp3"
+      }
+    ]
+  }
+}
