@@ -1,0 +1,24 @@
+name: Restore E07 clips from history
+on:
+  push:
+    branches: [codex/stories-step-counter]
+    paths: [.github/workflows/step-counter-recover.yml]
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install numpy mutagen
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: python scripts/recover-step-counter.py
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - run: |
+          git add config/fixtures/step-counter.json
+          for f in public/voiceovers/step-counter-0[012].mp3; do if test -f "$f"; then git add -f "$f"; fi; done
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Recover existing licensed E07 narration without generation"
+          git push origin HEAD:codex/stories-step-counter
