@@ -1,0 +1,78 @@
+{
+  "id": "step-counter",
+  "episode_id": "E07_STEP_COUNTER",
+  "pillar": "MOVEMENT_HABITS",
+  "fps": 60,
+  "hook": "Your watch says nine thousand nine hundred and ninety-nine steps. One more, and the whole screen celebrates.",
+  "metadata": {
+    "title": "What Changes on Your 10,000th Step?",
+    "description": "A tracker goal and an observational study answer different questions. Educational only. Source: Paluch et al., JAMA Network Open (2021), https://doi.org/10.1001/jamanetworkopen.2021.24516 . Original 3D animation with AI narration. #walking #movement",
+    "tags": [
+      "walking",
+      "daily steps",
+      "physical activity"
+    ],
+    "pinned_comment": "Which everyday walk surprises you most on your tracker?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Your watch says nine thousand nine hundred and ninety-nine steps. One more, and the whole screen celebrates.",
+        "caption": "Your watch says nine thousand nine hundred and ninety-nine steps. One more, and the whole screen celebrates.",
+        "file": "step-counter-00.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 9.12,
+        "text": "What changed inside your body on that last step? Nothing magical. The celebration was programmed into the watch.",
+        "caption": "What changed inside your body on that last step? Nothing magical. The celebration was programmed into the watch.",
+        "file": "step-counter-01.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 18.12,
+        "text": "Take a look at how scientists actually study walking. In one study, middle-aged adults wore movement trackers for a week.",
+        "caption": "Take a look at how scientists actually study walking. In one study, middle-aged adults wore movement trackers for a week.",
+        "file": "step-counter-02.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 27.12,
+        "text": "Researchers then followed those people for years. They compared groups based on how many steps they averaged each day.",
+        "caption": "Researchers then followed those people for years. They compared groups based on how many steps they averaged each day.",
+        "file": "step-counter-03.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 36.12,
+        "text": "People averaging at least seven thousand daily steps had a lower risk of dying during follow-up than those who walked less.",
+        "caption": "People averaging at least seven thousand daily steps had a lower risk of dying during follow-up than those who walked less.",
+        "file": "step-counter-04.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 45.12,
+        "text": "That’s a link, not proof that walking alone caused the difference. Health can also affect how much someone walks.",
+        "caption": "That’s a link, not proof that walking alone caused the difference. Health can also affect how much someone walks.",
+        "file": "step-counter-05.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 54.12,
+        "text": "So should your watch celebrate at seven thousand instead? That would just turn another research number into a finish line.",
+        "caption": "So should your watch celebrate at seven thousand instead? That would just turn another research number into a finish line.",
+        "file": "step-counter-06.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      },
+      {
+        "at": 63.12,
+        "text": "Think back to that last step. The watch celebrated once. But the walk to the shop counted, too.",
+        "caption": "Think back to that last step. The watch celebrated once. But the walk to the shop counted, too.",
+        "file": "step-counter-07.mp3",
+        "voice": "3m7vfX9Fk5ZT5FdTpGPy"
+      }
+    ]
+  }
+}
