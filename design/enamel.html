@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><title>Sample E11 • Enamel</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const ivory=new T.MeshStandardMaterial({color:0xdaf5f3,roughness:.36});
+const spot=new T.MeshBasicMaterial({color:0xffffff});
+const coral=new T.MeshStandardMaterial({color:0xff6759,emissive:0x742912});
+function tooth(p){
+ const s=new T.Shape();s.moveTo(0,.86);
+ s.bezierCurveTo(-.8,1.2,-1.02,.71,-.72,.07);
+ s.bezierCurveTo(-.59,-.24,-.67,-1.14,-.41,-1.14);
+ s.bezierCurveTo(-.22,-1.14,-.23,-.23,0,-.22);
+ s.bezierCurveTo(.23,-.23,.22,-1.14,.41,-1.14);
+ s.bezierCurveTo(.67,-1.14,.59,-.24,.72,.07);
+ s.bezierCurveTo(1.02,.71,.8,1.2,0,.86);
+ const geo=new T.ExtrudeGeometry(s,{depth:.45,bevelThickness:.19,bevelSize:.09,bevelSegments:10,curveSegments:24});
+ geo.center();p.add(new T.Mesh(geo,moonMat));
+}
+tooth(groups[0]);tooth(groups[7]);
+ell(spot,groups[0],.32,.45,.42,.165,.111,.023);
+const blocks=[];
+for(let i=1;i<=6;i++){
+ const g=groups[i];blocks[i]=[];
+ for(let k=-5;k<=5;k++)for(let j=0;j<4;j++){
+  const h=new T.Mesh(new T.CylinderGeometry(.121,.119,.54,6),j===3?cloth:j?moonMat:ivory);
+  h.rotation.x=Math.PI/2;h.position.set(k*.204,.02-j*.218+.109*(Math.abs(k)%2),0);
+  g.add(h);blocks[i].push({k,j,h})
+ }
+ if(i<4){
+  ell(glass,g,0,.34,0,1.16,.22,.38);
+  for(let n=0;n<9;n++)ell(amber,g,(n-4)*.228,.34+.05*Math.sin(n*8),.23,.096,.056,.062).rotation.z=n*2
+ }
+}
+const sugar=Array.from({length:6},(_,j)=>{
+ const a=new T.Mesh(new T.BoxGeometry(.105,.105,.105),ivory);groups[2].add(a);return a
+});
+const drops=Array.from({length:12},(_,j)=>ell(coral,groups[2],(j-5.5)*.157,.18,.34,.038,.038,.038));
+const beads=[3,4,5].map(i=>Array.from({length:12},(_,j)=>ell(i===3?amber:light,groups[i],(j-5.5)*.136,0,.37,.047,.047,.047)));
+const brush=new T.Group();groups[7].add(brush);
+beam(brush,[-.43,0,0],[1.42,0,0],.105,light);
+for(let j=-4;j<=4;j++)beam(brush,[j*.09,0,0],[j*.09,-.31,0],.04,ivory);
+const labels=['CAN IT REPAIR?','ABOVE THE ENAMEL','AFTER A SWEET SIP','MINERALS LEAVE','MINERALS RETURN','FLUORIDE HELPS','A CAVITY FORMS','PROTECT THE SURFACE'];
+const facts=['A WHITE SPOT','STICKY PLAQUE','BACTERIA MAKE ACID','EARLY DECAY','CALCIUM + PHOSPHATE','STRONGER DEFENSE','NEEDS DENTAL CARE','BRUSH TWICE A DAY'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach((g,j)=>g.visible=i===j);
+ figure.rotation.y=.32*Math.sin(.81*t);figure.rotation.x=.11*Math.cos(t);
+ groups[7].scale.setScalar(.74);groups[7].position.y=-.15;
+ brush.position.set(-.29+.39*Math.sin(u*7),1.21+.043*Math.cos(u*7),.21);
+ sugar.forEach((a,j)=>{a.position.set((j-2.5)*.31,1.04-(u*.47+j*.13)%.62,.22);a.rotation.set(t,j+t,j)});
+ drops.forEach((a,j)=>a.position.y=.32-(u*.32+j*.13)%.35);
+ if(i>=3&&i<=5)beads[i-3].forEach((a,j)=>{let f=(u*.41+j*.28)%1;a.position.y=.02+.92*(i===3?f:1-f)});
+ if(i>=3&&i<=6)for(let {k,j,h} of blocks[i]){
+  let center=Math.abs(k)<=2&&j<2;
+  h.visible=!(i===6&&Math.abs(k)<=1&&j<Math.min(2,Math.floor(u/2.4)));
+  h.material=center&&i!==6?(i===5?light:(i===3?u>3:i===4&&u<5)?spot:ivory):j===3?cloth:j?moonMat:ivory
+ }
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ if(i===0){let v=V(.32,.45,.42).applyMatrix4(figure.matrixWorld).project(cam);arc(360+360*v.x,540-640*v.y,44+5*Math.sin(t*4),0,tau,gold,4)}
+ if(i===1){line(360,380,'PLAQUE',26,gold);line(360,721,'ENAMEL',26)}
+ if(i===3||i===4)for(let x of [192,528])line(x,447+10*Math.sin(4*u),i===3?'↑':'↓',64,i===3?gold:cyan,'system-ui');
+ if(i===5)line(360,345,'FLUORIDE',26,cyan);
+ if(i===6&&u>2.4)line(360,428,'↓',62,gold,'system-ui');
+ line(360,91,'ENAMEL    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED VIEW   /   NOT TO SCALE',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],39,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
