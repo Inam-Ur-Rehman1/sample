@@ -18,8 +18,9 @@ jobs:
           assert study['doi']=='10.1001/jamanetworkopen.2021.24516'
           print(study['title'],study['pmid'])
           abstract=re.sub('<[^>]*>',' ',study['abstractText'])
-          for sentence in re.split(r'(?<=\\.) +',abstract):
+          for sentence in re.split(r'(?<=\.) +',abstract):
               if re.search(r'7000|7 days|week|lower risk|follow-up',sentence,re.I):
                   print(sentence[:420])
-          assert '7000' in abstract and 'mortality' in abstract.lower()
+          assert study['pmid']=='34477847' and '7000' in abstract and 'mortality' in abstract.lower()
+          assert 'accelerometer' in abstract.lower() and 'cohort' in abstract.lower() and 'follow-up' in abstract.lower()
           PY
