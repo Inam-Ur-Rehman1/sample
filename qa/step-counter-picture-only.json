@@ -1,0 +1,34 @@
+{
+  "step-counter-part-0.mp4": {
+    "bytes": 1977201,
+    "sha256": "6cdfaacf8303ccd21cffdbc79f64c25443cdb8df643b3a0169766333ca539cd6"
+  },
+  "step-counter-part-1.mp4": {
+    "bytes": 1358113,
+    "sha256": "0eb99c73238d15d7a33e5c9a943c03e5801bb4750d0e08a841feeba137d5baea"
+  },
+  "step-counter-part-2.mp4": {
+    "bytes": 1346297,
+    "sha256": "3d0fba238c6515b56c00ce9726142fe91570a504176ed18fd8b0987909132ccb"
+  },
+  "step-counter-part-3.mp4": {
+    "bytes": 1860620,
+    "sha256": "3cdf81910cd15ecc40ddfbb25e8d1de6fa72735147d65496d46923c91803efa7"
+  },
+  "step-counter-part-4.mp4": {
+    "bytes": 1679649,
+    "sha256": "e57d52b257ffafd5aa790449ae07a4b4d300a54606104a760a90fd8e43b30033"
+  },
+  "step-counter-part-5.mp4": {
+    "bytes": 1814075,
+    "sha256": "f6ff3161ef2308d34821f91fee50773005a75e4cf395a15dbe1d13e4f03c466c"
+  },
+  "step-counter-part-6.mp4": {
+    "bytes": 1873865,
+    "sha256": "ac01f0514c86a8d6acc097dc127a8f3e51d824454a4592de8d389181ccfd8679"
+  },
+  "step-counter-part-7.mp4": {
+    "bytes": 1410469,
+    "sha256": "1e3f21365e3e9db549fdf1d413d089957c456d015be200d3d973124392d72474"
+  }
+}
