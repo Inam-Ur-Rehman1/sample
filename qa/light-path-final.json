@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "72.000000",
+        "nb_frames": "4320",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "72.000000",
+        "nb_frames": "3376"
+      }
+    ]
+  },
+  "lufs": -14.0,
+  "true_peak": -2.7,
+  "files": {
+    "light-path.mp4": {
+      "bytes": 21223927,
+      "sha256": "b9547ea28017d4c20381fd55db7a60faddd02ba939bd79e78e85782078a3bd8f"
+    },
+    "light-path.json": {
+      "bytes": 555,
+      "sha256": "fba353eaa5d687ebed1aaa8906161e55ca5455ac8f45f7ba7d562e843eb55d7d"
+    }
+  }
+}

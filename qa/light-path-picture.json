@@ -1,0 +1,34 @@
+{
+  "light-path-part-0.mp4": {
+    "bytes": 1063308,
+    "sha256": "c51b7530d31615d621f9e4325e1b6141f62f7fe3021afa4a02c727b40fad2744"
+  },
+  "light-path-part-1.mp4": {
+    "bytes": 1204987,
+    "sha256": "8d149919c037d02d28294a91f997f00f60d5a5543251c6ebc066fb847c85eba9"
+  },
+  "light-path-part-2.mp4": {
+    "bytes": 4193885,
+    "sha256": "7930f5e88b61e733bb9f3a41795fa349b0881dd4e745bf4be61ac4a36978d06b"
+  },
+  "light-path-part-3.mp4": {
+    "bytes": 4143419,
+    "sha256": "2894c078f25a52c9c74f0609481572e8368825b224c98f82c96cc67efd043466"
+  },
+  "light-path-part-4.mp4": {
+    "bytes": 1238568,
+    "sha256": "6964ee2f1181969d5867d326f45bb759e499dbaa25a2f4c32812f2e5aa9075db"
+  },
+  "light-path-part-5.mp4": {
+    "bytes": 1551346,
+    "sha256": "4ad890c69427fe25c9f8eb96593450ac4cc3e21508612902f54dae5d8d89e9ec"
+  },
+  "light-path-part-6.mp4": {
+    "bytes": 1183464,
+    "sha256": "40bd264b32af55b9849967a8e910d867f262ea456f42316b9e794021471153ea"
+  },
+  "light-path-part-7.mp4": {
+    "bytes": 1124922,
+    "sha256": "469ca058c9306c7fd4563ad8baeb90c311190a9695e9196de7ce0d834657d0f4"
+  }
+}
