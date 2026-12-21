@@ -1,0 +1,8 @@
+{
+  "source": "score-heartbeat-breathing.mp3",
+  "source_sha256": "017a54bf523ad7887d736bf3e2d1c6d2ae522ec36c8f740de5d59951b149974d",
+  "model": "music_v2",
+  "licence": "commercial:starter",
+  "adapted_sha256": "d83d47eb0e125b2def95d79a1ba08d372c47770282470b15b0b89783ad697a0c",
+  "seconds": 72
+}

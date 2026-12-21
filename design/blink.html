@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><title>Sample E08 • Blink</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const iris=new T.Group();figure.add(iris);
+ell(moonMat,figure,0,0,0,1.55,1.55,1.55);
+ell(cloth,iris,0,0,1.44,.74,.74,.16);
+ell(light,iris,0,0,1.49,.67,.67,.14);
+for(let j=0;j<94;j++){
+ let a=tau*j/94;
+ let ray=ell(j%3?cloth:moonMat,iris,.46*Math.cos(a),.46*Math.sin(a),1.596,.094+.06*Math.sin(j*43),.009,.018);
+ ray.rotation.z=a
+}
+ell(new T.MeshBasicMaterial({color:0x031621}),iris,0,0,1.62,.32,.32,.09);
+ell(glass,iris,0,0,1.45,.76,.76,.32);
+ell(new T.MeshBasicMaterial({color:0xffffff}),iris,-.19,.23,1.74,.09,.09,.04);
+const labels=['EVERY BLINK','THE LID SWEEPS','A SMOOTH SURFACE','THE TEAR GLAND','WASHING AWAY DUST','A THIN OIL LAYER','TINY DRAINS','EYES TO NOSE'];
+const facts=['TEARS WITHOUT CRYING','SPREAD THE FILM','LIGHT ENTERS HERE','UPPER OUTER CORNER','WATERY TEARS','SLOWER EVAPORATION','INNER CORNER','ONE CONNECTED PATH'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ const y=540,blink=Math.exp(-(((u-2.4)/.16)**2))+Math.exp(-(((u-8.48)/.17)**2));
+ iris.rotation.y=.17*Math.sin(t*1.6);iris.rotation.x=.05*Math.cos(t);
+ cam.position.set(0,0,15.4-.75*Math.sin(u*.35));renderer.render(scene,cam);
+ arc(360,y,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,y,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,y,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.moveTo(126,y);
+ ctx.bezierCurveTo(255,y-153+blink*285,455,y-176+blink*308,594,y);
+ ctx.bezierCurveTo(455,y+132,255,y+132,126,y);ctx.closePath();
+ ctx.strokeStyle=cyan;ctx.lineWidth=8;ctx.shadowColor=cyan;ctx.shadowBlur=15;ctx.stroke();ctx.clip();
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ let wave=400+300*((u+1)%3)/3;
+ fill(100,wave,500,250,2,'#05dcff44');fill(100,wave,500,3,1,'#dfffffaa');
+ if(i===2)for(let j=-1;j<=1;j++){let x=150+210*(u%2)/2;fill(x,540+j*19,60,3,1,gold)}
+ if(i===4)for(let j=0;j<10;j++)fill(180+j*32+u*18,488+j%4*22+u*14,8,8,4,gold);
+ ctx.restore();
+ if(i===3||i===4){
+ for(let j=0;j<7;j++)fill(154+j*15,427-j*10,32,42,16,j%2?gold:'#ef9960');
+ for(let j=0;j<4;j++)fill(189+j*18,430-j*8+(u*65+j*12)%70,7,12,4,cyan);
+ }
+ if(i===5)for(let j=0;j<18;j++){let a=Math.PI*(j+1)/19;fill(353+213*Math.cos(a),517-113*Math.sin(a),12,18+6*Math.sin(t+j),6,gold)}
+ if(i>=6){
+ ctx.beginPath();ctx.moveTo(552,574);ctx.quadraticCurveTo(612,576,596,628);ctx.lineTo(552,727);ctx.strokeStyle='#6ac5dbaa';ctx.lineWidth=13;ctx.stroke();
+ arc(552,574,9,0,tau,gold,4);
+ for(let j=0;j<3;j++){let p=(u*.45+j/3)%1;fill(591-43*p,623+p*102,10,13,5,cyan)}
+ line(477,730,'NOSE',26)
+ }
+ line(360,91,'VISION    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'TEAR FILM   /   SIMPLIFIED VIEW',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],40,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
