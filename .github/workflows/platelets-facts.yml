@@ -11,8 +11,14 @@ jobs:
       - run: |
           python - <<'PY'
           import urllib.request,re,html
-          page=urllib.request.urlopen('https://www.nhlbi.nih.gov/health/blood-clotting',timeout=45).read().decode()
-          s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
+          s=''
+          for path in ['https://www.nhlbi.nih.gov/health/bleeding-disorders/how-blood-clots','https://www.hematology.org/education/patients/blood-clots']:
+              try: page=urllib.request.urlopen(path,timeout=30).read().decode()
+              except Exception as e:
+                  print('::notice::'+path+str(e))
+                  continue
+              print('::notice::'+path)
+              s+=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
           for term in ['platelets','fibrin','clotting factors']:
               assert term in s,term
               k=s.index(term)

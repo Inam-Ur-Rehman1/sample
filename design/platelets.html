@@ -1,0 +1,111 @@
+<!doctype html><meta charset="utf-8"><title>Sample E17 • Platelets</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const [top,bottom,flow,patch,net]=groups;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+const cells=[],chips=[],threads=[],closing=[],sparks=[];
+function cell(p){
+ let c=new T.Group();p.add(c);
+ c.add(new T.Mesh(new T.TorusGeometry(.103,.052,10,25),light));
+ ell(light,c,0,0,0,.105,.105,.024);return c
+}
+function chip(p){
+ let c=new T.Group();p.add(c);
+ ell(amber,c,0,0,0,.102,.069,.05);
+ for(let j=0;j<6;j++){let a=tau*j/6;beam(c,[0,0,0],[.153*Math.cos(a),.126*Math.sin(a),.023*Math.cos(a*3)],.017,amber)}
+ return c
+}
+for(let j=-7;j<=7;j++){
+ let x=j*.237;
+ ell(glass,bottom,x,0,0,.16,.122,.46);
+ let b=ell(glass,top,x,0,0,.16,.122,.46);
+ if(Math.abs(j)<2)closing.push(b)
+}
+for(let s of [-1,1])beam(top,[s*.36,0,.15],[s*1.69,0,.15],.044,moonMat);
+beam(bottom,[-1.67,0,.15],[1.67,0,.15],.041,moonMat);
+for(let j=0;j<12;j++){cells.push(cell(flow));chips.push(ell(amber,flow,0,0,0,.083,.056,.044))}
+const plugs=Array.from({length:15},()=>chip(patch));
+const caught=cell(net);caught.position.set(.02,-.15,.1);
+for(let j=0;j<12;j++){
+ const p=new T.Group();net.add(p);threads.push(p);
+ let x=(j%6-2.5)*.15,s=j<6?1:-1;
+ tube(p,[[x-.18*s,.08,.24],[x,-.13,.36],[x+.18*s,-.36,.21]],.012,moonMat)
+}
+for(let j=0;j<9;j++)sparks.push(ell(moonMat,figure,0,0,0,.025,.025,.025))
+const labels=['A TINY LEAK','LESS FLOW','MEET THE PLATELETS','STICK AND SIGNAL','A TEMPORARY PLUG','FIBRIN STRANDS','A STRONGER PATCH','THE WALL HEALS'];
+const facts=['How does the leak stop?','The vessel narrows','Gold discs are platelets','More platelets arrive','Platelets stick together','Clotting factors work together','A mesh traps blood cells','The clot breaks down'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ const h=i===0?.83:i===1?.83-.3*ease(u/5):i===7?.62+.21*ease(u/8):.62;
+ top.position.y=patch.position.y=net.position.y=h;bottom.position.y=-h;
+ figure.rotation.set(.24*Math.sin(.85*u),.27*Math.sin(.75*u+i),.09*Math.cos(.65*u));
+ figure.scale.setScalar( .91 +.09*Math.sin(.68*u)+(i>=3&&i<7?.14:0));
+ figure.position.y=i>=3&&i<7?-.26:0;
+ closing.forEach(b=>b.scale.y=.122*(i===7?ease(u/4):.0001));
+ closing.forEach(b=>b.visible=i===7);
+ const dist=i===1?u*.89-.026*u*u:u*.79;
+ cells.forEach((p,j)=>{
+ let x=(dist+j*.333)%4-2;
+ p.position.set(x,(.33*Math.sin(2.4*j)+.064*Math.sin(u*2+j))*h-.05,.18*Math.cos(j));
+ p.rotation.set(.6*Math.sin(2*u+j),.86*Math.cos(u*1.7+j),u);
+ let c=chips[j];c.position.set((dist*1.21+j*.57)%3.8-1.9,h*.58*Math.cos(j*3.65+.32*u),.22);
+ c.rotation.y=Math.sin(j+u);c.rotation.z=u*1.3+j;
+ });
+ plugs.forEach((p,j)=>{
+ let a=i<3?0:i===3?ease((u-j*.93)/2):i===4?ease((u+6-j*.81)/2):i===7?1-ease((u-2-j*.21)/3):1;
+ p.visible=a>0;
+ p.position.set((j%5-2)*.187-1.92*(1-a),-.12*Math.floor(j/5)-.48*(1-a),.14);
+ p.rotation.z=j+u*(1-a);p.children.slice(1).forEach(m=>m.visible=a>.82)
+ });
+ net.visible=i>=5;
+ threads.forEach((p,j)=>p.scale.setScalar(.001+(i===5?ease((u-2-j*.37)/2):i===7?1-ease((u-j*.13)/4):1)));
+ caught.visible=i>=6;caught.position.set(-1.9*(1-ease(u/3))*(i===6?1:0),-.15,.1);caught.scale.setScalar(i===7?1-ease(u/4):.88);
+ sparks.forEach((p,j)=>{
+ let v=(u*.68+j/9)%1;
+ p.visible=i<2||i===3||i===5;
+ p.position.set(i<2?.09*Math.cos(j):Math.sin(j*5)*v,h+(i<2?v*.76:-.19-v*.56),.29);
+ });
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ line(360,91,'BLOOD FLOW    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL AND TIMING',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
