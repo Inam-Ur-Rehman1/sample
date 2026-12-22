@@ -1,0 +1,62 @@
+{
+  "id": "platelets",
+  "episode_id": "E17_PLATELETS",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "How does a tiny cut stop bleeding while blood keeps moving nearby? Look closely at this gap in a small vessel.",
+  "metadata": {
+    "title": "How Platelets Seal a Tiny Leak",
+    "description": "Follow a platelet to a damaged vessel and see how a fibrin mesh reinforces the patch. Simplified model and timing. Source https://www.nhlbi.nih.gov/health/blood-clotting . Original 3D animation with AI narration.",
+    "tags": [
+      "platelets",
+      "fibrin",
+      "blood vessels"
+    ],
+    "pinned_comment": "What turns a temporary plug into a stronger clot?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "How does a tiny cut stop bleeding while blood keeps moving nearby? Look closely at this gap in a small vessel.",
+        "file": "platelets-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "When the wall is damaged, the vessel can narrow. That slows the flow and helps limit how much blood escapes.",
+        "file": "platelets-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Now follow the little gold discs. These are platelets, tiny fragments of cells that normally travel through your bloodstream.",
+        "file": "platelets-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "At the damaged spot, platelets stick to the exposed surface. They change shape and send out signals that attract more platelets.",
+        "file": "platelets-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "The arriving platelets stick together, building a temporary plug. But how does that little patch hold together against flowing blood?",
+        "file": "platelets-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Proteins called clotting factors work together. Their reactions turn a protein dissolved in your blood into strands called fibrin.",
+        "file": "platelets-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Watch the strands form a mesh around the plug. The mesh traps blood cells and helps make the clot stronger.",
+        "file": "platelets-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "As the vessel heals, your body gradually breaks down the clot. The temporary patch has done its job, and the wall remains.",
+        "file": "platelets-07.mp3"
+      }
+    ]
+  }
+}
