@@ -1,0 +1,62 @@
+{
+  "id": "balance",
+  "episode_id": "E15_BALANCE",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Ever stepped off a merry go round and felt the world keep turning? The ride stopped. What kept moving inside you?",
+  "metadata": {
+    "title": "Why the Room Spins After You Stop",
+    "description": "Follow the fluid in one semicircular canal as a ride starts and stops. Simplified anatomy and timing. Source https://www.nidcd.nih.gov/health/balance-disorders . Original 3D animation with AI narration.",
+    "tags": [
+      "inner ear",
+      "balance",
+      "semicircular canals"
+    ],
+    "pinned_comment": "What keeps moving when the ride stops?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Ever stepped off a merry go round and felt the world keep turning? The ride stopped. What kept moving inside you?",
+        "file": "balance-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Deep inside each ear, three curved tubes help detect turns. Each faces a different direction, like three hoops at different angles.",
+        "file": "balance-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Picture one tube from above. As your head starts turning, the tube moves with it. The fluid inside briefly lags behind.",
+        "file": "balance-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "That relative motion pushes on a flexible structure called the cupula. Imagine a soft sail stretching across the passage.",
+        "file": "balance-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "As the sail bends, tiny bundles on sensory hair cells bend too. That changes the signals traveling toward your brain.",
+        "file": "balance-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Keep turning at a steady speed long enough, and the fluid catches up. The sail gradually returns toward the middle.",
+        "file": "balance-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Then the ride stops. The tube stops with your head, but the fluid briefly keeps moving, bending the sail the other way.",
+        "file": "balance-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Your eyes see a still room, yet your ears briefly signal a turn. As the fluid settles, that spinning feeling fades.",
+        "file": "balance-07.mp3"
+      }
+    ]
+  }
+}

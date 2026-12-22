@@ -1,0 +1,21 @@
+name: E15 verify balance mechanisms
+on:
+  push:
+    branches: [codex/stories-balance]
+    paths: [.github/workflows/balance-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,html
+          url='https://www.nidcd.nih.gov/health/balance-disorders'
+          page=urllib.request.urlopen(url,timeout=45).read().decode()
+          s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
+          for term in ['semicircular','cupula','hair cells','fluid','brain']:
+              assert term in s,term
+              k=s.index(term)
+              print('::notice::'+s[k-25:k+480])
+          PY
