@@ -1,0 +1,34 @@
+{
+  "hiccup-part-0.mp4": {
+    "bytes": 2413103,
+    "sha256": "e6f110ce70f0c7c5f930ac3cf89b8a26f01074fc0c8e4560c39b42894865e970"
+  },
+  "hiccup-part-1.mp4": {
+    "bytes": 2144789,
+    "sha256": "4f97d754e82488cc5ae806c566be3603b6e772ad4693881405d6fa1945b256b6"
+  },
+  "hiccup-part-2.mp4": {
+    "bytes": 2167403,
+    "sha256": "2e1d9d89fb55ef3bbd4052390e89eb29672d7563e0f76e0355fb61cfd0f6b9f8"
+  },
+  "hiccup-part-3.mp4": {
+    "bytes": 2302143,
+    "sha256": "fb92199d66bb6dbc469fbc3fdc1ffa93ef78df9bedf3145e4007f6bbd7f497df"
+  },
+  "hiccup-part-4.mp4": {
+    "bytes": 2417769,
+    "sha256": "d91149467124e7525e4e1c0f62cfec77d42f8b591b740a42bc1dc1b531dde521"
+  },
+  "hiccup-part-5.mp4": {
+    "bytes": 2600102,
+    "sha256": "a3b8aa2478af4d3582f945e94ad4050d9e4ad930723e803f06988b5b6bf02b91"
+  },
+  "hiccup-part-6.mp4": {
+    "bytes": 2400400,
+    "sha256": "cf882774414e049966bb09ce1863231b2169c4fc072dffa061c669b69fbc52d0"
+  },
+  "hiccup-part-7.mp4": {
+    "bytes": 2434990,
+    "sha256": "bdc8861a35e16553ab8b77d18882e8315240d0706e1c9a87c3e5d965fc52c8e6"
+  }
+}

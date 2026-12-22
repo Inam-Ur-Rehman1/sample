@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "72.000000",
+        "nb_frames": "4320",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "72.000000",
+        "nb_frames": "3376"
+      }
+    ]
+  },
+  "lufs": -14.0,
+  "true_peak": -2.7,
+  "files": {
+    "hiccup.json": {
+      "bytes": 471,
+      "sha256": "00ff2b09306ae4be19ccb533bd15856cf686b81df7c0aea54832f8fb2d60cf2a"
+    },
+    "hiccup.mp4": {
+      "bytes": 25215502,
+      "sha256": "f14ec3bdf303ba36fb0aa517a7bd33be092e78d8b11e4b9aa8894caffe76f15a"
+    }
+  }
+}
