@@ -1,0 +1,62 @@
+{
+  "id": "shiver",
+  "episode_id": "E14_SHIVER",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Why do your shoulders shake when you get cold? Imagine opening a door and feeling a rush of winter air.",
+  "metadata": {
+    "title": "How a Shiver Makes Heat",
+    "description": "A cold draft sets off a chain of signals from skin to brain to muscle. Heat cues are illustrative. Sources include https://doi.org/10.1152/japplphysiol.00773.2001 and https://pubmed.ncbi.nlm.nih.gov/28944268/ . Original 3D animation with AI narration.",
+    "tags": [
+      "shivering",
+      "muscles",
+      "thermoregulation"
+    ],
+    "pinned_comment": "Where do you first notice a shiver?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Why do your shoulders shake when you get cold? Imagine opening a door and feeling a rush of winter air.",
+        "file": "shiver-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Your warm skin loses heat to the cooler air. A breeze carries away the thin layer of air you just warmed.",
+        "file": "shiver-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Nerves in your skin detect cooling. Your brain uses those signals, along with information about the temperature inside your body.",
+        "file": "shiver-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "One response is shivering. Your nervous system sends signals that make skeletal muscles contract again and again, without conscious effort.",
+        "file": "shiver-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "These contractions use chemical energy. Some of that energy becomes heat, even when your arms barely move at all.",
+        "file": "shiver-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Now two things are happening together. Your muscles are producing extra heat while your body continues losing heat to the air.",
+        "file": "shiver-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Think about a shrug. You decide when to lift your shoulders. A shiver can start without you making that choice.",
+        "file": "shiver-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Back at the door, the shaking is the part you can see. Inside those working muscles, you are making heat.",
+        "file": "shiver-07.mp3"
+      }
+    ]
+  }
+}

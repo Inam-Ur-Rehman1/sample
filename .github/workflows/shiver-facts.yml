@@ -1,0 +1,21 @@
+name: E14 verify shiver mechanisms
+on:
+  push:
+    branches: [codex/stories-shiver]
+    paths: [.github/workflows/shiver-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,html
+          for url in ['https://pubmed.ncbi.nlm.nih.gov/28944268/','https://www.ncbi.nlm.nih.gov/books/NBK507838/']:
+              page=urllib.request.urlopen(url,timeout=45).read().decode()
+              s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
+              for word in ['shivering','heat','muscle']:
+                  k=s.find(word)
+                  print('::notice::'+s[max(0,k-65):k+145])
+              assert 'shivering' in s
+          PY
