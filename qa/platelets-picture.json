@@ -1,0 +1,34 @@
+{
+  "platelets-part-0.mp4": {
+    "bytes": 3410495,
+    "sha256": "c5f3d5ebbcf516484aa36ea783c46ade5d4c0ed8fb8bbc9c904c4fd6b04de84f"
+  },
+  "platelets-part-1.mp4": {
+    "bytes": 3339847,
+    "sha256": "e36c71454d52384601944f4d33752351f59b7fa5f5872f68cc02e1f637c5313c"
+  },
+  "platelets-part-2.mp4": {
+    "bytes": 3316248,
+    "sha256": "58163c20d75738107b71c8aed8fc1f8457dfc520e1ad73fe589f67fb521cc482"
+  },
+  "platelets-part-3.mp4": {
+    "bytes": 4350882,
+    "sha256": "04d9fce975c7dbe9ff3ee7db2e82b2f205e66ec0eb48a673af0b5f908947d03c"
+  },
+  "platelets-part-4.mp4": {
+    "bytes": 4325728,
+    "sha256": "a41dc4de822b33c79b625d3da32f9a3eeed90bf4343c08955e063dc9438c7393"
+  },
+  "platelets-part-5.mp4": {
+    "bytes": 4678517,
+    "sha256": "dddc20b7fc83418fdbaa061970f48cf26dccac6df7ce3eb5d8a96a9d86ba6e68"
+  },
+  "platelets-part-6.mp4": {
+    "bytes": 4643038,
+    "sha256": "978e333c20b29c47891fd2b1ed7dab3a05c770e6792e55a3ab1fb20de19dde63"
+  },
+  "platelets-part-7.mp4": {
+    "bytes": 3966038,
+    "sha256": "88f9dd7d5cce4872ee9d0b49ae9c76266baec17e0314242be5b9c58355357961"
+  }
+}

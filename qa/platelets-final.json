@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "72.000000",
+        "nb_frames": "4320",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "72.000000",
+        "nb_frames": "3376"
+      }
+    ]
+  },
+  "lufs": -14.0,
+  "true_peak": -2.7,
+  "files": {
+    "platelets.mp4": {
+      "bytes": 37589071,
+      "sha256": "4c6fbfe48be8818ee7f800530ee7219c12901a83d4f8966863e111aee7b6ac05"
+    },
+    "platelets.json": {
+      "bytes": 591,
+      "sha256": "b1238b10dad181ef7e8f49bbb394390c16d3a3fa0e9875a90f381ae59ba17aed"
+    }
+  }
+}
