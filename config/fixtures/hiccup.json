@@ -1,0 +1,62 @@
+{
+  "id": "hiccup",
+  "episode_id": "E16_HICCUP",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "A hiccup jolts your chest. But where does that little sound actually come from? Follow the air to find out.",
+  "metadata": {
+    "title": "What Makes the Sound of a Hiccup?",
+    "description": "Trace a hiccup from the diaphragm to the vocal cords. Simplified anatomy and timing. Source https://medlineplus.gov/hiccups.html . Original 3D animation with AI narration.",
+    "tags": [
+      "hiccups",
+      "diaphragm",
+      "vocal cords"
+    ],
+    "pinned_comment": "Did you expect the sound to start in your throat?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "A hiccup jolts your chest. But where does that little sound actually come from? Follow the air to find out.",
+        "file": "hiccup-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Start beneath your lungs. That curved sheet of muscle is your diaphragm. Watch what it does during an ordinary breath.",
+        "file": "hiccup-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "As you breathe in, the diaphragm contracts and moves down. That gives your lungs room to expand as air flows in.",
+        "file": "hiccup-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "Now watch the same muscle during a hiccup. It contracts suddenly, without you deciding to take a breath at all.",
+        "file": "hiccup-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "Air rushes in. Follow it through your throat, past a pair of flexible folds inside your voice box.",
+        "file": "hiccup-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Those folds are your vocal cords. They suddenly close, cutting off the incoming air and making that familiar hiccup sound.",
+        "file": "hiccup-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Watch again in slow motion. First comes the sudden pull below your lungs. Then the opening in your throat snaps shut.",
+        "file": "hiccup-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "That explains why a hiccup feels and sounds so different. You feel the tug below, but hear the closure above.",
+        "file": "hiccup-07.mp3"
+      }
+    ]
+  }
+}

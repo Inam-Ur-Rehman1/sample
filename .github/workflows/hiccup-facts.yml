@@ -1,0 +1,20 @@
+name: E16 verify hiccup mechanisms
+on:
+  push:
+    branches: [codex/stories-hiccup]
+    paths: [.github/workflows/hiccup-facts.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,html
+          page=urllib.request.urlopen('https://medlineplus.gov/hiccups.html',timeout=45).read().decode()
+          s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
+          for term in ['diaphragm','vocal cords','sound']:
+              assert term in s,term
+              k=s.index(term)
+              print('::notice::'+s[k-25:k+550])
+          PY
