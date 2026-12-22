@@ -1,0 +1,34 @@
+{
+  "balance-part-0.mp4": {
+    "bytes": 2323207,
+    "sha256": "7934be650637cbe74c985018fa8ea1a5bf0e21277f04d7ac5e494b139e499cfd"
+  },
+  "balance-part-1.mp4": {
+    "bytes": 2602201,
+    "sha256": "679683d5c1715ffa6a5996f8ea65c37baba69c16ce4a6214e571edb52741715d"
+  },
+  "balance-part-2.mp4": {
+    "bytes": 1684463,
+    "sha256": "3f15b6603a6b4c3f9a61ff2caf6f7bfecf8593147632313ea5d5a4daf818377e"
+  },
+  "balance-part-3.mp4": {
+    "bytes": 1362325,
+    "sha256": "ff02d4b18e52de5f30d66b9c1c9674c7d69087cac6f1f4e2a6672ca276795e0b"
+  },
+  "balance-part-4.mp4": {
+    "bytes": 1418074,
+    "sha256": "f67da80b277f25fb4ef34ceede28de39472d0d015fb5ad63bad625a4a6c7b9da"
+  },
+  "balance-part-5.mp4": {
+    "bytes": 1732825,
+    "sha256": "cd52eafd7a885cbfcf8b989a7c4bbea1934d9a054a0b965a86fabc4ca14dc763"
+  },
+  "balance-part-6.mp4": {
+    "bytes": 1409174,
+    "sha256": "8bce31d4df0095b5b746c80c6a2af4deb4bbd2a0615f996325ba620f46cffc72"
+  },
+  "balance-part-7.mp4": {
+    "bytes": 1363380,
+    "sha256": "7b67849e0ce801c97cb8961dc87a2b5450fd763a97c122be046a43dfeb1145e1"
+  }
+}

@@ -42,12 +42,14 @@ def frame_count(p):
  try:return int(json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',str(p)]))['streams'][0]['nb_frames'])
  except Exception:return 0
 picture_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/balance.html','capture-balance.py','design/anton.woff2','package-lock.json'])).hexdigest()
+base_digest=picture_digest
 for i in range(8):
+ picture_digest=base_digest if i else hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/balance-intro.html','capture-balance-intro.py','design/anton.woff2','package-lock.json'])).hexdigest()
  p=parts/f'balance-part-{i}.mp4'
  stamp=p.with_suffix('.sha256')
  if frame_count(p)==540 and stamp.exists() and stamp.read_text()==picture_digest:continue
  pending=parts/f'part-{i}.pending.mp4'
- run([sys.executable,'capture-balance.py','540',str(pending),str(i*540),'1.5'])
+ run([sys.executable,'capture-balance.py' if i else 'capture-balance-intro.py','540',str(pending),str(i*540),'1.5'])
  assert frame_count(pending)==540
  pending.replace(p)
  stamp.write_text(picture_digest)
