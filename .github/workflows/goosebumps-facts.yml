@@ -11,7 +11,7 @@ jobs:
       - run: |
           python - <<'PY'
           import urllib.request,re,html
-          page=urllib.request.urlopen('https://www.health.harvard.edu/blog/why-do-you-get-goosebumps-2020080320728',timeout=45).read().decode()
+          page=urllib.request.urlopen('https://health.clevelandclinic.org/why-do-you-get-goosebumps',timeout=45).read().decode()
           s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
           for term in ['muscle','hair','music','cold']:
               if term not in s: raise AssertionError(term)
