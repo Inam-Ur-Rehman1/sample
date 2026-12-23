@@ -1,0 +1,62 @@
+{
+  "id": "clock",
+  "episode_id": "E18_CLOCK",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Imagine waking up in a room without a clock. How does your body know when morning comes?",
+  "metadata": {
+    "title": "What Your Body Clock Uses to Tell Time",
+    "description": "How light helps set your internal clock, and how sleep pressure builds while you are awake. Source https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle . Original 3D animation with AI narration.",
+    "tags": [
+      "body clock",
+      "sleep pressure",
+      "circadian rhythm"
+    ],
+    "pinned_comment": "What time does daylight first reach your room?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Imagine waking up in a room without a clock. How does your body know when morning comes?",
+        "file": "clock-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Even in darkness, a small region in your brain keeps a rhythm that lasts about twenty four hours.",
+        "file": "clock-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "But that rhythm can drift. To keep time with the world outside, your brain gets a clue from your eyes.",
+        "file": "clock-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "When light reaches the back of your eyes, special cells send signals that help reset your internal clock.",
+        "file": "clock-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "As evening gets darker, levels of a hormone called melatonin usually rise. That helps your body prepare for sleep.",
+        "file": "clock-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Meanwhile, something else has been building since you woke up. The longer you stay awake, the stronger your sleep pressure gets.",
+        "file": "clock-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Think of a clock beside a filling glass. One tracks time, while the other shows your growing need for sleep.",
+        "file": "clock-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "So when you open the curtains tomorrow, remember that your brain already keeps time. Daylight helps it stay in sync.",
+        "file": "clock-07.mp3"
+      }
+    ]
+  }
+}
