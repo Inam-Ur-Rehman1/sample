@@ -1,0 +1,34 @@
+{
+  "goosebumps-part-0.mp4": {
+    "bytes": 2260912,
+    "sha256": "43d2b16bf3003c985557d59ea7d4c155f8c0f57cf3a7ca936acd7c2e64148603"
+  },
+  "goosebumps-part-1.mp4": {
+    "bytes": 778856,
+    "sha256": "842303754cfa4700b9f3d7144a7196da5f1cbfdb463d517c43f4a6546a798bd7"
+  },
+  "goosebumps-part-2.mp4": {
+    "bytes": 984703,
+    "sha256": "76fa4efc2ae9aaf169d9495e8ec169c03196783740d64c2b6cc36e0acab06cdb"
+  },
+  "goosebumps-part-3.mp4": {
+    "bytes": 1069964,
+    "sha256": "a72fb5eae430b7fa4fcaafe09cb57ecb6f53ecc6f5b2580d4b111917b2819801"
+  },
+  "goosebumps-part-4.mp4": {
+    "bytes": 1610101,
+    "sha256": "71ec1a6bf4e0320eca1edbae44762b051c3bd1677ea9d77856cc5a843949921e"
+  },
+  "goosebumps-part-5.mp4": {
+    "bytes": 3429011,
+    "sha256": "41c2f073078ccc7b2c39a96d6d9c2ba22940e22003930e3919abe7dc2f8fa3d0"
+  },
+  "goosebumps-part-6.mp4": {
+    "bytes": 2338278,
+    "sha256": "3445c9d62cf81dd594079af96f060d3765714a9fc7fe98e98eb9bea2ebe74ee9"
+  },
+  "goosebumps-part-7.mp4": {
+    "bytes": 2307908,
+    "sha256": "72025a971b1d826f71cd25053cb4a125dda173319d229031c0dc75313c5cc63f"
+  }
+}
