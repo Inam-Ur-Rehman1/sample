@@ -42,12 +42,15 @@ def frame_count(p):
  try:return int(json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',str(p)]))['streams'][0]['nb_frames'])
  except Exception:return 0
 picture_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/goosebumps.html','capture-goosebumps.py','design/anton.woff2','package-lock.json'])).hexdigest()
+original=picture_digest
 for i in range(8):
+ capture='capture-follicle.py' if i in (2,3) else 'capture-goosebumps.py'
+ picture_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/follicle.html',capture,'design/anton.woff2','package-lock.json'])).hexdigest() if i in (2,3) else original
  p=parts/f'goosebumps-part-{i}.mp4'
  stamp=p.with_suffix('.sha256')
  if frame_count(p)==540 and stamp.exists() and stamp.read_text()==picture_digest:continue
  pending=parts/f'part-{i}.pending.mp4'
- run([sys.executable,'capture-goosebumps.py','540',str(pending),str(i*540),'1.5'])
+ run([sys.executable,capture,'540',str(pending),str(i*540),'1.5'])
  assert frame_count(pending)==540
  pending.replace(p)
  stamp.write_text(picture_digest)
