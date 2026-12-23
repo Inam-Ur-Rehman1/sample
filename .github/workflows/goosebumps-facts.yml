@@ -11,9 +11,9 @@ jobs:
       - run: |
           python - <<'PY'
           import urllib.request,re,html
-          page=urllib.request.urlopen('https://health.clevelandclinic.org/why-do-you-get-goosebumps',timeout=45).read().decode()
+          page=urllib.request.urlopen('https://askdruniverse.wsu.edu/2021/03/09/why-do-we-get-goosebumps/',timeout=45).read().decode()
           s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
-          for term in ['muscle','hair','music','cold']:
+          for term in ['muscle','hair','trap the air','cold']:
               if term not in s: raise AssertionError(term)
               k=s.index(term)
               print('::notice::'+s[k-250:k+550])
