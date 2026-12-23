@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><title>Sample E21 • Onion</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const [bulb,cell,eye,blade]=groups;
+const purple=new T.MeshStandardMaterial({color:0xc169a4,roughness:.44});
+function box(p,x,y,z,w,h,d,m){let a=new T.Mesh(new T.BoxGeometry(w,h,d),m);a.position.set(x,y,z);p.add(a);return a}
+for(let k=0;k<9;k++){
+ let r=1-k*.105;
+ let a=new T.Mesh(new T.TorusGeometry(r,.059,12,64),k%2?moonMat:purple);a.scale.y=.91;bulb.add(a)
+}
+ell(purple,bulb,0,0,-.25,1.03,.93,.23);
+for(let s of [-1,1]){
+ beam(bulb,[.33*s,.8,0],[.09*s,1.23,0],.12,purple)
+ for(let j=0;j<3;j++)beam(bulb,[0,-.91,0],[s*(.06+j*.08),-1.13+j*.04,0],.02,amber)
+}
+box(blade,0,0,0,1.85,.31,.045,moonMat);box(blade,.99,.055,0,.55,.19,.075,cloth);
+box(cell,0,0,0,2.36,1.36,.7,glass);
+let wall=box(cell,0,0,0,.055,1.34,.69,light);
+const bits=Array.from({length:16},(_,j)=>ell(j%2?amber:light,cell,0,0,0,.085,.085,.085));
+ell(glass,eye,0,0,0,.93,.93,.93);
+ell(moonMat,eye,0,0,0,.84,.84,.84);
+ell(light,eye,0,0,.732,.49,.49,.18);
+ell(cloth,eye,0,0,.87,.26,.26,.065);
+ell(moonMat,eye,-.12,.12,.938,.062,.062,.025);
+for(let j=-2;j<=2;j++)tube(eye,[[-.76,j*.19,.29],[-.65,j*.17,.56],[-.47,j*.12,.72]],.012,amber)
+let drop=ell(light,eye,0,0,0,.1,.16,.1);
+const labels=['THE FIRST SLICE','INSIDE ONE LAYER','KEPT APART','THE BARRIER BREAKS','THROUGH THE AIR','A PROTECTIVE REFLEX','WHY TEARS FLOW','A COOLER CUT'];
+const facts=['Why does cutting make you cry?','Cells have compartments','Enzyme  +  sulfur compounds','Reactions begin','An irritant travels to your eyes','Sensitive nerves respond','Tears help rinse the eye','Cold can slow the reactions'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+ function show(p,x,y,k){p.visible=true;p.position.set(x,y,0);p.scale.setScalar(k);p.rotation.y=.38*Math.sin(u*.91)}
+ if([0,4,7].includes(i)){
+ show(bulb,i===4?-.94:0,i===4?-.45:-.1,i===4?.39:.85);
+ bulb.rotation.z=.09*Math.sin(u*1.9);
+ }
+ if(i===0||i===3||i===7){
+ let v=Math.min(1,Math.max(0,(u-(i===0?5:1))/1.7));
+ show(blade,-.18,1.17-1.98*v,.88);blade.position.z=.66;blade.rotation.z=.16;blade.visible=v<1
+ }
+ if(i>0&&i<4){
+ show(cell,0,0,.94);cell.rotation.x=.24*Math.cos(u);
+ let v=i===3?Math.min(1,Math.max(0,(u-1.6)*.72)):0;
+ wall.scale.y=1-v;
+ bits.forEach((p,j)=>{let s=j%2?1:-1;
+ p.position.set((1-v)*s*.57+(.39+.59*v)*Math.sin(u*1.5+4*j),.49*Math.cos(2*u+j*4.8),.24*Math.sin(j+u))})
+ }
+ if(i>=4&&i<=6){
+ show(eye,i===4?.77:0,i===4?.34:.13,i===4?.58:1);
+ eye.rotation.y-=.42;
+ let v=(u*.56)%1;drop.visible=i===6;drop.position.set(-.29,-.46-v*.94,.79);drop.scale.y=.09+.14*v;
+ }
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ if(i===4||i===5)for(let j=0;j<11;j++){
+ let v=(u*.36+j/11)%1;arc(198+(i===4?222:101)*v,590-125*v+19*Math.sin(9*v+j),4,0,tau,gold,3)}
+ if(i===7)for(let j=0;j<18;j++)line(173+j*22,376+(u*75+j*137)%326,'❄',20,cyan,'system-ui')
+ line(360,91,'REFLEX TEARS    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL AND TIMING',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
