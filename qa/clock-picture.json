@@ -1,0 +1,34 @@
+{
+  "clock-part-0.mp4": {
+    "bytes": 1759166,
+    "sha256": "14b239a47caf716f5f28552b42de68df190aaddb07ae035919f4923f28ab62f7"
+  },
+  "clock-part-1.mp4": {
+    "bytes": 1101178,
+    "sha256": "fd430a7d6260124c8cc59e414fe1daae59eca70db372848f054f2953ddc9ce59"
+  },
+  "clock-part-2.mp4": {
+    "bytes": 927533,
+    "sha256": "77168a0857957580a1602c0bbadedaa6980134b2cf74f93e5e25e965d1ae1bf0"
+  },
+  "clock-part-3.mp4": {
+    "bytes": 1007568,
+    "sha256": "c1249b1229767a689b130047c4440bfc2f6dfcd98441adbc7062a45c33240b7a"
+  },
+  "clock-part-4.mp4": {
+    "bytes": 1764225,
+    "sha256": "cf39e47ece4bd5c169c696ee3ed9546e2ed162095bcd776638c034f8bd4720d8"
+  },
+  "clock-part-5.mp4": {
+    "bytes": 677724,
+    "sha256": "2b5935022ee485ab1cb5d81b879733a7e4f6a66418dd93aade968f8a70822b7d"
+  },
+  "clock-part-6.mp4": {
+    "bytes": 851348,
+    "sha256": "297936762fa95e164b6432df3f560c581430254a027500aa38f4c3c0f29ae409"
+  },
+  "clock-part-7.mp4": {
+    "bytes": 1787256,
+    "sha256": "d21e572b900e27553b3c190693dfc686617ceb505600aaab7618871b2c6e38bb"
+  }
+}
