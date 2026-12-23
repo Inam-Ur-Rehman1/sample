@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>Sample E20 • Airplane ear</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cuts=[0,9,18,27,36,45,54,63,72];
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const body=groups[0],fib=groups[1],arms=[],strands=[];
+ell(glass,body,0,1.03,0,.43,.56,.47);ell(glass,body,0,.47,0,.25,.42,.26);
+ell(glass,body,0,-.54,0,.82,.99,.44);ell(glass,body,0,-1.23,0,.62,.57,.35);
+ell(light,body,0,1.17,0,.31,.23,.32);
+for(let s of [-1,1]){
+ const a=new T.Group();body.add(a);arms.push(a);
+ beam(a,[0,.22,0],[s*.86,-.02,0],.22,glass);
+ ell(glass,a,s*.84,-.12,0,.3,.34,.32);
+ beam(a,[s*.87,-.17,0],[s*1.02,-1.12,0],.205,glass);
+ beam(a,[s*1.02,-1.12,0],[s*.94,-1.68,.52],.153,glass);
+}
+const [,jet,ear,passage]=groups;
+ell(moonMat,jet,0,0,0,1.32,.18,.19);
+for(let s of [-1,1]){
+ beam(jet,[.22,0,0],[-.45,.04,s*1.23],.145,light);
+ ell(cloth,jet,0,-.12,s*.6,.28,.13,.12);
+ ell(amber,jet,.22,-.12,s*.6,.075,.098,.097)
+}
+beam(jet,[-.85,0,0],[-1.19,.54,0],.115,light)
+for(let j=-4;j<6;j++)ell(cloth,jet,j*.17,.06,.164,.044,.037,.023);
+for(let s of [-1,1])tube(ear,[[-1.38,.32*s,0],[-.94,.25*s,0],[-.45,.29*s,0],[-.12,.47*s,0]],.052,moonMat)
+ell(glass,ear,.5,.04,0,.67,.64,.49)
+let drum=ell(amber,ear,-.12,0,0,.045,.5,.36);
+ear.add(passage);
+let pipes=[];
+for(let s of [-1,1]){
+ let p=new T.Group();passage.add(p);pipes.push(p);
+ tube(p,[[.51,-.46,0],[.75,-.69,0],[1,-.98,0],[1.34,-1.1,0]],.041,light)
+}
+let dots=Array.from({length:12},(_,j)=>ell(j<6?light:moonMat,ear,0,0,0,.039,.039,.039));
+let flow=ell(amber,passage,0,0,0,.055,.055,.055);
+const labels=['A POP ON LANDING','FOLLOW THE SOUND','BEHIND THE EARDRUM','THE CABIN CHANGES','MUFFLED VOICES','A HIDDEN PASSAGE','WHEN YOU SWALLOW','CLEAR AGAIN'];
+const facts=['Why does the sound change?','Sound vibrates the eardrum','The middle ear holds air','Cabin pressure rises','The eardrum bends inward','The Eustachian tube','Air enters the middle ear','Pressure comes into balance'];
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/9)),u=t%9,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(p=>p.visible=false);
+ let a=Math.min(1,u/6),b=i===3?a:i===4||i===5?1:i===6?1-a:0;
+ if(i===0||i===3){
+ jet.visible=true;jet.position.set(.29*Math.sin(.81*u),.55-.116*u,0);jet.rotation.set(.5+.19*Math.sin(u),-.34+.38*Math.cos(u*.7),-.14);
+ for(let j=0;j<7;j++)fill(80+(750+j*90-76*u)%570,410+j*46,53,3,2,'#a7f6ff55');
+ }else{
+ ear.visible=true;ear.rotation.y=.38*Math.sin(.9*u);ear.position.y=i>=5?.32:0;ear.scale.setScalar(i>=5?.9:1);
+ passage.visible=i>=5;
+ drum.position.x=-.12+.13*b+(.042-.034*b)*Math.sin(u*15);
+ drum.scale.x=.045+.064*b;
+ let opening=i===6?Math.min(1,u,9-u):0;
+ pipes.forEach((p,j)=>p.position.x=(2*j-1)*(.03+.08*opening));
+ flow.visible=i===5||i===6;
+ let f=i===5?(u*.39)%1:1-(u*.62)%1;
+ flow.position.set(.5+.83*f,-.42-.7*f-.07*Math.sin(4*f),.09);
+ dots.forEach((p,j)=>{
+ let r=(u*.82+j/6)%1;
+ if(j<6)p.position.set(-1.4+1.16*r,.14*Math.cos(j*7+u*4),.07);
+ else p.position.set(.53+.36*Math.sin(u*2+j),.38*Math.cos(u*2+j*5),.1);
+ p.visible=i!==1||j<6;
+ })
+ }
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/72,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.drawImage(renderer.domElement,0,-100,W,H);
+ if(i===3||i===4||i===6||i===7){
+ for(let j=0;j<2;j++){let n=i===3?(j?0:b):(j?1-b:1);
+ fill(176+j*195,715,170,8,4,'#124758');fill(176+j*195,715,86+80*n,8,4,j?cyan:gold);
+ line(261+j*195,746,j?'MIDDLE EAR':'CABIN',17,white,'system-ui')}
+ }
+ if(i===0||i===7)for(let j=0;j<21;j++)fill(242+11*j,338,5,4+21*Math.abs(Math.sin(j*.64+5*t))*(i===0&&u>2&&u<6?.15:1),2,cyan);
+ line(360,91,'AIRPLANE EAR    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL AND TIMING',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
