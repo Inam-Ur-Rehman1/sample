@@ -1,0 +1,62 @@
+{
+  "id": "earpop",
+  "episode_id": "E20_EARPOP",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Your plane starts to land. The engine suddenly sounds far away. Then you swallow, your ears pop, and everything sounds clear.",
+  "metadata": {
+    "title": "Why Your Ears Pop on a Plane",
+    "description": "Follow the change in cabin pressure during landing and see how the Eustachian tube helps balance pressure across the eardrum. Source https://www.mayoclinic.org/diseases-conditions/airplane-ear/symptoms-causes/syc-20351701 . Original 3D animation with AI narration.",
+    "tags": [
+      "airplane ear",
+      "hearing",
+      "air pressure"
+    ],
+    "pinned_comment": "When do you notice your ears popping most?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Your plane starts to land. The engine suddenly sounds far away. Then you swallow, your ears pop, and everything sounds clear.",
+        "file": "earpop-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "To see what changed, follow a sound down your ear canal. It reaches a thin membrane called the eardrum.",
+        "file": "earpop-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "On the other side of that membrane is a small space filled with air. This is your middle ear.",
+        "file": "earpop-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "As the plane descends, air pressure inside the cabin rises. The pressure inside your middle ear can lag behind.",
+        "file": "earpop-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "That difference pushes your eardrum inward. It has trouble vibrating as usual, so even nearby voices can sound muffled.",
+        "file": "earpop-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "Now look below the middle ear. A narrow tube runs down to the back of your nose and throat.",
+        "file": "earpop-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "When you swallow or yawn, that tube can open briefly. Air moves in, bringing the pressures closer together.",
+        "file": "earpop-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "That little pop can mean the pressure is balancing. Your eardrum can move more freely, and the engine sounds clear again.",
+        "file": "earpop-07.mp3"
+      }
+    ]
+  }
+}
