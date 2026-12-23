@@ -1,0 +1,62 @@
+{
+  "id": "onion",
+  "episode_id": "E21_ONION",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "An onion can sit on your counter all day without making you cry. So what changes with the first slice?",
+  "metadata": {
+    "title": "Why Cutting Onions Makes You Cry",
+    "description": "Follow a slice from the onion cell to the tear reflex, and see why chilling the onion can help. Source https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them/ . Original 3D animation with AI narration.",
+    "tags": [
+      "onion",
+      "tears",
+      "food science"
+    ],
+    "pinned_comment": "Which onions make your eyes water the most?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "An onion can sit on your counter all day without making you cry. So what changes with the first slice?",
+        "file": "onion-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Inside each layer are tiny cells. Think of one cell as a room with separate storage spaces inside it.",
+        "file": "onion-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "One space holds an enzyme. Another holds compounds that contain sulfur. While the cell stays intact, those ingredients stay apart.",
+        "file": "onion-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "Then the blade breaks through the walls of those little rooms. The ingredients mix, starting a chain of chemical reactions.",
+        "file": "onion-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "One product of those reactions escapes into the air. It can reach your eyes even when your hands never touch them.",
+        "file": "onion-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "The surface of your eye has sensitive nerve endings. When the airborne chemical irritates them, they trigger a protective reflex.",
+        "file": "onion-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Your eyes produce extra tears to help wash away the irritant. That explains why you can cry without feeling sad.",
+        "file": "onion-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Chilling the onion before slicing can slow those reactions down. The same cut may leave you with fewer tears.",
+        "file": "onion-07.mp3"
+      }
+    ]
+  }
+}
