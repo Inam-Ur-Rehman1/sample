@@ -1,0 +1,24 @@
+name: E18 independent speech recognition
+on:
+  push:
+    branches: [codex/stories-clock]
+    paths: [.github/workflows/clock-speech.yml]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install -q faster-whisper
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          import json
+          model=WhisperModel("base.en",device="cpu",compute_type="int8")
+          for c in json.load(open("config/fixtures/clock.json"))["race"]["voiceover"]:
+              segments,_=model.transcribe("public/voiceovers/"+c["file"],language="en")
+              print("::notice::"+c["file"]+" "+" ".join(s.text for s in segments))
+          PY
