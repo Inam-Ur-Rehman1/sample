@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "72.000000",
+        "nb_frames": "4320",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "72.000000",
+        "nb_frames": "3376"
+      }
+    ]
+  },
+  "lufs": -14.0,
+  "true_peak": -2.9,
+  "files": {
+    "onion.json": {
+      "bytes": 574,
+      "sha256": "e136af254a5714ea7d759f50b9eabd14e023429ca693ca6ac1a24bea1e64270f"
+    },
+    "onion.mp4": {
+      "bytes": 16473868,
+      "sha256": "32505c78f867f5ba7aac72d817b374e74eabd0098a5c42ae1380eb731ca36554"
+    }
+  }
+}
