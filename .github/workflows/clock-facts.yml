@@ -13,8 +13,8 @@ jobs:
           import urllib.request,re,html
           page=urllib.request.urlopen('https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle',timeout=45).read().decode()
           s=' '.join(re.sub('<[^>]*>', ' ',html.unescape(page)).lower().split())
-          for term in ['circadian','light','melatonin','sleep pressure','eyes']:
-              assert term in s,term
+          for term in ['circadian','light','melatonin','awake','adenosine','eyes']:
+              if term not in s: raise AssertionError(term)
               k=s.index(term)
-              print('::notice::'+s[k-100:k+450])
+              print('::notice::'+s[k-250:k+550])
           PY
