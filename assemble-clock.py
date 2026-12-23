@@ -62,7 +62,7 @@ assert abs(float(v['duration'])-72)<.001 and abs(float(a['duration'])-72)<.025 a
 av=sp.run(['ffmpeg','-hide_banner','-i',str(out),'-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True).stderr.rsplit('Summary:',1)[1]
 lu=float(re.search(r'I:\s*([-\d.]+) LUFS',av)[1]);peak=float(re.search(r'Peak:\s*([-\d.]+) dBFS',av)[1]);assert -14.3<=lu<=-13.7 and peak<=-2, (lu,peak)
 meta=fix['metadata'];assert len(meta['title'])<65 and '#shorts' not in json.dumps(meta).lower()
-meta['description']+=' Narrated with Kokoro-82M (am_michael). Instrumental adapted from our Sleep Focus episode.'
+meta['description']+=' Narrated with Kokoro-82M (am_michael). ElevenLabs Music v2 instrumental adapted from our Sleep Focus episode (commercial Starter license).'
 (release/'clock.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 receipt={'media':media,'lufs':lu,'true_peak':peak,'files':{p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in release.glob('clock.*')}}
 Path('release-qa.json').write_text(json.dumps(receipt,indent=2)+'\n')
