@@ -1,0 +1,62 @@
+{
+  "id": "goosebumps",
+  "episode_id": "E19_GOOSEBUMPS",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "The room is warm. Then your favorite song hits one perfect note, and suddenly your arms are covered in goosebumps.",
+  "metadata": {
+    "title": "Why Music Can Give You Goosebumps",
+    "description": "Follow one hair below the skin to see how a tiny muscle makes a goosebump. Source https://www.health.harvard.edu/blog/why-do-you-get-goosebumps-2020080320728 . Original 3D animation with AI narration.",
+    "tags": [
+      "goosebumps",
+      "skin",
+      "music"
+    ],
+    "pinned_comment": "Which song gives you goosebumps?"
+  },
+  "race": {
+    "seconds": 72,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "The room is warm. Then your favorite song hits one perfect note, and suddenly your arms are covered in goosebumps.",
+        "file": "goosebumps-00.mp3"
+      },
+      {
+        "at": 9.12,
+        "text": "Look closely at one little bump. Right in the middle, a hair is standing straighter than it was before.",
+        "file": "goosebumps-01.mp3"
+      },
+      {
+        "at": 18.12,
+        "text": "Follow that hair below the surface. It sits inside a tiny pocket in your skin called a hair follicle.",
+        "file": "goosebumps-02.mp3"
+      },
+      {
+        "at": 27.12,
+        "text": "A small muscle connects the follicle to the skin above it. Watch what happens when that muscle gets shorter.",
+        "file": "goosebumps-03.mp3"
+      },
+      {
+        "at": 36.12,
+        "text": "It pulls the hair upright and raises the skin around it. Now imagine hundreds of those muscles contracting together.",
+        "file": "goosebumps-04.mp3"
+      },
+      {
+        "at": 45.12,
+        "text": "In animals with thick fur, lifting the hairs traps a layer of air that helps keep warmth close to the body.",
+        "file": "goosebumps-05.mp3"
+      },
+      {
+        "at": 54.12,
+        "text": "Our arm hair is much thinner. We get very little insulation, but cold can still trigger that same reflex.",
+        "file": "goosebumps-06.mp3"
+      },
+      {
+        "at": 63.12,
+        "text": "Strong emotions can trigger it too. So a moving piece of music can make your skin react like a cold breeze.",
+        "file": "goosebumps-07.mp3"
+      }
+    ]
+  }
+}
