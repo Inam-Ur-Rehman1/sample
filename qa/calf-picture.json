@@ -1,0 +1,34 @@
+{
+  "calf-part-0.mp4": {
+    "bytes": 2065317,
+    "sha256": "25731569dcf9db8624674f9457fc533c28e5add8f24ce1b70453f870f24b6f49"
+  },
+  "calf-part-1.mp4": {
+    "bytes": 2081296,
+    "sha256": "3ba13b4115136059cf3abccff423b81cbb318887ddcc6f92a52d3a1e7615234a"
+  },
+  "calf-part-2.mp4": {
+    "bytes": 2248032,
+    "sha256": "ef2ea301368f5c7943e13641f0e9f39e921f14023df0a878d9dcb71b3ef958a3"
+  },
+  "calf-part-3.mp4": {
+    "bytes": 2023294,
+    "sha256": "26b1a774eef61b904a410d6d812e6b68884884c0223d207e3ffe726925d278e2"
+  },
+  "calf-part-4.mp4": {
+    "bytes": 1725163,
+    "sha256": "4ca812ea7a799002362ee5bfaf2ef80a970e431ac5e5e26086430caf00c269d8"
+  },
+  "calf-part-5.mp4": {
+    "bytes": 1529603,
+    "sha256": "8589f83c9c3ae797bfdc8ec33211ae3394a2661bf17b0847f5f2ab84dddc2ec5"
+  },
+  "calf-part-6.mp4": {
+    "bytes": 1833245,
+    "sha256": "b13385138d8a0463f854fa8414ff96fc51d8d59fb4adbca72d8db6e81fc8c293"
+  },
+  "calf-part-7.mp4": {
+    "bytes": 2209373,
+    "sha256": "ac1598404c768591f47388658bd26d8298f59dbe8dd3066b880705605f696de6"
+  }
+}

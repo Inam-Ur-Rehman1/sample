@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "68.000000",
+        "nb_frames": "4080",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "68.000000",
+        "nb_frames": "3189"
+      }
+    ]
+  },
+  "lufs": -14.0,
+  "true_peak": -3.0,
+  "files": {
+    "calf.json": {
+      "bytes": 575,
+      "sha256": "03a9069b5a70e6cd2a2464c52eb8e19e4e5d3b1aa86fc5247a00275cb48b84ed"
+    },
+    "calf.mp4": {
+      "bytes": 21247555,
+      "sha256": "e982f5c353a0914ff51b048377335d8e27f33a26759d76a9302c3fd38271db00"
+    }
+  }
+}

@@ -35,19 +35,20 @@ with TemporaryDirectory(dir=root) as td:
  norm='loudnorm=I=-14:TP=-3.1:LRA=7'
  j=json.loads(re.findall(r'\{[^{}]+\}',sp.run(['ffmpeg','-hide_banner','-i',str(premix),'-af',norm+':print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr)[-1])
  params=':'.join(y+'='+j[x] for x,y in zip(('input_i','input_tp','input_lra','input_thresh','target_offset'),('measured_I','measured_TP','measured_LRA','measured_thresh','offset')))
- run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000,volume=0.12dB','-c:a','aac','-b:a','320k','episode-audio.m4a'])
+ run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000,volume=0.02dB','-c:a','aac','-b:a','320k','episode-audio.m4a'])
 if '--audio-only' in sys.argv:sys.exit()
 parts=root/'parts';parts.mkdir(exist_ok=True)
 def frame_count(p):
  try:return int(json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',str(p)]))['streams'][0]['nb_frames'])
  except Exception:return 0
-picture_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/calf.html','capture-calf.py','design/anton.woff2','package-lock.json'])).hexdigest()
+base_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/calf.html','capture-calf.py','design/anton.woff2','package-lock.json'])).hexdigest()
 for i in range(8):
+ picture_digest=hashlib.sha256((base_digest+Path("design/calf-valve.html").read_text()).encode()).hexdigest() if i in (4,5) else base_digest
  p=parts/f'calf-part-{i}.mp4'
  stamp=p.with_suffix('.sha256')
  if frame_count(p)==510 and stamp.exists() and stamp.read_text()==picture_digest:continue
  pending=parts/f'part-{i}.pending.mp4'
- run([sys.executable,'capture-calf.py','510',str(pending),str(i*510),'1.5'])
+ run([sys.executable,'capture-valve.py' if i in (4,5) else 'capture-calf.py','510',str(pending),str(i*510),'1.5'])
  assert frame_count(pending)==510
  pending.replace(p)
  stamp.write_text(picture_digest)
