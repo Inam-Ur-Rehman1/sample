@@ -13,4 +13,5 @@ for c in d['race']['voiceover']:
  c['words']=words
  shutil.copyfile(Path('public/voiceovers')/c['file'],dest/c['file'])
 
+d['race']['voiceover'][1]['at'] += .65
 (dest/'timed-fixture.json').write_text(json.dumps(d,indent=2))
