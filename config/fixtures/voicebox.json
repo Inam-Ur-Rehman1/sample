@@ -1,0 +1,63 @@
+{
+  "id": "voicebox",
+  "episode_id": "E23_VOICEBOX",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Rest two fingers gently on your throat and hum. What makes that little buzz under your fingers?",
+  "metadata": {
+    "title": "What Turns Your Breath Into a Voice?",
+    "description": "Follow a breath through the voice box in a slowed-down model of the vocal folds. Source https://www.nidcd.nih.gov/health/hoarseness . Original 3D animation with AI narration.",
+    "tags": [
+      "vocal folds",
+      "voice",
+      "anatomy",
+      "sound"
+    ],
+    "pinned_comment": "Where do you feel the vibration when you hum?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Rest two fingers gently on your throat and hum. What makes that little buzz under your fingers?",
+        "file": "voicebox-00.mp3"
+      },
+      {
+        "at": 8.12,
+        "text": "Follow a breath from your lungs. Air travels up your windpipe to a small structure called the voice box.",
+        "file": "voicebox-01.mp3"
+      },
+      {
+        "at": 16.12,
+        "text": "Look down inside it. Those two pale bands of tissue facing each other are your vocal folds.",
+        "file": "voicebox-02.mp3"
+      },
+      {
+        "at": 24.12,
+        "text": "When you breathe quietly, the folds stay apart. Air moves through the opening between them.",
+        "file": "voicebox-03.mp3"
+      },
+      {
+        "at": 32.12,
+        "text": "Start humming and the folds come together. Air from your lungs sets their soft edges vibrating.",
+        "file": "voicebox-04.mp3"
+      },
+      {
+        "at": 40.12,
+        "text": "Slow that motion down. Each time the gap opens, a little burst of air escapes through it.",
+        "file": "voicebox-05.mp3"
+      },
+      {
+        "at": 48.12,
+        "text": "Those repeated pulses create sound waves. The spaces in your throat, mouth and nose shape the sound.",
+        "file": "voicebox-06.mp3"
+      },
+      {
+        "at": 56.12,
+        "text": "Now switch from a hum to an open vowel. The sound changes, but you can still feel that buzz.",
+        "file": "voicebox-07.mp3"
+      }
+    ]
+  }
+}
