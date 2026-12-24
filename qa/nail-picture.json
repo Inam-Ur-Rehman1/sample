@@ -1,0 +1,34 @@
+{
+  "nail-part-0.mp4": {
+    "bytes": 902229,
+    "sha256": "9a0cda3775135b7194ab0355555668a9f019f94f3d8df9146a8bf7a4fa919d2d"
+  },
+  "nail-part-1.mp4": {
+    "bytes": 920412,
+    "sha256": "2eb9459b4a89ddbc0a10e1e61789356d032fc41abadd23996df5169d7901e1f4"
+  },
+  "nail-part-2.mp4": {
+    "bytes": 1052365,
+    "sha256": "b298630b3c7ca248b5d39bac95098894c5b694f57e741ddcb7e55a344853858d"
+  },
+  "nail-part-3.mp4": {
+    "bytes": 1029349,
+    "sha256": "8ca5e2c5dc9348a2aa771163fcdf453bc534e4beebb04e22fe638b2edbaedb60"
+  },
+  "nail-part-4.mp4": {
+    "bytes": 1610397,
+    "sha256": "268150dc61286342c79b46320f576483d869a90633dae0373bcbf175c34748e7"
+  },
+  "nail-part-5.mp4": {
+    "bytes": 1689507,
+    "sha256": "6e3a0528550dd533763b82afdff6a356626e360f3b0889c32a9722e4805291af"
+  },
+  "nail-part-6.mp4": {
+    "bytes": 776886,
+    "sha256": "a8e771b24fe4b928d96f4e042ff9b27733141e6a127150f0cb0aada62aa4c5ed"
+  },
+  "nail-part-7.mp4": {
+    "bytes": 979299,
+    "sha256": "ab5259a10bcf98218e8392fd719490ed0002aba14a6d786eff84d59973a6d9d7"
+  }
+}
