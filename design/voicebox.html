@@ -88,7 +88,7 @@ air.forEach((a,k)=>{
  else{
  f=i===3?1-f:f;
  a.position.set(.15*Math.sin(k*81)*f,-.22+.13*Math.cos(k*5),-.42+1.68*f);
- a.visible=gap>.08;
+ a.visible=zoom&&gap>.08;
  }
  a.scale.setScalar(.056*Math.sin(Math.PI*f));
 });

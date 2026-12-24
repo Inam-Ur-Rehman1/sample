@@ -1,0 +1,34 @@
+{
+  "voicebox-part-0.mp4": {
+    "bytes": 1976767,
+    "sha256": "ba5e1571800b5dd288959f836477cd3dd6bd69f84900657c4692438e2b5e17f2"
+  },
+  "voicebox-part-1.mp4": {
+    "bytes": 1594211,
+    "sha256": "211125875941c3cbed0fca9010f9aa0fbf027d703269855693cc2d8b3891acef"
+  },
+  "voicebox-part-2.mp4": {
+    "bytes": 1707120,
+    "sha256": "1e44ed8ba164e207468103c5f60b16fd7ebef014d9730c7c5be018540abfd52e"
+  },
+  "voicebox-part-3.mp4": {
+    "bytes": 1717258,
+    "sha256": "72624895c0fdd4955917df2ec784992ceaf5fa1ff113c0bbd229be85d9680c0d"
+  },
+  "voicebox-part-4.mp4": {
+    "bytes": 2095887,
+    "sha256": "00230ea07810f086f37d79c55c7db69bce4cc0976aecf26b9f99de48b67b822b"
+  },
+  "voicebox-part-5.mp4": {
+    "bytes": 1857726,
+    "sha256": "e7fc1a751e0ca214494cab48b82211d4f1d56701aca90108e36625f1eae02e67"
+  },
+  "voicebox-part-6.mp4": {
+    "bytes": 1768258,
+    "sha256": "03697b9fad4842d4fb14394064b78b7e9bd55559a4c92b42e4a959f9c69652aa"
+  },
+  "voicebox-part-7.mp4": {
+    "bytes": 1825859,
+    "sha256": "a1352401fc1ed75afa8204f207de71b03868807e4e10820a1120c8837cb9c898"
+  }
+}

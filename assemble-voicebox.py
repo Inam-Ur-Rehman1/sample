@@ -42,8 +42,10 @@ def frame_count(p):
  try:return int(json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',str(p)]))['streams'][0]['nb_frames'])
  except Exception:return 0
 base_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/voicebox.html','capture-voicebox.py','design/anton.woff2','package-lock.json'])).hexdigest()
+# Only the head scenes use the new visibility guard. Cache other scenes by their unchanged inputs.
+common_digest=hashlib.sha256(b''.join(Path(x).read_bytes().replace(b'a.visible=zoom&&gap>.08;',b'a.visible=gap>.08;') for x in ['design/voicebox.html','capture-voicebox.py','design/anton.woff2','package-lock.json'])).hexdigest()
 for i in range(8):
- picture_digest=base_digest
+ picture_digest=base_digest if i in (0,6,7) else common_digest
  p=parts/f'voicebox-part-{i}.mp4'
  stamp=p.with_suffix('.sha256')
  if frame_count(p)==480 and stamp.exists() and stamp.read_text()==picture_digest:continue
