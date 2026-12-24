@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>Sample E24 • Nail</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['MARK YOUR THUMBNAIL','A FEW WEEKS LATER','BENEATH THE SKIN','THE NAIL MATRIX','CELLS FLATTEN','THE NAIL PLATE','THE HALF MOON','FOLLOW THE DOT'];
+const facts=['One dot near the base','The nail carries the paint','Growth starts at the base','New cells form here','Older cells move forward','Layers rich in keratin','A glimpse of the matrix','The gap reveals new growth'];
+const [thumb,side,micro]=groups,tiles=[],seeds=[];
+const pink=new T.MeshStandardMaterial({color:0xe38d91,roughness:.36});
+const ink=new T.MeshStandardMaterial({color:0xff6717,emissive:0xc53a00});
+function slab(p,m,w,h,d,x,y,z,r){
+ let path=new T.Shape();path.moveTo(-w+r,-h);path.lineTo(w-r,-h);path.quadraticCurveTo(w,-h,w,-h+r);path.lineTo(w,h-r);path.quadraticCurveTo(w,h,w-r,h);path.lineTo(-w+r,h);path.quadraticCurveTo(-w,h,-w,h-r);path.lineTo(-w,-h+r);path.quadraticCurveTo(-w,-h,-w+r,-h);
+ let a=new T.Mesh(new T.ExtrudeGeometry(path,{depth:d,bevelSegments:4,bevelThickness:.035,bevelSize:.03}),m);a.position.set(x,y,z);p.add(a);return a
+}
+slab(thumb,glass,.84,1.95,.62,0,-.68,-.52,.82);
+slab(thumb,moonMat,.624,.824,.08,0,.3,.18,.35);
+slab(thumb,pink,.622,.75,.07,0,.23,.31,.32);
+const moon=ell(moonMat,thumb,0,-.36,.42,.407,.18,.038);
+const dot=ell(ink,thumb,0,0,.485,.092,.092,.045);
+const ruler=beam(thumb,[.32,-.42,.47],[.32,.47,.47],.014,light);
+const marks=[0,1].map(()=>ell(light,thumb,.32,0,.48,.093,.016,.02));
+slab(side,glass,1.65,.52,.5,-.23,-.38,-.35,.5);
+slab(side,pink,1.06,.105,.21,.13,.095,.16,.08);
+slab(side,moonMat,1.27,.064,.22,.22,.3,.16,.05);
+slab(side,glass,.64,.265,.65,-1.28,.25,-.12,.19);
+ell(amber,side,-.83,.112,.42,.37,.13,.078);
+for(let j=0;j<9;j++)seeds.push(ell(light,side,0,0,.49,.055,.055,.055));
+for(let k=0;k<3;k++)for(let j=0;j<7;j++)tiles.push(slab(micro,k===1?light:moonMat,.177,.108,.39,0,0,0,.093));
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.25)),u=t%8.25,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+thumb.visible=i<2||i>5;side.visible=i===2||i===3;micro.visible=i===4||i===5;
+const q=u/8.25;
+thumb.rotation.y=.27*Math.sin(.73*u);thumb.rotation.z=.06*Math.cos(u*.6);
+thumb.position.y=i===6?.35:-.07;thumb.scale.setScalar(i===6?1.48:1);
+dot.visible=i!==6;dot.position.y=i===0?-.24:i===1?-.24+.88*q:.64;
+dot.scale.setScalar(i===0?.094*Math.min(1,u):.094);dot.scale.z=.04;
+moon.material=i===6?light:moonMat;
+marks.forEach((a,k)=>{a.visible=i===7;a.position.y=k?.64:-.24});ruler.visible=i===7;ruler.position.y=.2;
+side.rotation.y=.33*Math.sin(u*.67);side.rotation.z=.17;
+side.position.x=i===3?.8:0;side.scale.setScalar(i===3?1.55:1);
+seeds.forEach((a,j)=>{let f=(j/9+u*.22)%1;a.position.x=-1.03+1.99*f;a.position.y=.13+.18*Math.min(1,f*4);a.scale.set(.074,.065-.044*f,.046)});
+micro.rotation.x=-.47+.15*Math.sin(.7*u);micro.rotation.y=.38*Math.sin(.55*u);
+tiles.forEach((a,j)=>{const k=Math.floor(j/7)-1,f=((j%7)/7+.128*u)%1;
+const flat=i===4?Math.min(1,1.4*f):1;
+a.position.set((f-.5)*3.15,k*(i===5?.31+.19*(1+Math.cos(u*.79)):.46-.19*flat),-.19);
+a.scale.set(.58+.43*flat,1.48-.85*flat,1);a.material=f<.28&&i===4?amber:k===0?light:moonMat});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'NAIL GROWTH    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,i===1||i===4?'TIME LAPSE':'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
