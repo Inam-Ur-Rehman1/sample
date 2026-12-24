@@ -13,3 +13,13 @@ for c in d['race']['voiceover']:
  c['words']=words
  shutil.copyfile(Path('public/voiceovers')/c['file'],dest/c['file'])
 (dest/'timed-fixture.json').write_text(json.dumps(d,indent=2))
+# Fit the short opening questions to their shots without changing pitch.
+import subprocess
+for c in d['race']['voiceover'][:2]:
+ out=dest/c['file']
+ subprocess.run(['ffmpeg','-v','error','-y','-i',str(Path('public/voiceovers')/c['file']),'-af','atempo=0.85','-b:a','192k',str(out)],check=True)
+ c['dur']/=.85
+ for w in c['words']:
+  w[1]/=.85
+  w[2]/=.85
+(dest/'timed-fixture.json').write_text(json.dumps(d,indent=2))

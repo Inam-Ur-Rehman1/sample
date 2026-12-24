@@ -1,0 +1,8 @@
+{
+  "source": "score-strength-adaptation.mp3",
+  "source_sha256": "157418e8bcf758e8779c87e2c221503ee3d305cc12a3ac3cd1bac97cd9974ae2",
+  "model": "music_v2",
+  "licence": "commercial:starter",
+  "adapted_sha256": "a020497436527fc6dd6705f6b9ee2f94969d9f603b9ce92b803b5ea33dcd2680",
+  "seconds": 68
+}
