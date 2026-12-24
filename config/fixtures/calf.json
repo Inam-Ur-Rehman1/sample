@@ -1,0 +1,63 @@
+{
+  "id": "calf",
+  "episode_id": "E22_CALF",
+  "pillar": "MOVEMENT",
+  "fps": 60,
+  "hook": "How does blood get from your toes back up to your heart when gravity pulls it down?",
+  "metadata": {
+    "title": "How Walking Helps Blood Climb Back to Your Heart",
+    "description": "Follow one step through the calf muscle pump and its one-way valves. Source https://my.clevelandclinic.org/health/body/23360-veins . Original 3D animation with AI narration.",
+    "tags": [
+      "walking",
+      "calf muscles",
+      "veins",
+      "circulation"
+    ],
+    "pinned_comment": "Which part surprised you more, the squeeze or the refill?"
+  },
+  "race": {
+    "seconds": 68,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "How does blood get from your toes back up to your heart when gravity pulls it down?",
+        "file": "calf-00.mp3"
+      },
+      {
+        "at": 8.62,
+        "text": "Take a step. That little push off the ground puts a pump in your lower leg to work.",
+        "file": "calf-01.mp3"
+      },
+      {
+        "at": 17.12,
+        "text": "Deep inside your calf, veins run between muscles. Those veins carry blood back toward your heart.",
+        "file": "calf-02.mp3"
+      },
+      {
+        "at": 25.62,
+        "text": "As your calf muscles tighten, they squeeze the veins between them. That squeeze raises the pressure inside.",
+        "file": "calf-03.mp3"
+      },
+      {
+        "at": 34.12,
+        "text": "Picture two tiny doors in the vein. The valve above the squeeze opens and blood moves up.",
+        "file": "calf-04.mp3"
+      },
+      {
+        "at": 42.62,
+        "text": "The valve below shuts, helping keep that same blood from slipping back down toward your foot.",
+        "file": "calf-05.mp3"
+      },
+      {
+        "at": 51.12,
+        "text": "Now your muscles relax. The upper valve closes and the lower one opens as the vein fills again.",
+        "file": "calf-06.mp3"
+      },
+      {
+        "at": 59.62,
+        "text": "Watch the next step. Squeeze, release, refill. Each time you walk, your calves help move blood uphill.",
+        "file": "calf-07.mp3"
+      }
+    ]
+  }
+}
