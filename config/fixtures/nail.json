@@ -1,0 +1,63 @@
+{
+  "id": "nail",
+  "episode_id": "E24_NAIL",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Imagine painting a tiny dot near the base of your thumbnail. Where will it be in a few weeks?",
+  "metadata": {
+    "title": "Where Does Your Fingernail Actually Grow?",
+    "description": "Track a dot on a thumbnail as new cells form at the base. Source https://my.clevelandclinic.org/health/body/24734-nail-matrix . Original 3D animation with AI narration.",
+    "tags": [
+      "fingernails",
+      "nail matrix",
+      "anatomy",
+      "keratin"
+    ],
+    "pinned_comment": "Which of your nails has the clearest half moon?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Imagine painting a tiny dot near the base of your thumbnail. Where will it be in a few weeks?",
+        "file": "nail-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "That dot moves toward your fingertip. The nail carries it along, even though the paint stays put.",
+        "file": "nail-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "To see what pushes it forward, look beneath the skin at the base of the nail.",
+        "file": "nail-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Hidden here is a growth zone called the nail matrix. New nail cells form inside it.",
+        "file": "nail-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "As more cells form, older ones move forward. They flatten and harden into tightly packed layers.",
+        "file": "nail-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "Those layers contain a tough protein called keratin. Together they form the hard surface called the nail plate.",
+        "file": "nail-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "See that pale half moon on some nails? You can actually see part of the matrix there.",
+        "file": "nail-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "Now find the dot again. The bare strip behind it shows how much new nail has grown.",
+        "file": "nail-07.mp3"
+      }
+    ]
+  }
+}
