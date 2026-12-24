@@ -1,0 +1,34 @@
+{
+  "blindspot-part-0.mp4": {
+    "bytes": 327072,
+    "sha256": "6d0483e4e42d80b864c1476446c2cfbeceeca19448165ae421a11125aaf2f7c1"
+  },
+  "blindspot-part-1.mp4": {
+    "bytes": 344222,
+    "sha256": "b9dd4b836f79800d58bba726a22d2b3a00fde92109a70e80cd680d36ccbfa6c4"
+  },
+  "blindspot-part-2.mp4": {
+    "bytes": 329289,
+    "sha256": "00d0efba518efd4a93b5d890cf15d57e6ba913585be3fea3f271fa9c06796be5"
+  },
+  "blindspot-part-3.mp4": {
+    "bytes": 979127,
+    "sha256": "c2de2601021820f81ee4bad267853b91971789b1500d7ceeb7bc9f6c28e45a4d"
+  },
+  "blindspot-part-4.mp4": {
+    "bytes": 1646518,
+    "sha256": "f7362c1ebb0aa1be492de8cfccf5f488c696533342a280ea2ba7a230c9657d4d"
+  },
+  "blindspot-part-5.mp4": {
+    "bytes": 1500108,
+    "sha256": "bcfb5eb4572904d4a765b3b5676e59b9d5b1c3fc3cd5d3690119f2c71b09ecdb"
+  },
+  "blindspot-part-6.mp4": {
+    "bytes": 2791174,
+    "sha256": "0a8a039f6aa334c2fbe62e7bf093e0baba3f2ee09fa2ab0f8b9ebdd8a77a6fd6"
+  },
+  "blindspot-part-7.mp4": {
+    "bytes": 344090,
+    "sha256": "38c1d3292aad5bb26745e62bb344ece91f6462994eb3302b3fba2146bf265ae1"
+  }
+}
