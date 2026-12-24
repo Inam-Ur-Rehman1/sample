@@ -1,0 +1,63 @@
+{
+  "id": "blindspot",
+  "episode_id": "E25_BLINDSPOT",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Can you make the orange dot disappear? Both marks will stay right here on your screen while you try.",
+  "metadata": {
+    "title": "Can You Make This Dot Disappear?",
+    "description": "Try the natural blind spot demonstration. Screen size and viewing distance affect the result. Source https://www.exploratorium.edu/snacks/blind-spot . Original 3D animation with AI narration.",
+    "tags": [
+      "vision",
+      "blind spot",
+      "retina",
+      "perception"
+    ],
+    "pinned_comment": "Did the dot disappear and come back as you moved the screen?"
+  },
+  "race": {
+    "seconds": 70,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Can you make the orange dot disappear? Both marks will stay right here on your screen while you try.",
+        "file": "blindspot-00.mp3"
+      },
+      {
+        "at": 8.87,
+        "text": "Close your left eye. With your right eye, look straight at the white cross on the left.",
+        "file": "blindspot-01.mp3"
+      },
+      {
+        "at": 17.62,
+        "text": "Keep looking at the cross and slowly bring the screen closer. At one distance, the dot may vanish.",
+        "file": "blindspot-02.mp3"
+      },
+      {
+        "at": 26.37,
+        "text": "Move a little farther away and it can pop right back. Now open both eyes and look inside one.",
+        "file": "blindspot-03.mp3"
+      },
+      {
+        "at": 35.12,
+        "text": "The retina lines the back of your eye. It contains tiny cells that respond to incoming light.",
+        "file": "blindspot-04.mp3"
+      },
+      {
+        "at": 43.87,
+        "text": "But look at the spot where the optic nerve leaves the eye. There are no light sensors right there.",
+        "file": "blindspot-05.mp3"
+      },
+      {
+        "at": 52.62,
+        "text": "When the image of the dot lands on that spot, your eye sends no signal from that patch.",
+        "file": "blindspot-06.mp3"
+      },
+      {
+        "at": 61.37,
+        "text": "Your brain can fill in the background using nearby clues. That is how a dot can hide in plain sight.",
+        "file": "blindspot-07.mp3"
+      }
+    ]
+  }
+}
