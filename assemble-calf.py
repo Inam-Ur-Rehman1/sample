@@ -57,12 +57,12 @@ run([sys.executable,'captions-step-counter.py'])
 run(['ffmpeg','-v','error','-xerror','-y','-f','concat','-safe','0','-i',str(parts/'concat.txt'),'-i','episode-audio.m4a','-map','0:v','-map','1:a','-vf','ass=episode-input/steps.ass','-c:v','libx264','-crf','16','-preset','fast','-c:a','copy','-movflags','faststart',str(out)])
 run(['ffmpeg','-v','error','-xerror','-i',str(out),'-map','0:v','-map','0:a','-f','null','-'])
 media=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,nb_frames,duration,channels,sample_rate','-of','json',str(out)]))
-v,a=media['streams'];assert (v['codec_name'],v['width'],v['height'],v['avg_frame_rate'],v['nb_frames'])==('h264',1080,1920,'60/1','4320')
+v,a=media['streams'];assert (v['codec_name'],v['width'],v['height'],v['avg_frame_rate'],v['nb_frames'])==('h264',1080,1920,'60/1','4080')
 assert abs(float(v['duration'])-68)<.001 and abs(float(a['duration'])-68)<.025 and a['channels']==2 and a['sample_rate']=='48000'
 av=sp.run(['ffmpeg','-hide_banner','-i',str(out),'-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True).stderr.rsplit('Summary:',1)[1]
 lu=float(re.search(r'I:\s*([-\d.]+) LUFS',av)[1]);peak=float(re.search(r'Peak:\s*([-\d.]+) dBFS',av)[1]);assert -14.3<=lu<=-13.7 and peak<=-2, (lu,peak)
 meta=fix['metadata'];assert len(meta['title'])<65 and '#shorts' not in json.dumps(meta).lower()
-meta['description']+=' Narrated with Kokoro-82M (am_michael). ElevenLabs Music v2 instrumental adapted from our Heartbeat and Breathing episode (commercial Starter license).'
+meta['description']+=' Narrated with Kokoro-82M (am_michael). ElevenLabs Music v2 instrumental adapted from our Strength and Adaptation episode (commercial Starter license).'
 (release/'calf.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 receipt={'media':media,'lufs':lu,'true_peak':peak,'files':{p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in release.glob('calf.*')}}
 Path('release-qa.json').write_text(json.dumps(receipt,indent=2)+'\n')
