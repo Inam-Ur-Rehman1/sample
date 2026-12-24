@@ -12,4 +12,5 @@ for c in d['race']['voiceover']:
  assert ' '.join(w[0] for w in words)==c['text']
  c['words']=words
  shutil.copyfile(Path('public/voiceovers')/c['file'],dest/c['file'])
+d['race']['voiceover'][3]['at'] -= .45
 (dest/'timed-fixture.json').write_text(json.dumps(d,indent=2))

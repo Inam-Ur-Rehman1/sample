@@ -35,7 +35,7 @@ with TemporaryDirectory(dir=root) as td:
  norm='loudnorm=I=-14:TP=-3.1:LRA=7'
  j=json.loads(re.findall(r'\{[^{}]+\}',sp.run(['ffmpeg','-hide_banner','-i',str(premix),'-af',norm+':print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr)[-1])
  params=':'.join(y+'='+j[x] for x,y in zip(('input_i','input_tp','input_lra','input_thresh','target_offset'),('measured_I','measured_TP','measured_LRA','measured_thresh','offset')))
- run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000,volume=0.05dB','-c:a','aac','-b:a','320k','episode-audio.m4a'])
+ run(['ffmpeg','-v','error','-y','-i',str(premix),'-af',norm+':'+params+':linear=true,aresample=48000,volume=0.35dB','-c:a','aac','-b:a','320k','episode-audio.m4a'])
 if '--audio-only' in sys.argv:sys.exit()
 parts=root/'parts';parts.mkdir(exist_ok=True)
 def frame_count(p):

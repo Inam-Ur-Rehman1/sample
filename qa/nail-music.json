@@ -1,0 +1,8 @@
+{
+  "source": "score-sleep-focus.mp3",
+  "source_sha256": "35e89482fa7b7b9f8671db6bf2851655a480a47cc8a7ed4c01164c677c0289a4",
+  "model": "music_v2",
+  "licence": "commercial:starter",
+  "adapted_sha256": "4bc0ed54368493b5964058c580ed5e1d20f2ca6199376a64f0cddaccfa727a21",
+  "seconds": 66
+}
