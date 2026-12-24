@@ -15,8 +15,8 @@ for i,c in enumerate(f['race']['voiceover']):
         end=min(len(a),int(np.flatnonzero(abs(a)>.005)[-1])+1920)
         dur=(end-start)/24000
         if 6.55<=dur<=7.65: break
-        speed=float(np.clip(speed*dur/7.1,.82,1.24))
-    print(i,dur,flush=True)
+        speed=float(np.clip(speed*dur/7.1,.76,1.24))
+    print(f'::notice::cue {i} duration {dur}',flush=True)
     assert 5.5<dur<9.8
     words=[]
     for t in r.tokens:

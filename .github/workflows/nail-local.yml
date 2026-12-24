@@ -21,7 +21,7 @@ jobs:
           pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro==0.9.4 'transformers==4.51.3' soundfile 'numpy<2' 'spacy<3.9'
           python -m spacy download en_core_web_sm
-          python scripts/local_nail.py
+          python scripts/local_nail.py || { echo "::error::Kokoro pipeline failed before commit"; exit 1; }
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
