@@ -1,0 +1,62 @@
+{
+  "id": "elbow",
+  "episode_id": "E28_ELBOW",
+  "pillar": "MOVEMENT",
+  "fps": 60,
+  "hook": "Watch your hand travel through this big arc. The muscle lifting it only shortens a little. How?",
+  "metadata": {
+    "title": "What Makes Your Hand Move So Far in a Curl?",
+    "description": "Follow the biceps tendon to the radius and compare two arcs on the same lever. Simplified 3D model. Source https://www.hss.edu/health-library/conditions-and-treatments/distal-biceps-tendon-tear #anatomy #movement",
+    "tags": [
+      "biceps",
+      "elbow",
+      "leverage"
+    ],
+    "pinned_comment": "Which marker did you follow first?"
+  },
+  "race": {
+    "seconds": 68,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Watch your hand travel through this big arc. The muscle lifting it only shortens a little. How?",
+        "file": "elbow-00.mp3"
+      },
+      {
+        "at": 8.62,
+        "text": "Think of your forearm as a lever. The elbow is the pivot that the lever turns around.",
+        "file": "elbow-01.mp3"
+      },
+      {
+        "at": 17.12,
+        "text": "The orange muscle is your biceps. It sits on the front of your upper arm and helps bend your elbow.",
+        "file": "elbow-02.mp3"
+      },
+      {
+        "at": 25.62,
+        "text": "Follow the bright cord at the bottom of the muscle. That tendon connects the muscle to a bone.",
+        "file": "elbow-03.mp3"
+      },
+      {
+        "at": 34.12,
+        "text": "The bone is called the radius. Notice how close the tendon attaches to the elbow compared with your hand.",
+        "file": "elbow-04.mp3"
+      },
+      {
+        "at": 42.62,
+        "text": "As the muscle shortens, the tendon pulls on the bone. Watch both markers turn through the same angle.",
+        "file": "elbow-05.mp3"
+      },
+      {
+        "at": 51.12,
+        "text": "The marker near the elbow travels a short distance. The one near your hand sweeps a much longer path.",
+        "file": "elbow-06.mp3"
+      },
+      {
+        "at": 59.62,
+        "text": "That extra distance comes at a cost. Holding a weight this far out takes a strong pull from the muscle.",
+        "file": "elbow-07.mp3"
+      }
+    ]
+  }
+}
