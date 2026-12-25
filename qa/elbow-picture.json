@@ -1,0 +1,34 @@
+{
+  "elbow-part-0.mp4": {
+    "bytes": 1232550,
+    "sha256": "bfa7762a888abad07bc6cb43114891b6438f5c43e092580e23d806dee763708f"
+  },
+  "elbow-part-1.mp4": {
+    "bytes": 1159432,
+    "sha256": "3f49c5e928a5ae21c791fdbe802607ee9606a3b113b3ee37e36fac37a4e37a00"
+  },
+  "elbow-part-2.mp4": {
+    "bytes": 1185011,
+    "sha256": "eea3ba3b570f2805f7a4944b81d1e4fb65a13a79bd706977fe0ba9ee89e4d2ab"
+  },
+  "elbow-part-3.mp4": {
+    "bytes": 1449810,
+    "sha256": "8e2a1908081531f5be421d61e6370c2f20842e3122e5e8dec3ebdc6bbf2fe30e"
+  },
+  "elbow-part-4.mp4": {
+    "bytes": 1501251,
+    "sha256": "980075afa085221d7d7a0e7e09aff04b7d4ea805ada755fc4c58be64fe091f26"
+  },
+  "elbow-part-5.mp4": {
+    "bytes": 1266553,
+    "sha256": "00ee0d500f5d5cdbafb4bcf4653e5564740e01e0d44f89481bc903025ca99e67"
+  },
+  "elbow-part-6.mp4": {
+    "bytes": 1180385,
+    "sha256": "5f672435747d59990078107caafe331ef6bd8a134a76ebc5d6e2f4e9bdec2067"
+  },
+  "elbow-part-7.mp4": {
+    "bytes": 883714,
+    "sha256": "57fe5cc3ae0a6d3aef9e8620dade839fbf7c3afee11206bcd18eb1d32b5bda9a"
+  }
+}
