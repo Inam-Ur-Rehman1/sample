@@ -1,0 +1,62 @@
+{
+  "id": "caffeine",
+  "episode_id": "E27_CAFFEINE",
+  "pillar": "SLEEP_ENERGY",
+  "fps": 60,
+  "hook": "How can coffee make you feel awake when you still need sleep? Watch the blue dots.",
+  "metadata": {
+    "title": "How Coffee Turns Down a Sleep Signal",
+    "description": "See how caffeine competes with adenosine at receptors in the brain. Simplified 3D animation. Source https://pmc.ncbi.nlm.nih.gov/articles/PMC9541543/ #sleep #caffeine",
+    "tags": [
+      "caffeine",
+      "sleep",
+      "adenosine"
+    ],
+    "pinned_comment": "When do you usually have your last cup of coffee?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "How can coffee make you feel awake when you still need sleep? Watch the blue dots.",
+        "file": "caffeine-00.mp3"
+      },
+      {
+        "at": 8.12,
+        "text": "Each blue dot represents a chemical called adenosine. It helps your brain keep track of time awake.",
+        "file": "caffeine-01.mp3"
+      },
+      {
+        "at": 16.12,
+        "text": "As you stay awake, more of it can collect in parts of your brain.",
+        "file": "caffeine-02.mp3"
+      },
+      {
+        "at": 24.12,
+        "text": "See those tiny pockets on the brain cell? They are receptors where the blue dots can attach.",
+        "file": "caffeine-03.mp3"
+      },
+      {
+        "at": 32.12,
+        "text": "When they do, the signal can make you feel sleepy. Now watch what happens after coffee.",
+        "file": "caffeine-04.mp3"
+      },
+      {
+        "at": 40.12,
+        "text": "The orange dots are caffeine. They fit into those same pockets without sending the same sleep signal.",
+        "file": "caffeine-05.mp3"
+      },
+      {
+        "at": 48.12,
+        "text": "With fewer pockets available, the signal gets weaker. You may feel more alert for a while.",
+        "file": "caffeine-06.mp3"
+      },
+      {
+        "at": 56.12,
+        "text": "As caffeine wears off, those pockets become available again. Coffee can mask sleepiness, but it cannot replace sleep.",
+        "file": "caffeine-07.mp3"
+      }
+    ]
+  }
+}
