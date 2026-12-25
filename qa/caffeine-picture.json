@@ -1,0 +1,34 @@
+{
+  "caffeine-part-0.mp4": {
+    "bytes": 1289413,
+    "sha256": "c948b19694d08cde8c9c269c2d117b0a785b444b60ab399d9c337a00595b48c2"
+  },
+  "caffeine-part-1.mp4": {
+    "bytes": 1056745,
+    "sha256": "2072b99c2dee305713492cc46cf5bd1aada8806fd89623ca4e718cb1585d1a4c"
+  },
+  "caffeine-part-2.mp4": {
+    "bytes": 1394388,
+    "sha256": "088a8869c7681e8e708224c2253efb80457ff707359627098e750efa3afb14b1"
+  },
+  "caffeine-part-3.mp4": {
+    "bytes": 1306722,
+    "sha256": "fb2b4fffd438a3dbef9e12efda67ed5e08e0e4042e46b021f3fed2622c409aaf"
+  },
+  "caffeine-part-4.mp4": {
+    "bytes": 1440511,
+    "sha256": "cd67b373b5631eb9d75e4237262e7f3240a682dabbedb5c23bc1b4527ea98890"
+  },
+  "caffeine-part-5.mp4": {
+    "bytes": 1596148,
+    "sha256": "23cb9917d2d59a8a2597f4645add7b9c0277aed2beffcaa13543c04320369e8c"
+  },
+  "caffeine-part-6.mp4": {
+    "bytes": 1568255,
+    "sha256": "9d165dc917802e633fb9353d0aa618f09e7418eed476399cdbc12a095943dabe"
+  },
+  "caffeine-part-7.mp4": {
+    "bytes": 1579226,
+    "sha256": "570c641c159c7b5feb86417114773d781c0001275c354ce5e21e3ad73c6e3247"
+  }
+}
