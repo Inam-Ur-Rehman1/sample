@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><title>Sample E29 • Lung</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['FROM AIR TO BLOOD','BRANCHING AIRWAYS','TINY AIR SACS','A CAPILLARY','THE THIN BARRIER','OXYGEN MOVES IN','CARBON DIOXIDE','ONE BREATH OUT'];
+const facts=['Blue dots • Oxygen','Air travels deep into the lungs','Air sacs expand on the inhale','Red cells pass the air sac','Cells stay inside the vessel','Most oxygen binds to hemoglobin','Gold dots • Carbon dioxide','Blood returns to the heart'];
+const tree=groups[0],detail=groups[1],paths=[],sacs=[],cells=[],blue=[],co=[],cargo=[];
+const ruby=new T.MeshStandardMaterial({color:0xfa2441,emissive:0x780619}),sky=new T.MeshStandardMaterial({color:0x168aff,emissive:0x0644ff});
+for(let s of [-1,1])for(let k of [-1,1]){
+ let x=s*(.9+k*.42);
+ paths.push(tube(tree,[[0,1.8,0],[0,.96,0],[s*.56,.36,0],[s*.77,.03,0],[x,-.51,.13*k]],.112,glass));
+ for(let j=0;j<6;j++)sacs.push(ell(glass,tree,x+.21*Math.cos(j*tau/6),-.74+.27*Math.sin(j*tau/6),.13*k+.1*Math.sin(j*2),.225,.24,.22))
+}
+const sac=ell(glass,detail,0,.48,0,1,1,1);
+tube(detail,[[0,2.3,0],[0,1.7,0],[0,1.23,0]],.23,glass);
+tube(detail,[[-2,-.86,0],[0,-.86,0],[2,-.86,0]],.31,glass);
+for(let y of [-.54,-.59])beam(detail,V(-.56,y,0),V(.56,y,0),.016,light);
+for(let j=0;j<7;j++){
+ const c=new T.Group();detail.add(c);cells.push(c);
+ c.add(new T.Mesh(new T.TorusGeometry(.132,.065,12,28),ruby));ell(ruby,c,0,0,0,.112,.112,.035);
+ cargo.push(ell(sky,c,0,0,.088,.047,.047,.047))
+}
+for(let j=0;j<20;j++){blue.push(ell(sky,figure,0,0,0,.055,.055,.055));co.push(ell(amber,detail,0,0,0,.062,.062,.062))}
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.75)),u=t%8.75,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+tree.visible=i<3;detail.visible=!tree.visible;
+tree.rotation.y=.28*Math.sin(t*.56);tree.position.y=i===2?.98:0;
+tree.scale.setScalar(i===2?1.48:.93);
+let breath=.5-.5*Math.cos(u*.85);
+sacs.forEach(a=>a.scale.setScalar(.19+.065*breath));
+let z=[1,1,1,1.12,1.64,1.22,1.14,.9][i];
+detail.scale.setScalar(z);detail.position.y=i===4?.88:i===3||i===5?.44:0;
+detail.rotation.y=.14*Math.sin(.9*u);
+sac.scale.set(1+.09*breath,1.02,1);sac.position.y=.48;
+cells.forEach((a,j)=>{let x=((t*.63+j*.6)%4.2)-2.1;a.position.set(x,-.86+.027*Math.sin(t+j),0);a.rotation.set(.64+.3*Math.sin(t+j),.29*Math.cos(t+j),.15);cargo[j].visible=i>=5&&x>.02});
+figure.updateMatrixWorld(true);
+blue.forEach((a,j)=>{
+ let f=(j/20+t*.31)%1,b=co[j],x=.39*Math.sin(j*11),p=V(0,0,0);
+ if(i<3)p=paths[j%4].getPointAt(f).applyMatrix4(tree.matrixWorld);
+ else{
+ let h=i<4?.33+.66*Math.sin(2*t+j):.93-1.77*f;
+ p.set(x,h,.09);p.applyMatrix4(detail.matrixWorld)
+ }
+ a.position.copy(p);a.visible=i<6||j<6;
+ b.visible=i>=6;
+ b.position.set(-x,i===6?-.85+1.98*f:-.43+2.44*f,.12);
+ if(i===7)b.position.x*=1-f
+});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/70,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'GAS EXCHANGE    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
