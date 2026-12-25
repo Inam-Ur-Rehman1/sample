@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Sample E26 • Reflux</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['WHAT HOLDS ACID BACK?','THE FOOD PIPE','BETWEEN SWALLOWS','A TRAVELING SQUEEZE','THE RING OPENS','THE RING CLOSES','REVERSE FLOW','REFLUX OR HEARTBURN?'];
+const facts=['Watch the bright blue ring','Esophagus above • Stomach below','Tension narrows the opening','Muscle pushes the bite down','The bite passes through','Timing matters','Acid can travel upward','Heartburn is a symptom'];
+const body=groups[0],rings=[],drops=[],coral=new T.MeshStandardMaterial({color:0xff5938,emissive:0x942513});
+ell(glass,body,.24,-.98,0,1.05,.89,.72);
+ell(coral,body,.24,-1.21,0,.88,.45,.55);
+tube(body,[[-.16,2,0],[-.16,.94,0],[-.16,.18,0]],.39,glass);
+for(let j=0;j<26;j++){
+ let a=new T.Mesh(new T.TorusGeometry(.36,.037,8,40),j<4?light:moonMat);
+ a.rotation.x=1.35;a.position.set(-.16,.04+j*.079,0);body.add(a);rings.push(a)
+}
+const bite=ell(amber,body,0,0,0,.18,.24,.18);
+for(let j=0;j<17;j++)drops.push(ell(coral,body,0,0,0,.06,.13,.06));
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.25)),u=t%8.25,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+body.visible=true;body.rotation.y=.38*Math.sin(t*.65);body.rotation.x=.09*Math.sin(t*.8);
+let zoom=[1.03,.78,1.47,.85,1.26,1.38,1,.92][i]+.045*Math.sin(u);
+body.scale.setScalar(zoom);body.position.y=[0,0,-.17,-.23,.12,.17,0,0][i];
+let open=i===4?ease(u/2.4):i===5?1-ease(u/2)+ease((u-5)/2):i===6?1:0;
+let y=i===3?1.73-1.13*ease(u/8):i===4?.6-1.44*ease((u-2)/5):-.84;
+bite.visible=i>=3&&i<=5;bite.position.set(-.16+.39*ease(-y),y,0);
+rings.forEach((a,j)=>{
+ let k=j<4?.15+.85*open+.025*Math.sin(t*4+j):1-.59*(i===3||i===4?Math.exp(-Math.pow((a.position.y-y-.34)/.18,2)):0);
+ a.scale.set(k,k,1)
+});
+drops.forEach((a,j)=>{
+ let f=(u*.28+j/17)%1;
+ a.visible=i===6||i===7||i===0;
+ a.position.set(-.16+.104*Math.sin(4*t+j*2),-1.14+f*(i===6?2.54:1.06),.08*Math.cos(j));
+ a.scale.setScalar(.045+.045*Math.sin(Math.PI*f));a.scale.y*=1.75
+});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'ACID REFLUX    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
