@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 out=Path('release/elbow.mp4'); assert out.stat().st_size
 q=Path('final-qa'); q.mkdir(exist_ok=True)
-times=[0.8,6,10,15.5,19,24,28,32,37,42,46,52,56,60,61,63]
+times=[0.8,6,10,15.5,19,24,28,32,37,42,46,52,56,59,62,67]
 sheet=Image.new('RGB',(8*216,2*410),'#021318')
 dr=ImageDraw.Draw(sheet)
 for i,t in enumerate(times):

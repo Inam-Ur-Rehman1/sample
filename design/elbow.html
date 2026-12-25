@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><title>Sample E28 • Elbow</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['A SMALL PULL, A BIG ARC','THE PIVOT','MEET YOUR BICEPS','THE TENDON','THE RADIUS','ONE ANGLE','TWO DISTANCES','THE TRADEOFF'];
+const facts=['Follow the hand','The forearm acts as a lever','Biceps helps bend the elbow','Muscle to bone','The tendon attaches near the pivot','Both dots turn together','Farther out • Longer path','A short lever arm needs more force'];
+const base=groups[0],arm=groups[1],dots=[],hand=new T.Group();base.add(arm);arm.add(hand);hand.position.x=1.89;
+beam(base,V(0,0,0),V(0,1.92,0),.097,moonMat);
+for(let y of [0,1.92])ell(moonMat,base,0,y,0,.16,.155,.15);
+for(let s of [-1,1]){
+ beam(arm,V(.02,.065*s,0),V(1.68,.085*s,0),.055,s===1?light:moonMat);
+ ell(moonMat,arm,1.68,.085*s,0,.09,.08,.08)
+}
+ell(glass,arm,.84,0,0,.93,.22,.21);
+ell(glass,base,.09,.98,0,.32,1.03,.26);
+ell(moonMat,hand,0,0,0,.22,.145,.14);
+for(let j=0;j<4;j++)ell(moonMat,hand,.15,.115-j*.072,.055,.095,.041,.095);
+ell(moonMat,hand,-.01,.115,.09,.14,.06,.07).rotation.z=.35;
+const load=ell(cloth,hand,0,0,-.2,.32,.32,.15);
+const disk=ell(cloth,hand,0,0,.24,.32,.32,.11);
+const hub=ell(light,hand,0,0,.35,.09,.09,.025);
+const muscle=ell(amber,base,0,0,0,1,1,1),cord=ell(light,base,0,0,0,1,1,1);
+const pivot=ell(light,base,0,0,.2,.085,.085,.055);
+for(let r of [.4,1.89]){
+ let m=r<1?moonMat:amber;
+ ell(m,arm,r,0,.3,.079,.079,.079);
+ for(let k=0;k<39;k++){let a=-.35+1.34*k/38;dots.push([ell(m,base,r*Math.cos(a),r*Math.sin(a),.25,.02,.02,.02),a])}
+}
+function link(o,a,b,w){o.position.copy(a).lerp(b,.5);o.scale.set(w,a.distanceTo(b)*.54,w);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())}
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.5)),u=t%8.5,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+base.visible=arm.visible=true;
+let a=i===7?.12+.13*Math.sin(u):.32-.67*Math.cos(u*(i===6?.69:1.14));
+arm.rotation.z=a;let z=[.86,.86,1.02,1.54,1.45,.86,.88,.86][i];
+base.scale.setScalar(z);base.position.set(i===2?-.36:-.79,i===2?-.94:i===3||i===4?-.59:-.44,0);
+base.rotation.y=.14*Math.sin(t*.81);
+const start=V(.09,1.91,.1),end=V(.4*Math.cos(a)-.08*Math.sin(a),.4*Math.sin(a)+.08*Math.cos(a),.1),joint=end.clone().add(start.clone().sub(end).normalize().multiplyScalar(.49));
+link(muscle,start,joint,.29/start.distanceTo(joint));link(cord,joint,end,i===3?.051:.035);
+pivot.visible=i===1||i===4;pivot.scale.setScalar(.1+.045*Math.sin(5*u));
+load.visible=disk.visible=hub.visible=i===7;
+dots.forEach(([o,b])=>o.visible=(i===0||i===5||i===6)&&b<a);
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/68,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'ELBOW MECHANICS    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
