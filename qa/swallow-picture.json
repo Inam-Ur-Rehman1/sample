@@ -1,0 +1,34 @@
+{
+  "swallow-part-0.mp4": {
+    "bytes": 1398857,
+    "sha256": "ae77432c7c0087add6a3d738811070e805127d72c1ebd8dd3a3d9e5768e3a272"
+  },
+  "swallow-part-1.mp4": {
+    "bytes": 1379686,
+    "sha256": "799a756c52838efe5ba0b91d30005be3b35c64b7a76ac79373c0096b361dc2e5"
+  },
+  "swallow-part-2.mp4": {
+    "bytes": 1310202,
+    "sha256": "01250faa35da595689dd9d2fb855aa6c683fa8a07d53853095053314a188f2a8"
+  },
+  "swallow-part-3.mp4": {
+    "bytes": 1320859,
+    "sha256": "e144f83edb4921a70e0c2f64328608cc552473f84e036993cd083c71e78facf5"
+  },
+  "swallow-part-4.mp4": {
+    "bytes": 1375010,
+    "sha256": "592807e889d75831cb032b3e60b0faa7bdc8a55c031c7bc44373f3725f2c3d9f"
+  },
+  "swallow-part-5.mp4": {
+    "bytes": 1352756,
+    "sha256": "2ac50fe5d3558b33146b0f951815700d08b945ff440735e6fb11beea2c9ef5aa"
+  },
+  "swallow-part-6.mp4": {
+    "bytes": 1671410,
+    "sha256": "6fc0ddabcb8e4a6964f0977b69158b50f6e08f4ce71b70a6003a6c3df5295f3b"
+  },
+  "swallow-part-7.mp4": {
+    "bytes": 1454497,
+    "sha256": "5bae5b58789ad6e3e43cec4c684fc9bd6be7ddd0cb3c722aa136a8a11a3fa215"
+  }
+}
