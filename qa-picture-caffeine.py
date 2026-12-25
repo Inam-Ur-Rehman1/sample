@@ -7,7 +7,7 @@ receipt={}
 for i in range(8):
  p=Path(f'parts/caffeine-part-{i}.mp4')
  v,=json.loads(sp.check_output(['ffprobe','-loglevel','error','-show_streams','-of','json',str(p)]))['streams']
- assert (v['codec_name'],v['width'],v['height'],v['avg_frame_rate'],v['r_frame_rate'],v['nb_frames'],v['duration'],v['color_space'])==('h264',1080,1920,'60/1','60/1','480','8.00000','bt709')
+ assert (v['codec_name'],v['width'],v['height'],v['avg_frame_rate'],v['r_frame_rate'],v['nb_frames'],v['duration'],v['color_space'])==('h264',1080,1920,'60/1','60/1','480','8.000000','bt709')
  result=sp.run(['ffmpeg','-v','info','-xerror','-i',str(p),'-vf',f'blackdetect=d=0.1:pix_th=0.025,crop=640:400:220:610,freezedetect=n=-55dB:d=0.5','-f','null','-'],capture_output=True,check=True)
  assert b'black_start' not in result.stderr and b'freeze_start' not in result.stderr
  for k,t in enumerate([.55,6.7]):

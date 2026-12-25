@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><title>Sample E27 • Caffeine</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['AWAKE BUT STILL TIRED?','MEET ADENOSINE','TIME AWAKE','THE DOCKING SITES','A SLEEP SIGNAL','ENTER CAFFEINE','FEWER OPEN SITES','AS CAFFEINE FADES'];
+const facts=['Coffee can mask sleepiness','Blue dots • Adenosine','More blue dots build up','Each pocket is a receptor','Binding can promote sleepiness','Orange dots • Caffeine','A weaker sleep signal','Coffee cannot replace sleep'];
+const cell=groups[0],blue=[],coffee=[],pulses=[],free=[],sky=new T.MeshStandardMaterial({color:0x138cff,emissive:0x0040cc});
+ell(glass,cell,0,-2.26,0,3.2,1.7,2.1);
+for(let k=-12;k<=12;k++){
+ let x=k*.17,y=-.56-.09*x*x;
+ for(let z of [-.48,.45]){ell(light,cell,x,y,z,.08,.08,.08);beam(cell,V(x,y,z),V(x,y-.28,z),.029,cloth)}
+}
+for(let j=-2;j<=2;j++){
+ let x=.65*j,y=-.56-.09*x*x;
+ tube(cell,[[x-.21,y+.46,0],[x-.18,y+.15,0],[x,y+.05,0],[x+.18,y+.15,0],[x+.21,y+.46,0]],.068,moonMat);
+ beam(cell,V(x,y,0),V(x,y-.34,0),.085,moonMat);
+ blue.push(ell(sky,cell,x,0,0,.135,.135,.135));
+ coffee.push(ell(amber,cell,x,0,0,.135,.135,.135));
+ pulses.push(ell(light,cell,x,0,.6,.07,.07,.07))
+}
+for(let j=0;j<15;j++)free.push(ell(sky,cell,0,0,0,.085,.085,.085))
+const smooth=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8)),u=t%8,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+cell.visible=true;cell.rotation.y=.22*Math.sin(t*.54);cell.rotation.x=.11+.08*Math.sin(t*.81);
+let zoom=[.94,1.34,.88,1.68,1.06,1,.93,1][i]+.055*Math.sin(u*.68);
+cell.scale.setScalar(zoom);cell.position.y=i===1?-.44:i===3?.49:.04;
+free.forEach((a,j)=>{
+ a.visible=i===2?j<u*2:i>2||j<4;
+ a.position.set(1.54*Math.sin(j*3.7+t*.37),.93+.53*Math.cos(t*.8+j*4),-.6+.24*Math.sin(j+t))
+});
+blue.forEach((a,j)=>{
+ let x=(j-2)*.65,y=-.56-.09*x*x,phase=u-.44*j;
+ let block=j===4?0:i===5?smooth((phase-2)/2):i===6?1:i===7?1-smooth(phase/3):0;
+ let bound=i<3?0:i===3?smooth((phase-3)/2):i===4?1:i===5?1-smooth(phase/1.8):i===6?Number(j===4):smooth((phase-2.9)/2);
+ if(j===4&&i>=5)bound=1;
+ a.position.set(x+.17*Math.sin(t*2+j)*(1-bound),y+.29+(1-bound)*(.92+.22*Math.sin(t*1.7+j)),.04);
+ coffee[j].visible=j!==4&&i>=5;
+ coffee[j].position.set(x-.18*Math.sin(t+j)*(1-block),y+.29+2.75*(1-block),0);
+ let f=(t*1.4+j*.35)%1;
+ pulses[j].visible=bound>.95;pulses[j].position.y=y-.25-f*.82;pulses[j].scale.setScalar(.086*Math.sin(Math.PI*f))
+});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/64,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'COFFEE AND SLEEP    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
