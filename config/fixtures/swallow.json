@@ -1,0 +1,62 @@
+{
+  "id": "swallow",
+  "episode_id": "E26_SWALLOW",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "What keeps stomach acid from coming back up every time you swallow? Watch this ring of muscle.",
+  "metadata": {
+    "title": "The Muscle Ring That Helps Stop Acid Reflux",
+    "description": "Watch the lower esophageal sphincter open and close in a simplified 3D model. Source NIH NIDDK https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/symptoms-causes #digestion #anatomy",
+    "tags": [
+      "acid reflux",
+      "heartburn",
+      "esophagus"
+    ],
+    "pinned_comment": "Which part surprised you most, the squeeze or the release?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "What keeps stomach acid from coming back up every time you swallow? Watch this ring of muscle.",
+        "file": "swallow-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "It sits at the bottom of your esophagus, the tube that carries food to your stomach.",
+        "file": "swallow-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "Between swallows, the muscle usually stays tight. The opening narrows, helping keep stomach contents below.",
+        "file": "swallow-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Now follow a bite of food. A wave of squeezing muscle pushes it along the tube.",
+        "file": "swallow-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "Ahead of the bite, the ring relaxes. That gives the food room to enter your stomach.",
+        "file": "swallow-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "Once the food passes through, the muscle tightens again. But sometimes it relaxes at the wrong time.",
+        "file": "swallow-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "Watch the liquid move back up into the esophagus. That backward flow is called acid reflux.",
+        "file": "swallow-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "It can cause a burning feeling behind your breastbone. The flow is reflux. The feeling is heartburn.",
+        "file": "swallow-07.mp3"
+      }
+    ]
+  }
+}
