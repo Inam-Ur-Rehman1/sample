@@ -1,0 +1,62 @@
+{
+  "id": "airsac",
+  "episode_id": "E29_AIRSAC",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Where does oxygen actually enter your blood? Follow the blue dots all the way to the end of an airway.",
+  "metadata": {
+    "title": "Where Does Oxygen Enter Your Blood?",
+    "description": "Follow oxygen and carbon dioxide across the thin barrier between an air sac and a capillary. Simplified 3D animation. Source NIH NHLBI https://www.nhlbi.nih.gov/health/lungs #lungs #breathing",
+    "tags": [
+      "oxygen",
+      "lungs",
+      "gas exchange"
+    ],
+    "pinned_comment": "Which gas did you follow first, blue or gold?"
+  },
+  "race": {
+    "seconds": 70,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Where does oxygen actually enter your blood? Follow the blue dots all the way to the end of an airway.",
+        "file": "airsac-00.mp3"
+      },
+      {
+        "at": 8.87,
+        "text": "With each breath in, air travels through smaller and smaller branches deep inside your lungs.",
+        "file": "airsac-01.mp3"
+      },
+      {
+        "at": 17.62,
+        "text": "At the ends of these branches sit clusters of tiny air sacs. Watch one expand as air comes in.",
+        "file": "airsac-02.mp3"
+      },
+      {
+        "at": 26.37,
+        "text": "Look at the red cells moving past the sac. They are inside a tiny blood vessel called a capillary.",
+        "file": "airsac-03.mp3"
+      },
+      {
+        "at": 35.12,
+        "text": "A thin barrier separates the air from the blood. Oxygen can cross it while the blood cells stay inside the vessel.",
+        "file": "airsac-04.mp3"
+      },
+      {
+        "at": 43.87,
+        "text": "Watch the blue dots move into the blood. Most of that oxygen binds to a protein inside red blood cells.",
+        "file": "airsac-05.mp3"
+      },
+      {
+        "at": 52.62,
+        "text": "Meanwhile, carbon dioxide moves in the opposite direction. The gold dots show this waste gas crossing into the air sac.",
+        "file": "airsac-06.mp3"
+      },
+      {
+        "at": 61.37,
+        "text": "As you breathe out, carbon dioxide leaves through the airways. The blood carries oxygen onward to the heart.",
+        "file": "airsac-07.mp3"
+      }
+    ]
+  }
+}
