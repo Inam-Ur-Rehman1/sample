@@ -10,6 +10,7 @@ def frames(p):
  except Exception: return 0
 for i in range(8):
  sig=base_digest
+ if i not in (0,4,5): sig=hashlib.sha256(b"".join(b"".join(z for z in Path(x).read_bytes().splitlines(True) if not z.startswith(b" if(i===4||i===5)")) if x.endswith(".html") else Path(x).read_bytes() for x in files)).hexdigest()
  final=parts/f'haircut-part-{i}.mp4';stamp=final.with_suffix('.sha256')
  if frames(final)==495 and stamp.is_file() and stamp.read_text()==sig: continue
  pending=parts/f'part-{i}.pending.mp4'

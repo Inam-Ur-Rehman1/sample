@@ -1,0 +1,39 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "60/1",
+        "duration": "66.000000",
+        "nb_frames": "3960",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "66.000000",
+        "nb_frames": "3095"
+      }
+    ]
+  },
+  "lufs": -13.9,
+  "true_peak": -2.9,
+  "files": {
+    "haircut.mp4": {
+      "bytes": 20464893,
+      "sha256": "3ced12f564418bbe202dbd8787eda9985c806925330c7d06d4be45411f0a298b"
+    },
+    "haircut.json": {
+      "bytes": 491,
+      "sha256": "bc28cbbdf0ba4d53f8825c16673116fe3eb525d7050ad38b98fc92b936bfa4ab"
+    }
+  }
+}

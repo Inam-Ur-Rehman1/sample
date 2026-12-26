@@ -66,6 +66,7 @@ window.draw=t=>{
  hair.rotation.z=(i>=6||i===0&&!cut)?-.145*b:0;hair.position.y=(i>=6||i===0&&!cut)?.077*b:0;
  cells.forEach((o,j)=>{let f=(j/36+t*.18)%1,r=.12+.13*Math.exp(-100*(f-.1)**2);o.position.set(r*Math.cos(j*2.4),-1.53+f*1.76,r*Math.sin(j*2.4));o.material=f<.33?amber:light});
  signals.forEach(([path,o])=>{o.visible=i>=6||i===0&&!cut;o.position.copy(path.getPoint(1-(u*2/Math.PI%1)))});
+ if(i===4||i===5){p.position.x=.38*Math.sin(u*1.65);p.position.y+=.22*Math.cos(u*1.65);p.rotation.z=.16*Math.sin(u*1.65)}
  cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
  arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
  arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);

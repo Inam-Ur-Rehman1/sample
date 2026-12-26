@@ -1,0 +1,34 @@
+{
+  "haircut-part-0.mp4": {
+    "bytes": 1755676,
+    "sha256": "9e3327599889826bc972f8e349ad52fb9d49b5cf6605c43fd8f8cd7727ad7411"
+  },
+  "haircut-part-1.mp4": {
+    "bytes": 2027311,
+    "sha256": "f95612ed5ca28ba2685ef01ab9919a0133b00b07e479d17b7f57889020ee2f28"
+  },
+  "haircut-part-2.mp4": {
+    "bytes": 1967715,
+    "sha256": "caca71aef7233678c39de717aee8bc7c10be2b6d29ec924fe359d9f26ac24a07"
+  },
+  "haircut-part-3.mp4": {
+    "bytes": 2355388,
+    "sha256": "ea247c99fad62aae89b55fa686d83728ead57887e80d92ebf48de643fe81489e"
+  },
+  "haircut-part-4.mp4": {
+    "bytes": 1250828,
+    "sha256": "11dd315b9284b663b5c6e9138157d299ae5d8bc88ed1b21416489cc6d510462e"
+  },
+  "haircut-part-5.mp4": {
+    "bytes": 1731765,
+    "sha256": "fbd4a12dd86bcaf83ec17732ff70e43215c83281e87faeeae93f02967aa452b6"
+  },
+  "haircut-part-6.mp4": {
+    "bytes": 2302809,
+    "sha256": "0c72f15943fac71e9e2c49ea2a9d3b34e25aec8b57413dd69a7033b88e25a992"
+  },
+  "haircut-part-7.mp4": {
+    "bytes": 1967921,
+    "sha256": "58a9f7c4a1e6b5b4b56ee7304646e18a82503a40e1e284780c4fca518249d394"
+  }
+}

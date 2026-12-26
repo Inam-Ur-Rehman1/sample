@@ -41,9 +41,12 @@ parts=root/'parts';parts.mkdir(exist_ok=True)
 def frame_count(p):
  try:return int(json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',str(p)]))['streams'][0]['nb_frames'])
  except Exception:return 0
-base_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in ['design/haircut.html','capture-haircut.py','design/anton.woff2','package-lock.json'])).hexdigest()
+files=['design/haircut.html','capture-haircut.py','design/anton.woff2','package-lock.json']
+base_digest=hashlib.sha256(b''.join(Path(x).read_bytes() for x in files)).hexdigest()
 for i in range(8):
  picture_digest=base_digest
+ if i not in (0,4,5): picture_digest=hashlib.sha256(b"".join(b"".join(z for z in Path(x).read_bytes().splitlines(True) if not z.startswith(b" if(i===4||i===5)")) if x.endswith(".html") else Path(x).read_bytes() for x in files)).hexdigest()
+
  p=parts/f'haircut-part-{i}.mp4'
  stamp=p.with_suffix('.sha256')
  if frame_count(p)==495 and stamp.exists() and stamp.read_text()==picture_digest:continue
