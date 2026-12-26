@@ -1,0 +1,62 @@
+{
+  "id": "knee",
+  "episode_id": "E32_KNEE",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Each time you bend your knee, two large bones move past each other. What keeps them gliding?",
+  "metadata": {
+    "title": "What Keeps Your Knee Gliding?",
+    "description": "Inside a moving knee, two curved pads help spread the load. Anatomy source https://orthoinfo.aaos.org/en/treatment/total-knee-replacement . Original 3D animation with AI narration.",
+    "tags": [
+      "knee",
+      "cartilage",
+      "anatomy"
+    ],
+    "pinned_comment": "Did you spot both curved pads in the overhead view?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Each time you bend your knee, two large bones move past each other. What keeps them gliding?",
+        "file": "knee-00.mp3"
+      },
+      {
+        "at": 8.12,
+        "text": "Look at the end of the thigh bone. Those two rounded surfaces sit above the shin bone.",
+        "file": "knee-01.mp3"
+      },
+      {
+        "at": 16.12,
+        "text": "A smooth layer of cartilage covers the ends where they meet. Watch the blue coating move with the bone.",
+        "file": "knee-02.mp3"
+      },
+      {
+        "at": 24.12,
+        "text": "Now look between the bones. Two curved pads sit on top of the shin bone.",
+        "file": "knee-03.mp3"
+      },
+      {
+        "at": 32.12,
+        "text": "Each pad is called a meniscus. These wedges help spread the load across a wider area.",
+        "file": "knee-04.mp3"
+      },
+      {
+        "at": 40.12,
+        "text": "The joint also has a thin lining that makes a small amount of slippery fluid.",
+        "file": "knee-05.mp3"
+      },
+      {
+        "at": 48.12,
+        "text": "That fluid helps reduce friction as the smooth surfaces slide past each other with every bend.",
+        "file": "knee-06.mp3"
+      },
+      {
+        "at": 56.12,
+        "text": "Watch one more step. The pads share the load while cartilage and fluid help the joint glide.",
+        "file": "knee-07.mp3"
+      }
+    ]
+  }
+}
