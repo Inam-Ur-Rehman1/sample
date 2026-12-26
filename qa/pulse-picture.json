@@ -1,0 +1,34 @@
+{
+  "pulse-part-0.mp4": {
+    "bytes": 2938763,
+    "sha256": "e94325084f82b67d7a469b93a7589fd2d18191f10a9f4ecfbc436d9ba67241be"
+  },
+  "pulse-part-1.mp4": {
+    "bytes": 3076498,
+    "sha256": "4e256d476e0bba9175243e19ea0634e438a5c683f4ff600e75602ea5c377a1c4"
+  },
+  "pulse-part-2.mp4": {
+    "bytes": 2205575,
+    "sha256": "7562ecd3e05fc15f6451f8681d243cc10ff54f906210627e2337e8944aa9d785"
+  },
+  "pulse-part-3.mp4": {
+    "bytes": 3060555,
+    "sha256": "d78c2e29e7807a074f94cb4360af7add6881b8a0fabddd15c1602a7113b8e3c6"
+  },
+  "pulse-part-4.mp4": {
+    "bytes": 2824720,
+    "sha256": "455268597ea4d7f3c5963e73a3b739a752653c1a83995614db0ea9077ad7dff0"
+  },
+  "pulse-part-5.mp4": {
+    "bytes": 2807746,
+    "sha256": "ddc640a6df59f8ec441b2ebe78d04ffdcbc42a1ee879ab15b1c911fa38929e67"
+  },
+  "pulse-part-6.mp4": {
+    "bytes": 2880840,
+    "sha256": "8537cfcddf2e9e092c321c3db0190dcbb81757528e1b6ad7eb5b9146e954a5a0"
+  },
+  "pulse-part-7.mp4": {
+    "bytes": 3049001,
+    "sha256": "45bca0ef1bac47fc788bcd8c609392177996b68d63128192c79a67eaf9b6fd3f"
+  }
+}
