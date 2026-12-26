@@ -1,4 +1,4 @@
-name: E31 independent speech recognition
+name: E31 independent speech recognition after relay correction
 on:
   push:
     branches: [codex/stories-pulse]
