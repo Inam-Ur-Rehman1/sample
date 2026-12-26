@@ -1,0 +1,62 @@
+{
+  "id": "haircut",
+  "episode_id": "E30_HAIRCUT",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Why can you cut a hair without feeling pain, yet feel even a tiny tug on that same strand?",
+  "metadata": {
+    "title": "Why a Haircut Doesn't Hurt but a Tug Can",
+    "description": "Follow a hair from its growing bulb to the tip. Source https://www.ncbi.nlm.nih.gov/books/NBK546248/ . Original 3D animation with AI narration.",
+    "tags": [
+      "hair growth",
+      "human body",
+      "science"
+    ],
+    "pinned_comment": "Which part of a hair can sense movement?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Why can you cut a hair without feeling pain, yet feel even a tiny tug on that same strand?",
+        "file": "haircut-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "Follow one hair down through the skin. It sits inside a narrow pocket called a follicle.",
+        "file": "haircut-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "Near the bottom, the root widens into a bulb. During growth, living cells here divide quickly.",
+        "file": "haircut-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "As more cells form, older ones move upward. They fill with a tough protein called keratin.",
+        "file": "haircut-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "By the time the strand reaches the surface, those cells are dead. Together they form the hair shaft.",
+        "file": "haircut-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "The shaft has no nerves. A clean snip across the tip sends no pain signal from the cut.",
+        "file": "haircut-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "A tug is different. It moves the hair inside its pocket, where nerve endings can detect movement.",
+        "file": "haircut-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "So when a brush catches a knot, the pull travels down the strand. Your scalp feels it.",
+        "file": "haircut-07.mp3"
+      }
+    ]
+  }
+}
