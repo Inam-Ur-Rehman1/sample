@@ -1,0 +1,34 @@
+{
+  "bile-part-0.mp4": {
+    "bytes": 2767173,
+    "sha256": "6257af5d1a913f2eaeddf5bdac0625cafa00dfc94811a0f03272393b96b1c6a6"
+  },
+  "bile-part-1.mp4": {
+    "bytes": 3056580,
+    "sha256": "24150ca6e5629a455d2f8b305a4526f77a503aa69a96036d751a988e51808dc3"
+  },
+  "bile-part-2.mp4": {
+    "bytes": 2308129,
+    "sha256": "c564e38bc324eda03537abf98170bc652f049754a90cb98da97e34fd1f356982"
+  },
+  "bile-part-3.mp4": {
+    "bytes": 2118005,
+    "sha256": "c8273ba337c77542312563d85d3d8bf4f10c14832c86e19477f46e9bca801995"
+  },
+  "bile-part-4.mp4": {
+    "bytes": 2582691,
+    "sha256": "2e7047c8dd0d93a3c701aecc725b5767471228797bcd15d77b63a5cbd91eb317"
+  },
+  "bile-part-5.mp4": {
+    "bytes": 1547391,
+    "sha256": "bc06dde6a5fca7ce40bd59ddbca8ca1e453f89769320960fbc9dd235f24911f2"
+  },
+  "bile-part-6.mp4": {
+    "bytes": 1945065,
+    "sha256": "cf0824a85d2e57419c54c3beb328dfb233489290ce1c7cb74b5dc8fe55e50853"
+  },
+  "bile-part-7.mp4": {
+    "bytes": 2367635,
+    "sha256": "090cb06666ea3dc0676a632ebd6c2f270a01eb0a3325e7985d7f76b29a67326f"
+  }
+}
