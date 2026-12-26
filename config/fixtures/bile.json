@@ -1,0 +1,62 @@
+{
+  "id": "bile",
+  "episode_id": "E33_BILE",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Your liver makes bile even between meals. So where does that digestive fluid go while you wait for lunch?",
+  "metadata": {
+    "title": "Where Does Bile Go Between Meals?",
+    "description": "Follow bile from the liver into storage and back out after a meal. Source https://my.clevelandclinic.org/health/body/what-is-bile . Original 3D animation with AI narration.",
+    "tags": [
+      "gallbladder",
+      "bile",
+      "digestion"
+    ],
+    "pinned_comment": "Which organ makes bile and which one stores it?"
+  },
+  "race": {
+    "seconds": 68,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Your liver makes bile even between meals. So where does that digestive fluid go while you wait for lunch?",
+        "file": "bile-00.mp3"
+      },
+      {
+        "at": 8.62,
+        "text": "Follow the gold dots. Tiny tubes in the liver join together to carry bile out through larger ducts.",
+        "file": "bile-01.mp3"
+      },
+      {
+        "at": 17.12,
+        "text": "Between meals, much of that bile flows into a small pouch tucked under the liver, called the gallbladder.",
+        "file": "bile-02.mp3"
+      },
+      {
+        "at": 25.62,
+        "text": "The gallbladder absorbs water from the fluid. That makes the stored bile more concentrated.",
+        "file": "bile-03.mp3"
+      },
+      {
+        "at": 34.12,
+        "text": "Now imagine eating a slice of avocado. As fat reaches your small intestine, it triggers a hormonal signal.",
+        "file": "bile-04.mp3"
+      },
+      {
+        "at": 42.62,
+        "text": "That signal tells the gallbladder to squeeze. Bile flows back out through the same narrow passage it entered.",
+        "file": "bile-05.mp3"
+      },
+      {
+        "at": 51.12,
+        "text": "From there, bile travels down the common bile duct and meets the food in your small intestine.",
+        "file": "bile-06.mp3"
+      },
+      {
+        "at": 59.62,
+        "text": "Bile helps disperse fat into tiny droplets. That gives digestive enzymes more surface to work on with every bite.",
+        "file": "bile-07.mp3"
+      }
+    ]
+  }
+}
