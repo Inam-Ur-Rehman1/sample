@@ -1,0 +1,62 @@
+{
+  "id": "pulse",
+  "episode_id": "E31_PULSE",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "A tiny delay inside your heart helps it pump. Watch the gold signal slow down in the middle.",
+  "metadata": {
+    "title": "The Tiny Delay Inside Every Normal Heartbeat",
+    "description": "Watch an electrical signal travel through the heart in slow motion. Source https://www.nhlbi.nih.gov/health/heart/heart-beats . Original 3D animation with AI narration.",
+    "tags": [
+      "heart",
+      "biology",
+      "heartbeat"
+    ],
+    "pinned_comment": "Where did you see the signal slow down?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "A tiny delay inside your heart helps it pump. Watch the gold signal slow down in the middle.",
+        "file": "pulse-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "Your heart has four chambers. The upper two receive blood, and the lower two pump it out.",
+        "file": "pulse-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "A normal beat starts with a small group of cells high in the right upper chamber.",
+        "file": "pulse-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "These cells act as a natural pacemaker. They send an electrical signal across both upper chambers.",
+        "file": "pulse-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "Those chambers squeeze, pushing more blood into the lower chambers through open valves.",
+        "file": "pulse-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "Meanwhile, the signal slows in a small relay called the A V node. That gives the lower chambers time to fill.",
+        "file": "pulse-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "The signal then races down special pathways and spreads through the muscle of both lower chambers.",
+        "file": "pulse-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "Now those chambers squeeze, sending blood to the lungs and body. Watch again for that little delay.",
+        "file": "pulse-07.mp3"
+      }
+    ]
+  }
+}
