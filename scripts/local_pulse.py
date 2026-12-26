@@ -7,6 +7,7 @@ pipe=KPipeline(lang_code='a',repo_id='hexgrad/Kokoro-82M',device='cpu')
 path=Path('config/fixtures/pulse.json')
 f=json.loads(path.read_text())
 for i,c in enumerate(f['race']['voiceover']):
+    if c.get("words") and Path("public/voiceovers",c["file"]).exists(): continue
     speed=1.
     for turn in range(4):
         r,=list(pipe(c['text'],voice='am_michael',speed=speed))
