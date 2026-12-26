@@ -1,0 +1,34 @@
+{
+  "knee-part-0.mp4": {
+    "bytes": 1325100,
+    "sha256": "7b58fcfdf27f281b3f1c103f8ffb72e37c292e9553d1ee99d2f13f68b8790a42"
+  },
+  "knee-part-1.mp4": {
+    "bytes": 1005028,
+    "sha256": "ac5d05738cca852d11d94731af998ca9a98ae6a1eba2c13b5b6c200655d1fce9"
+  },
+  "knee-part-2.mp4": {
+    "bytes": 948189,
+    "sha256": "c3c7d205d3229c91ad5323c2f6bee174e0c028229a0ed327f99f75ed8a6bd2f9"
+  },
+  "knee-part-3.mp4": {
+    "bytes": 1644323,
+    "sha256": "e9885955adc509c444484c6c36977e66b3b2d6ecfed710cddb6f87ad01253e59"
+  },
+  "knee-part-4.mp4": {
+    "bytes": 2019986,
+    "sha256": "abb09a28dac660c9af1dce913d7a6d50e96506c89907a0ef8ef5a763f249a402"
+  },
+  "knee-part-5.mp4": {
+    "bytes": 2072643,
+    "sha256": "d1dd9dba4578ca98db1ac49a4efa856ab3695151ec5bf51928f191a134e5c475"
+  },
+  "knee-part-6.mp4": {
+    "bytes": 1875361,
+    "sha256": "a5231678e573a0e8c81ff3d28fa1f9f9c079fbde8317f3415a757c16a7e91021"
+  },
+  "knee-part-7.mp4": {
+    "bytes": 1595401,
+    "sha256": "f3508507e6435f3f35bc108dbe559f772381594ed2359bc79e2a9fa00bc743dc"
+  }
+}
