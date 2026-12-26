@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8"><title>Sample E33 • Bile</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['BETWEEN MEALS','INSIDE THE LIVER','A STORAGE POUCH','LESS WATER','FAT ARRIVES','FLOW REVERSES','THE COMMON BILE DUCT','SMALLER DROPLETS'];
+const facts=['Where does bile go?','Small ducts join larger ones','Bile enters the gallbladder','Stored bile gets concentrated','The gut sends a hormone signal','The gallbladder squeezes','Bile enters the small intestine','More surface for enzymes'];
+const p=groups[0],micro=groups[1],sac=new T.Group(),paths=[],flow=[],water=[],fat=[],food=[];
+p.add(sac);sac.position.set(-.58,.33,.54);sac.rotation.z=-.42;
+ell(glass,p,-.51,1.08,-.12,1.27,.83,.72).rotation.z=.24;
+ell(glass,p,.83,1.16,-.14,.97,.54,.59).rotation.z=-.24;
+ell(glass,sac,0,-.65,0,.38,.69,.38);
+ell(light,sac,0,-.23,0,.17,.35,.17);
+ell(amber,sac,0,-.76,0,.29,.49,.3);
+for(let j=0;j<5;j++){
+ let x=(j-2)*.63;
+ paths.push(tube(p,[[x,1.42-.12*Math.abs(x),.48],[x*.79,1.06,.59],[.17,.69,.58],[.17,.25,.55]],.04,light));
+ tube(p,[[x+.23,1.22,.5],[x*.79,1.06,.59],[.17,.69,.58]],.024,light);
+}
+const side=tube(p,[[.17,.25,.55],[-.12,.18,.55],[-.35,.34,.54],[-.58,.33,.54]],.075,light);
+const duct=tube(p,[[.17,.25,.55],[.19,-.53,.55],[.42,-.9,.44],[.88,-1.12,.19]],.09,light);
+const gut=tube(p,[[1.9,.1,0],[1.14,-.22,0],[.94,-1.22,0],[.55,-1.66,0],[-1.35,-1.68,0]],.32,glass);
+for(let j=0;j<26;j++){
+ flow.push(ell(amber,p,0,0,0,.064,.064,.064));
+ water.push(ell(moonMat,sac,0,0,0,.047,.047,.047));
+ food.push(ell(moonMat,p,0,0,0,.085,.075,.08));
+ fat.push(ell(amber,micro,0,0,0,.28,.28,.28));
+}
+const signal=ell(light,p,0,0,0,.12,.12,.12);
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.5)),u=t%8.5,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+ p.visible=i!==7;micro.visible=i===7;
+ const f=u/8.5,s=.5-.5*Math.cos(t*2),z=[1,1.24,1.14,1.52,1,1.22,1.18,1][i];
+ p.scale.setScalar(z);p.position.set([0,0,.45,1.1,-.22,.55,-.5,0][i]+.09*Math.sin(t*2),[0,-1.08,.2,.43,.15,.28,.94,0][i]+.11*Math.cos(t*1.6),0);
+ p.rotation.y=.29*Math.sin(t*1.18);p.rotation.z=.05*Math.cos(t*2);
+ sac.scale.setScalar(i===5?1-.47*f:i===6?.53:i===2?.66+.34*f:1);
+ signal.visible=i===4;signal.position.set(.94-1.75*s,-.87+.59*s,.76);
+ for(let j=0;j<26;j++){
+ let a=(j/26+t*.39)%1,o=flow[j],b=(j/26+t*.51)%1;
+ o.visible=i!==3&&i!==4;
+ o.position.copy(i<5?(a<.65?paths[j%5].getPointAt(a/.65):side.getPointAt((a-.65)/.35)):(a<.33?side.getPointAt(1-a/.33):duct.getPointAt((a-.33)/.67)));
+ water[j].visible=i===3;water[j].position.set((.24+b*.76)*Math.cos(j*2.4),-.73+.43*Math.sin(j*4+b),(.24+b*.76)*Math.sin(j*2.4));
+ food[j].visible=i>=4;food[j].position.copy(gut.getPointAt((j/26+t*.18)%1));food[j].position.z+=.12*Math.sin(j*7);
+ let r=.06+1.43*(.5-.5*Math.cos(Math.PI*Math.min(1,f*1.7))),h=1-2*(j+.5)/26,w=Math.sqrt(1-h*h),k=j*2.4+t*.83;
+ fat[j].position.set(r*w*Math.cos(k),r*h,r*w*Math.sin(k));fat[j].scale.setScalar(.27+.51*Math.exp(-5*r));
+ }
+ micro.rotation.x=t*.69;
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/68,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'BILE FLOW    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
