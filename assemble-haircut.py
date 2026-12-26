@@ -9,8 +9,8 @@ assert len(vo)==8 and fix['id']=='haircut' and all((c['model'],c['licence'],c['v
 worst=max((vo[i]['at']+vo[i]['dur']-vo[i+1]['at'] for i in range(len(vo)-1)),default=0)
 assert worst<=.14, f'Retime audio cues before muxing; overlap up to {worst:.3f} s'
 assert vo[-1]['at']+vo[-1]['dur']<=66
-music=assets/'public/audio/score-strength-adaptation.mp3'
-manifest=json.loads((assets/'public/audio/race-tracks.json').read_text())['tracks']
+music=assets/'public/audio/score-why-body-needs-water.mp3'
+manifest=json.loads((assets/'qa/haircut-source.json').read_text())['tracks']
 licensed=[x for x in manifest if x.get('file')==music.name]
 assert len(licensed)==1
 l=licensed[0]
@@ -18,7 +18,7 @@ assert l['source']=='elevenlabs:music' and l['model']=='music_v2' and l['instrum
 assert hashlib.sha256(music.read_bytes()).hexdigest()==l['sha256']
 def run(a):return sp.run(a,check=True)
 source=music
-music=assets/'episode-input/strength-adaptation-66.wav'
+music=assets/'episode-input/why-body-needs-water-66.wav'
 run(['ffmpeg','-v','error','-y','-i',str(source),'-af','aresample=48000,atempo=0.96969697,apad,atrim=duration=66','-c:a','pcm_s24le',str(music)])
 Path('qa/haircut-music.json').write_text(json.dumps(dict(source=source.name,source_sha256=l['sha256'],model=l['model'],licence=l['licence'],adapted_sha256=hashlib.sha256(music.read_bytes()).hexdigest(),seconds=66),indent=2))
 with TemporaryDirectory(dir=root) as td:
@@ -63,7 +63,7 @@ assert abs(float(v['duration'])-66)<.001 and abs(float(a['duration'])-66)<.025 a
 av=sp.run(['ffmpeg','-hide_banner','-i',str(out),'-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True).stderr.rsplit('Summary:',1)[1]
 lu=float(re.search(r'I:\s*([-\d.]+) LUFS',av)[1]);peak=float(re.search(r'Peak:\s*([-\d.]+) dBFS',av)[1]);assert -14.3<=lu<=-13.7 and peak<=-2, (lu,peak)
 meta=fix['metadata'];assert len(meta['title'])<65 and '#shorts' not in json.dumps(meta).lower()
-meta['description']+=' Narrated with Kokoro-82M (am_michael). ElevenLabs Music v2 instrumental adapted from our Strength and Adaptation episode (commercial Starter license).'
+meta['description']+=' Narrated with Kokoro-82M (am_michael). ElevenLabs Music v2 instrumental adapted from our Hydration episode (commercial Starter license).'
 (release/'haircut.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 receipt={'media':media,'lufs':lu,'true_peak':peak,'files':{p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in release.glob('haircut.*')}}
 Path('release-qa.json').write_text(json.dumps(receipt,indent=2)+'\n')

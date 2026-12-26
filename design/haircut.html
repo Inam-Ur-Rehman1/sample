@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><title>Sample E30 • Hair</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['SNIP OR TUG?','UNDER THE SKIN','THE GROWING BULB','KERATIN BUILDS UP','THE HAIR SHAFT','A CLEAN CUT','A TUG AT THE ROOT','WHEN A BRUSH CATCHES'];
+const facts=['One strand, two sensations','A follicle is a pocket in skin','New cells form at the base','Older cells move upward','Dead cells form a tough fiber','No nerves in the shaft','Nerves sense movement','The scalp feels the pull'];
+const p=groups[0],hair=new T.Group(),tip=new T.Group(),shear=new T.Group(),cells=[],signals=[];
+p.add(hair,shear);hair.add(tip);
+for(let s of [-1,1]){
+ ell(cloth,p,s*.99,-.72,-.26,.79,.93,.76);
+ ell(glass,p,s*.98,.08,-.2,.82,.15,.8);
+ tube(p,[[s*.22,.2,0],[s*.23,-.7,0],[s*.35,-1.32,0],[s*.24,-1.63,0],[0,-1.72,0]],.065,light);
+ let path=tube(p,[[s*1.6,-1.55,.52],[s*.65,-1,.58],[s*.34,-.6,.38],[s*.31,-.1,.21]],.026,amber);
+ for(let j=0;j<4;j++){let y=-.9+j*.19;tube(p,[[s*.32,y,.37],[s*.5,y+.07,.55],[s*.58,y+.19,.57]],.014,amber)}
+ signals.push([path,ell(moonMat,p,0,0,0,.06,.06,.06)]);
+ let blade=new T.Group();shear.add(blade);beam(blade,[-.65,0,0],[.86,0,0],.054,moonMat);
+ let ring=new T.Mesh(new T.TorusGeometry(.145,.04,10,28),light);ring.position.x=-.76;blade.add(ring)
+}
+ell(amber,shear,0,0,.06,.07,.07,.04);
+ell(glass,hair,0,-1.32,0,.34,.37,.34);
+tube(hair,[[0,-1.28,0],[0,0,0],[.1,1,0]],.125,moonMat);
+tube(tip,[[.1,1,0],[.22,1.52,0],[.42,2.25,0]],.124,moonMat);
+for(let j=0;j<36;j++)cells.push(ell(light,hair,0,0,0,.06,.06,.06));
+let comb=new T.Group();p.add(comb);beam(comb,[0,-.7,0],[0,.7,0],.11,amber);
+for(let j=0;j<8;j++)beam(comb,[-.57,j*.16-.54,0],[0,j*.16-.54,0],.038,moonMat);
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.25)),u=t%8.25,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+ p.visible=true;
+ let a=(1-Math.cos(u*2.3))/2,b=Math.max(0,Math.sin(u*2)),cut=i===5||i===0&&u<4;
+ p.rotation.y=.32*Math.sin(t*.8);p.scale.setScalar([1,1.25,1.95,1.5,1.36,1.4,1.42,1][i]);
+ p.position.y=[0,.66-Math.cos(u*.38),2.3,1.4-.8*u/8,-1.15,-1.12,.69,0][i];
+ shear.visible=cut;shear.position.set(-.36,1,.49);let k=(u%4)/4;
+ shear.children.slice(0,2).forEach((o,j)=>o.rotation.z=(j?1:-1)*Math.max(.02,.46-k));
+ tip.position.set(cut?Math.max(0,k-.46)*3:0,cut?-Math.max(0,k-.46)*4:0,0);
+ comb.visible=i===7;comb.position.set(.61+.21*b,1.67-.64*b,.2);
+ hair.rotation.z=(i>=6||i===0&&!cut)?-.145*b:0;hair.position.y=(i>=6||i===0&&!cut)?.077*b:0;
+ cells.forEach((o,j)=>{let f=(j/36+t*.18)%1,r=.12+.13*Math.exp(-100*(f-.1)**2);o.position.set(r*Math.cos(j*2.4),-1.53+f*1.76,r*Math.sin(j*2.4));o.material=f<.33?amber:light});
+ signals.forEach(([path,o])=>{o.visible=i>=6||i===0&&!cut;o.position.copy(path.getPoint(1-(u*2/Math.PI%1)))});
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'HAIR    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,i===2||i===3?'TIME LAPSE':'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
