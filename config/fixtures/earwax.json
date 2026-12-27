@@ -1,0 +1,62 @@
+{
+  "id": "earwax",
+  "episode_id": "E36_EARWAX",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "How does earwax get out of your ear? Part of the answer moves every time you chew.",
+  "metadata": {
+    "title": "How Earwax Finds Its Way Out",
+    "description": "See how skin movement and chewing help carry earwax out. Original 3D animation with AI narration. Source https://www.enthealth.org/conditions/earwax-cerumen-impaction/",
+    "tags": [
+      "earwax",
+      "ear canal",
+      "jaw movement"
+    ],
+    "pinned_comment": "Did you know chewing helps your ears move wax?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "How does earwax get out of your ear? Part of the answer moves every time you chew.",
+        "file": "earwax-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "Follow this tiny drop of wax. It starts in glands in the skin near the ear opening.",
+        "file": "earwax-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "The wax forms a protective coating along the canal. That coating helps keep the skin from drying out.",
+        "file": "earwax-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Now watch a speck of dust drift inside. It can stick to the wax instead of traveling deeper.",
+        "file": "earwax-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "The skin lining the canal slowly moves outward. Older wax rides along with it toward the opening.",
+        "file": "earwax-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "Here is where chewing comes in. Your jaw moves beside the canal and helps the wax along.",
+        "file": "earwax-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "Once it reaches the opening, the wax usually dries out and breaks into flakes that fall away.",
+        "file": "earwax-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "A cotton swab can push wax deeper into the canal. Most ears already move it the other way.",
+        "file": "earwax-07.mp3"
+      }
+    ]
+  }
+}
