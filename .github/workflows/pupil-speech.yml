@@ -1,0 +1,37 @@
+name: E34 independent speech recognition
+on:
+  push:
+    branches: [codex/stories-pupil]
+    paths: [.github/workflows/pupil-speech.yml]
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q openai-whisper
+          python - <<'PY'
+          import whisper
+          import json
+          model=whisper.load_model("base.en")
+          for c in json.load(open("config/fixtures/pupil.json"))["race"]["voiceover"]:
+              segments=model.transcribe("public/voiceovers/"+c["file"],language="en",fp16=False)
+              with open('qa/pupil-speech.txt','a') as out: print(c['file'],segments['text'],file=out)
+              print("::notice::"+c["file"]+" "+segments["text"])
+          PY
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git add -f qa/pupil-speech.txt
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'E34 speech check'
+          git fetch origin codex/stories-pupil
+          git rebase FETCH_HEAD
+          git push origin HEAD:codex/stories-pupil
