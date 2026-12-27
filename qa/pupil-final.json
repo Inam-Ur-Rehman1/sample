@@ -27,13 +27,13 @@
   "lufs": -14.0,
   "true_peak": -2.6,
   "files": {
-    "pupil.mp4": {
-      "bytes": 22129816,
-      "sha256": "22c1a70d4041a848b00112203facbf7536bdaf5387eb976ff314dc5959dc59f5"
-    },
     "pupil.json": {
       "bytes": 576,
       "sha256": "b916dbd324dbfc5050b43815bd9499d58edc03261b13ed02bddf5c0300eb993c"
+    },
+    "pupil.mp4": {
+      "bytes": 22125715,
+      "sha256": "948271b490221971d5842db44ce21a0529f33e40659684ca615e55e33ac52cba"
     }
   }
 }
