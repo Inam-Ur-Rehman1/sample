@@ -7,6 +7,8 @@ pipe=KPipeline(lang_code='a',repo_id='hexgrad/Kokoro-82M',device='cpu')
 path=Path('config/fixtures/stages.json')
 f=json.loads(path.read_text())
 for i,c in enumerate(f['race']['voiceover']):
+    if i != 6: continue
+    c["text"]="Most nights include four to six sleep cycles. Each trip through the stages can look a little different."
     speed=1.
     for turn in range(4):
         r,=list(pipe(c['text'],voice='am_michael',speed=speed))
