@@ -1,0 +1,34 @@
+{
+  "earwax-part-0.mp4": {
+    "bytes": 1208415,
+    "sha256": "80a224681107a793ea9b338d6f8fc19129922a036cbac3f13b3d87a857848548"
+  },
+  "earwax-part-1.mp4": {
+    "bytes": 1069999,
+    "sha256": "9f65d8984a149bdfbcd921760ef69e562080ec4bf7e6d6fc4ed6147375bee483"
+  },
+  "earwax-part-2.mp4": {
+    "bytes": 984375,
+    "sha256": "1f6f9aab244725f15b9975fa5304bfe85c67631dd4bef6677a338f8da449e1e6"
+  },
+  "earwax-part-3.mp4": {
+    "bytes": 1078124,
+    "sha256": "b289a52bbe0ca0beecd2f408ae029d1dbeadfd80055cb3398a3aae9c652282ca"
+  },
+  "earwax-part-4.mp4": {
+    "bytes": 1071480,
+    "sha256": "3c58b52aee046e58d09474d04602644294b26d8823dbf2d9bb6138ad70b2789d"
+  },
+  "earwax-part-5.mp4": {
+    "bytes": 1240625,
+    "sha256": "92991af3eac7c13b88289d7db522528e4a05ac25e90e4e4c88188ac5e254b33f"
+  },
+  "earwax-part-6.mp4": {
+    "bytes": 1020632,
+    "sha256": "f91bd8c7e993c8a0d3f4e2b80608c216aac42e2d13e603cdc0307e3d8a027546"
+  },
+  "earwax-part-7.mp4": {
+    "bytes": 1124503,
+    "sha256": "7077a97807ea9427f104274228fab88c1451c80e48131e3a51ddd9a5a1bb3490"
+  }
+}
