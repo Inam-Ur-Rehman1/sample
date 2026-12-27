@@ -1,0 +1,62 @@
+{
+  "id": "pupil",
+  "episode_id": "E34_PUPIL",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Shine a light into just one eye at an eye exam. Why does the other pupil shrink too?",
+  "metadata": {
+    "title": "Why Do Both Pupils Shrink When Light Hits One Eye?",
+    "description": "Follow the nerve signals behind the consensual light reflex. Original 3D animation with AI narration. Sources https://www.ncbi.nlm.nih.gov/books/NBK557675/ and https://my.clevelandclinic.org/health/body/24317-pupil-of-the-eye",
+    "tags": [
+      "pupil",
+      "light reflex",
+      "nervous system"
+    ],
+    "pinned_comment": "Which eye did you watch first?"
+  },
+  "race": {
+    "seconds": 70,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Shine a light into just one eye at an eye exam. Why does the other pupil shrink too?",
+        "file": "pupil-00.mp3"
+      },
+      {
+        "at": 8.87,
+        "text": "Look at the dark circle in the center of your eye. That pupil is actually an opening.",
+        "file": "pupil-01.mp3"
+      },
+      {
+        "at": 17.62,
+        "text": "The colored ring around it is your iris. A circular muscle inside that ring can tighten the opening.",
+        "file": "pupil-02.mp3"
+      },
+      {
+        "at": 26.37,
+        "text": "But what tells the muscle to move? Follow the light to the retina at the back of one eye.",
+        "file": "pupil-03.mp3"
+      },
+      {
+        "at": 35.12,
+        "text": "The retina sends a signal along the optic nerve to a part of the brain called the midbrain.",
+        "file": "pupil-04.mp3"
+      },
+      {
+        "at": 43.87,
+        "text": "Here the message takes two routes. One eye can send information to control centers on both sides.",
+        "file": "pupil-05.mp3"
+      },
+      {
+        "at": 52.62,
+        "text": "Signals travel back to both eyes. Each circular muscle tightens, so both openings let in less light.",
+        "file": "pupil-06.mp3"
+      },
+      {
+        "at": 61.37,
+        "text": "Watch the second eye again. Its pupil shrinks because the two eyes share a reflex through the brain.",
+        "file": "pupil-07.mp3"
+      }
+    ]
+  }
+}
