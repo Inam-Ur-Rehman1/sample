@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><title>Sample E36 • Earwax</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['THE WAY OUT','WHERE WAX BEGINS','A THIN COATING','DUST GETS CAUGHT','MOVING SKIN','THE JAW CONNECTION','DRY FLAKES','THE WRONG DIRECTION'];
+const facts=['Chewing helps move earwax','Glands near the opening','Wax helps prevent dry skin','Dust sticks to wax','Skin carries wax outward','Jaw motion helps it along','Old wax can fall away','A swab can push wax deeper'];
+const tissue=new T.MeshStandardMaterial({color:0xda7966,roughness:.6}),skin=[],wax=[],jaws=[],dust=[],flakes=[];
+let swab;
+groups.forEach((p,i)=>{
+ for(let s of [-1,1]){
+ tube(p,[[-1.22,.71*s,0],[-.91,.5*s,0],[-.31,.43*s,0],[.39,.46*s,0],[1.13,.42*s,0]],.15,tissue);
+ for(let j=0;j<15;j++)skin.push({i,j,s,a:ell(moonMat,p,0,0,.13,.083,.063,.084)});
+ }
+ ell(glass,p,1.13,0,0,.09,.46,.42).rotation.z=-.14;
+ if(i===0||i===5){
+ let jaw=new T.Group();p.add(jaw);jaw.position.set(-.54,-.83,0);jaws.push(jaw);
+ ell(moonMat,jaw,0,0,0,.22,.18,.22);beam(jaw,[0,0,0],[.24,-.41,0],.13,moonMat);beam(jaw,[.24,-.41,0],[.94,-.29,0],.115,moonMat)
+ }
+ if(i===1){
+ tube(p,[[-.78,-.84,.15],[-.57,-.92,.15],[-.46,-.75,.15],[-.69,-.7,.15],[-.76,-.85,.15],[-.53,-.77,.15],[-.58,-.32,.15]],.065,amber);
+ }
+ wax.push(ell(amber,p,-.58,-.19,.23,.19,.12,.12));
+ if(i===3)for(let j=0;j<8;j++)dust.push(ell(light,p,0,0,.33,.037,.037,.037));
+ if(i===6)for(let j=0;j<9;j++)flakes.push(ell(amber,p,0,0,.25,.055,.025,.045));
+ if(i===7){swab=new T.Group();p.add(swab);beam(swab,[-2,0,0],[0,0,0],.05,light);ell(moonMat,swab,0,0,0,.31,.155,.16);swab.position.set(-1,-.05,.26)}
+});
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.25)),u=t%8.25,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+let p=groups[i],w=wax[i],v=(u%4.125)/4.125,k=.5-.5*Math.cos(v*Math.PI),chew=Math.sin(u*5);
+p.visible=true;p.rotation.y=.19*Math.sin(u*1.4);p.position.y=.035*Math.sin(u*2)+(i===0||i===5?.15:0);
+for(let {a,j,s,i:n} of skin)if(n===i){
+ let x=1.04-2.1*((j/15+u*(i===4?.082:.018))%1);
+ a.position.set(x,s*(.328+.37*Math.max(0,-x-.71)+.018*Math.sin(x*5)),.13)
+}
+for(let jaw of jaws)jaw.rotation.z=.22+.21*chew;
+if(i===0||i===4||i===5){w.position.x=-.23-.92*k;w.position.y=-.19-.38*Math.max(0,-w.position.x-.71)+(i===4?0:.035*chew)}
+if(i===1)w.scale.setScalar(.045+.12*k);
+if(i===2){w.scale.set(.18+.52*k,.12-.073*k,.12);w.position.set(-.7+.52*k,-.195-.065*k,.21)}
+if(i===3)dust.forEach((a,j)=>{let q=Math.min(1,Math.max(0,(v-.07*j)*3));a.position.x=-1.33+q*(.63+.035*j);a.position.y=.29-.42*q+.04*Math.sin(j+q*6)});
+if(i===6){let q=Math.max(0,2*k-1);w.position.set(-.57-.57*Math.min(1,2*k),-.21-.13*Math.min(1,k*2),.23);w.scale.multiplyScalar(1);w.scale.set(.19*(1-q),.11*(1-q),.12);flakes.forEach((a,j)=>{a.visible=q>0;a.position.set(-1.13+(.06*j-.28)*q,-.34-q*q*(.64+.09*j),.23);a.rotation.z=u*3+j})}
+if(i===7){swab.position.x=-1.22+1.28*k;w.position.x=Math.max(-.58,swab.position.x+.45)}
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'EARWAX    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,i===4||i===6?'TIME LAPSE':'SIMPLIFIED MODEL',18,dim,'system-ui');
+ line(360,348,'OPENING   ←                 EARDRUM',17,cyan,'system-ui');card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
