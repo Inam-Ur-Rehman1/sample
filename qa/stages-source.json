@@ -1,0 +1,30 @@
+{
+  "tracks": [
+    {
+      "file": "score-blackout-floor-30.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Dark tense minimalist survival synth pulse and low atmospheric cello, 90 BPM, eerie ticking clock percussion 0-18s, brooding suspenseful bass swell 18-42s, urgent rising strings during stairwell climb 42-54s, sudden breath of silence at 54s into warm hopeful cinematic brass and piano relief 55-62s, clean seamless loop tail 62-64s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "8d14bc4104ce0fe7e90a1ebd8e363880da0edf50334c7ae283ccfd9d0ae45500"
+    },
+    {
+      "file": "score-why-body-needs-water.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 64.0,
+      "music_length_ms": 64000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original instrumental science documentary, 108 BPM. Sharp droplet pluck over a tense sub pulse at zero, ticking marimba and airy glass harmonics. 9s springy hand drums under a running rhythm, soft rising pads at 18s. Filter down at 27s to an uneasy muffled bass heartbeat. At 39s open into warm pizzicato strings and piano with crisp water clicks. Lift at 52s, resolve into the opening droplet at 63s. Leave room for a spoken narrator. No vocals.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "5a84d75b0f9c91f59f0f517f69d1e422e19959631642d2d0de3ab628f72d8bc8"
+    }
+  ]
+}

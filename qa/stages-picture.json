@@ -1,0 +1,34 @@
+{
+  "stages-part-0.mp4": {
+    "bytes": 1084435,
+    "sha256": "46b3ac6d419be4340496e19c8b73bdab1afbae371264214c64e852dae4e1aeb8"
+  },
+  "stages-part-1.mp4": {
+    "bytes": 1702823,
+    "sha256": "8efa488ba169f6505f436dc22b75512c33ad5eb8fcc27fff6f0eec72ae230764"
+  },
+  "stages-part-2.mp4": {
+    "bytes": 745835,
+    "sha256": "25eb4769c2b50808fb003581b4050f6f257741cdabc308c70cea2ce5cd92c9b9"
+  },
+  "stages-part-3.mp4": {
+    "bytes": 1460753,
+    "sha256": "1f45e8cc67cb94d26e904c5cf249903cb3b6e744c64dddf568302f81194b74ba"
+  },
+  "stages-part-4.mp4": {
+    "bytes": 1123101,
+    "sha256": "1e8d1150d66ae072cce18c2761820260f62e0fa3cf9a32610be50e909915a2bb"
+  },
+  "stages-part-5.mp4": {
+    "bytes": 2037276,
+    "sha256": "ee187899a1f68361b0af30e2537aa321f0f7d2abb7bbccf76a4aec31d40de76a"
+  },
+  "stages-part-6.mp4": {
+    "bytes": 1478139,
+    "sha256": "96e91c047a01d932fea910b77b04d7a5dfe137d83570e710bcac43aa408a0ac7"
+  },
+  "stages-part-7.mp4": {
+    "bytes": 728810,
+    "sha256": "925e6c3fab2f00a60fd3b3ddb980969454f9847ea90d2cac6b0b70ec98091f02"
+  }
+}
