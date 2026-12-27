@@ -1,0 +1,62 @@
+{
+  "id": "stages",
+  "episode_id": "E35_STAGES",
+  "pillar": "SLEEP",
+  "fps": 60,
+  "hook": "What changes between your first hour of sleep and your last? Imagine watching the whole night in fast forward.",
+  "metadata": {
+    "title": "How Sleep Changes From Dusk to Dawn",
+    "description": "Follow a night of sleep from slow waves to rapid eye movement. Original 3D animation with AI narration. Source https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep",
+    "tags": [
+      "sleep stages",
+      "deep sleep",
+      "sleep cycles"
+    ],
+    "pinned_comment": "Which part of the night has more deep sleep?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "What changes between your first hour of sleep and your last? Imagine watching the whole night in fast forward.",
+        "file": "stages-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "In a sleep study, sensors track brain activity and eye movements. Those signals help identify different stages of sleep.",
+        "file": "stages-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "As you drift off, you enter stage one. By stage two, you are asleep and your muscles relax.",
+        "file": "stages-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Stage three is deep sleep. Its other name comes from the slow waves in recordings of brain activity.",
+        "file": "stages-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "Another phase takes its name from what your eyes do beneath your closed lids. Rapid eye movement.",
+        "file": "stages-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "During this phase, brain activity can look surprisingly similar to the activity recorded while you are awake.",
+        "file": "stages-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "The cycle usually repeats four to six times a night. But each trip through it can look different.",
+        "file": "stages-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "Deep sleep usually fills more time early on. Later in the night, rapid eye movement sleep takes more time.",
+        "file": "stages-07.mp3"
+      }
+    ]
+  }
+}
