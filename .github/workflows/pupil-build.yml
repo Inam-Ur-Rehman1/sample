@@ -1,0 +1,62 @@
+name: E34 pupil build and QA
+on:
+  push:
+    branches: [codex/stories-pupil]
+    paths: [.github/workflows/pupil-build.yml]
+permissions:
+  contents: write
+concurrency: stories-pupil-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install numpy pillow playwright
+          python prepare-pupil.py
+          python check_pupil_audio.py | tee qa/pupil-onset.txt
+          python captions-step-counter.py
+          python assemble-pupil.py --audio-only
+          python -m playwright install chromium --with-deps
+          npm ci --ignore-scripts --no-audit --no-fund
+        shell: bash
+      - run: |
+          export CHROMIUM_PATH="$(python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')"
+          python render-picture-pupil.py
+          python qa-picture-pupil.py
+          python assemble-pupil.py
+          python qa-pupil.py | tee qa/pupil-sync.txt
+          ffmpeg -hide_banner -xerror -i release/pupil.mp4 -vf 'blackdetect=d=0.1:pix_th=0.025,crop=640:400:220:610,freezedetect=n=-55dB:d=0.5' -f null - >decode.txt 2>&1
+          if grep -E 'black_start|freeze_start' decode.txt; then exit 1; fi
+          cp release-qa.json qa/pupil-final.json
+          cp parts/picture-only.json qa/pupil-picture.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pupil-internal-qa
+          path: |
+            parts/
+            final-qa/
+            release/
+            release-qa.json
+            decode.txt
+            qa/pupil*
+          retention-days: 5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git add -f qa/pupil-*.json qa/pupil-*.txt
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'E34 decoded QA receipts'
+          git fetch origin codex/stories-pupil
+          git rebase FETCH_HEAD
+          git push origin HEAD:codex/stories-pupil
