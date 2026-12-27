@@ -1,0 +1,34 @@
+{
+  "pupil-part-0.mp4": {
+    "bytes": 2629347,
+    "sha256": "3317a6a9eaaa4be56b9dc9ff5e9138f7f0c0a4775d591709fcf819d1d643ed11"
+  },
+  "pupil-part-1.mp4": {
+    "bytes": 2153393,
+    "sha256": "7595399cbf15369be9cc5c04108c4f9dea196de3c671dff24de027492e4c4543"
+  },
+  "pupil-part-2.mp4": {
+    "bytes": 2522827,
+    "sha256": "cc53baeb1fcfc77aafb27d9fbe8c8252c6376006faabfc39fcf3c663455a3a7f"
+  },
+  "pupil-part-3.mp4": {
+    "bytes": 857720,
+    "sha256": "54343591c97a0a09c848a0436cd71f39e8d826a0653b156983dda05dda4e6d09"
+  },
+  "pupil-part-4.mp4": {
+    "bytes": 893293,
+    "sha256": "d68c99c299452bbd84f4a7754ed6668921f10a0f71af5129f179f111733c37aa"
+  },
+  "pupil-part-5.mp4": {
+    "bytes": 2382716,
+    "sha256": "dd225070f1cc6f8f560c5cd7ce9d4c7e5a2ebe29ee3314f00f7f2fd4181cc260"
+  },
+  "pupil-part-6.mp4": {
+    "bytes": 2773764,
+    "sha256": "84bf05bcc8753261c43a9182f96c73db9db6ef799ce84b0420446d86a29f0b5f"
+  },
+  "pupil-part-7.mp4": {
+    "bytes": 2665286,
+    "sha256": "4022e91c04651a5dae39c7014315bd570a69d19bd4de1c91743839572b98b0f0"
+  }
+}

@@ -1,0 +1,8 @@
+pupil-00.mp3 0.0 0.859
+pupil-01.mp3 0.0 0.864
+pupil-02.mp3 0.0 0.861
+pupil-03.mp3 0.0 0.841
+pupil-04.mp3 0.0 0.833
+pupil-05.mp3 0.0 0.809
+pupil-06.mp3 0.0 0.887
+pupil-07.mp3 0.0 0.887

@@ -1,0 +1,8 @@
+{
+  "source": "score-digestion.mp3",
+  "source_sha256": "720d180b2154aa3b2785b6a7610c0a37365d3bcbf1fbaad5b9c1c6f981d6caaa",
+  "model": "music_v2",
+  "licence": "commercial:starter",
+  "adapted_sha256": "24faba673f026a1187bed1ac1577b27be8461ea4a14d48a264797fef53b64c4e",
+  "seconds": 70
+}
