@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><title>Sample E35 • Sleep</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['A NIGHT IN ONE MINUTE','READING THE SIGNALS','DRIFTING OFF','DEEP SLEEP','BENEATH THE LIDS','AN ACTIVE BRAIN','REPEATING CYCLES','EARLY AND LATE'];
+const facts=['First hour vs. last hour','Brain waves and eye movements','Stage one to stage two','Slow waves mark stage three','Rapid eye movement','Activity can resemble waking','Often four to six per night','More deep sleep early, more REM late'];
+const face=groups[0],hands=[];
+ell(cloth,face,0,0,0,1.16,1.16,.18);
+for(let j=0;j<12;j++)ell(j%3?moonMat:amber,face,Math.sin(j*tau/12),Math.cos(j*tau/12),.2,.046,.046,.05);
+for(let j=0;j<2;j++){let h=new T.Group();face.add(h);beam(h,[0,0,.3+j*.12],[0,.57+j*.27,.3+j*.12],.045,j?light:amber);hands.push(h)}
+ell(moonMat,face,0,0,.5,.09,.09,.09);
+const eyes=[],waves=[],rings=[],bars=[];
+for(let i of [1,2,4]){
+ let p=groups[i];
+ for(let s of [-1,1]){
+ let x=s*.58,y=i===1?.22:0;
+ ell(moonMat,p,x,y,0,.52,.45,.44);
+ let iris=ell(cloth,p,x,y,.408,.215,.215,.06);
+ let lid=ell(light,p,x,y+.39,.5,.54,.11,.065);
+ eyes.push({iris,lid,x,y,i});
+ if(i===1){ell(amber,p,x,.83,.1,.099,.099,.09);tube(p,[[x,.83,.1],[s*.99,.62,0],[s*1.15,-.32,0],[s*.96,-.54,0]],.025,light)}
+ }}
+for(let i of [1,3,5]){
+ let p=groups[i];
+ for(let j=0;j<63;j++)waves.push({i,j,a:ell(j%10?light:amber,p,(j-31)*.041,0,.15,.031,.04,.034)});
+ if(i!==1)for(let j=0;j<3;j++)beam(p,[-1.12,(j-1)*.59,-.23],[1.12,(j-1)*.59,-.23],.012,cloth)
+}
+for(let j=0;j<5;j++){
+ let p=new T.Group();groups[6].add(p);p.position.x=(j-2)*.475;p.rotation.y=.97;
+ p.add(new T.Mesh(new T.TorusGeometry(.56,.04,12,64),light));
+ rings.push(ell(amber,p,0,.56,0,.09,.09,.09));
+ for(let k=0;k<2;k++)bars.push({a:ell(k?amber:light,groups[7],(j-2)*.48,0,0,.145,.1,.15),j,k});
+}
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8.25)),u=t%8.25,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+let p=groups[i];p.visible=true;p.rotation.y=.22*Math.sin(u*1.23);p.position.y=.045*Math.cos(u*2);
+hands.forEach((h,j)=>h.rotation.z=-u*(j?6:0.5));
+for(let {iris,lid,x,y,i:n} of eyes)if(n===i){
+ const f=i===1?0:i===4?.84:Math.min(1,u/4);
+ iris.position.x=x+.16*Math.tanh(4*Math.sin((i===4?5:1.6)*u));
+ lid.position.y=y+.43*(1-f);lid.scale.y=.09+.39*f;lid.material=i===4?glass:light
+}
+for(let {i:n,j,a} of waves)if(n===i){
+ let q=j*.16-u*3;
+ a.position.y=i===1?-.62+.12*Math.sin(q*2):i===3?.58*Math.sin(q):.24*Math.sin(3*q)+.11*Math.sin(q*7)+.08*Math.cos(q*11);
+ a.position.z=.17+.09*Math.sin(q);
+}
+rings.forEach((r,j)=>r.position.set(.56*Math.cos(u*3-j),.56*Math.sin(u*3-j),0));
+for(let {a,j,k} of bars){let h=(.16+.16*(k?j:4-j))*(.94+.06*Math.sin(3*u+j));a.scale.y=h/2;a.position.y=(k?1:-1)*(.05+h/2)}
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/66,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'SLEEP CYCLES    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,'SIMPLIFIED MODEL',18,dim,'system-ui');
+  if(i===7){line(360,334,'REM   •   LATER',19,gold,'system-ui');line(360,744,'DEEP   •   EARLIER',19,cyan,'system-ui')}card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
