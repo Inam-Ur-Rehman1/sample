@@ -1,0 +1,62 @@
+{
+  "id": "marrow",
+  "episode_id": "E39_MARROW",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Some of the cells moving through your veins right now got their start inside your bones.",
+  "metadata": {
+    "title": "Where Your Blood Cells Begin",
+    "description": "Blood stem cells in red bone marrow give rise to red cells, white cells and platelets. Source https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bone-marrow . Original 3D animation with AI narration.",
+    "tags": [
+      "bone marrow",
+      "blood cells",
+      "anatomy"
+    ],
+    "pinned_comment": "Which kind of marrow makes blood cells?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Some of the cells moving through your veins right now got their start inside your bones.",
+        "file": "marrow-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "Look past the hard outer layer of a bone and you can find soft tissue called marrow.",
+        "file": "marrow-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "There are two kinds. Yellow marrow stores fat, while red marrow makes new blood cells.",
+        "file": "marrow-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Deep in the red marrow, blood stem cells can make more copies of themselves.",
+        "file": "marrow-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "Their descendants can also develop along different paths. Follow one path and you get red blood cells.",
+        "file": "marrow-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "These flexible discs pick up oxygen in your lungs and carry it to tissues around your body.",
+        "file": "marrow-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "Other paths produce white blood cells that help fight infection, or large cells that release tiny platelets.",
+        "file": "marrow-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "Platelets help stop bleeding. Three different jobs, all starting in the soft tissue inside your bones.",
+        "file": "marrow-07.mp3"
+      }
+    ]
+  }
+}
