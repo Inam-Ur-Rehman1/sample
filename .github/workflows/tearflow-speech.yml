@@ -1,4 +1,4 @@
-name: E40 independent speech recognition
+name: E40 full narration speech recognition
 on:
   push:
     branches: [codex/stories-tearflow]
