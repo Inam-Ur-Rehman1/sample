@@ -17,10 +17,10 @@ def wav(p):
  x=np.frombuffer(b,dtype='<f4').copy()
  x[1:]-=.9*x[:-1].copy()
  return x
-mix=wav(out)
+mix=np.pad(wav(out),(480,480))
 for cue in json.loads(Path('episode-input/timed-fixture.json').read_text())['race']['voiceover']:
  clip=wav(Path('episode-input')/cue['file']);clip=clip[:(len(clip)//4)*4].reshape(-1,4).mean(1)
- st=round(cue['at']*8000)
+ st=480+round(cue['at']*8000)
  def score(shift):
   x=mix[st+shift:st+shift+len(clip)*4].reshape(-1,4).mean(1)
   return float(np.dot(x,clip))/(np.linalg.norm(x)*np.linalg.norm(clip))

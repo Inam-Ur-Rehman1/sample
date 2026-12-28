@@ -18,7 +18,7 @@
     "seconds": 64,
     "voiceover": [
       {
-        "at": 0.12,
+        "at": 0.01,
         "text": "A new shoe rubs your heel. How does that leave a bubble of fluid under your skin?",
         "file": "blister-00.mp3",
         "voice": "am_michael",

@@ -1,0 +1,34 @@
+{
+  "blister-part-0.mp4": {
+    "bytes": 926314,
+    "sha256": "85ecd82378f5e3850ff0f78e2cec27bf9653f477ed4d353fb25b9d3921547dd6"
+  },
+  "blister-part-1.mp4": {
+    "bytes": 945524,
+    "sha256": "668cc425831e7caf26b65e890227350499b109eb2021c4a93af94305c2e28cd7"
+  },
+  "blister-part-2.mp4": {
+    "bytes": 1001779,
+    "sha256": "3e783f12c7efbca95c51124a795d5acbcecef724507682b87108a07cfed62e34"
+  },
+  "blister-part-3.mp4": {
+    "bytes": 1290131,
+    "sha256": "741f46273e5f5c130ad4437e092697452fd5d406b88305ed32209a28c04dddd0"
+  },
+  "blister-part-4.mp4": {
+    "bytes": 1352177,
+    "sha256": "c4d2cefaf7437628d13148772fe905a1ef5f9925eec0fdf9cf3287a43bac1f97"
+  },
+  "blister-part-5.mp4": {
+    "bytes": 1076295,
+    "sha256": "23ad58200c64ed67908af2ad5bc48e9f4f2eb7b033904e0c3aacdcb4f3211af8"
+  },
+  "blister-part-6.mp4": {
+    "bytes": 1240774,
+    "sha256": "ac888f31769030db54a3f6cd80d51fa1b670cce8261436d63aea2e0dc1b6bcab"
+  },
+  "blister-part-7.mp4": {
+    "bytes": 1076125,
+    "sha256": "ec91327beb5319bc90d8e20f4b6567ee815982bf3279f1ec61389b6112a6439b"
+  }
+}
