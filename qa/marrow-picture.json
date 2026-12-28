@@ -1,0 +1,34 @@
+{
+  "marrow-part-0.mp4": {
+    "bytes": 1030183,
+    "sha256": "e423d5fe04e981dcb6b09a827b38ad8f2940e0e89cb63d3e86eb02824ac481a9"
+  },
+  "marrow-part-1.mp4": {
+    "bytes": 1326166,
+    "sha256": "1997093a217c3b1cb362dbcd818048c6b13e6e5ec29b0acb4ee0929295da3169"
+  },
+  "marrow-part-2.mp4": {
+    "bytes": 1374450,
+    "sha256": "d019dad41547f69e82cdac929222b61e76c161f8eb35ab0083310fd07627f03f"
+  },
+  "marrow-part-3.mp4": {
+    "bytes": 895955,
+    "sha256": "07c9026f2a20da684ff70802d9d6e12e28658e74538d10881aed19bfd38b8181"
+  },
+  "marrow-part-4.mp4": {
+    "bytes": 736739,
+    "sha256": "79ae4ea2b7da822ab1c4f0d2ba5f4001bf2e8bb705b911915085efe5ab4e9137"
+  },
+  "marrow-part-5.mp4": {
+    "bytes": 1431073,
+    "sha256": "0deb786132789d2d8d82cf9752f91bb3289678d4820269b1333a1826fdf739ac"
+  },
+  "marrow-part-6.mp4": {
+    "bytes": 1081497,
+    "sha256": "66306146335b4493187dbee7a6b51a4eb485e977f3de469b63c34de42e0ae754"
+  },
+  "marrow-part-7.mp4": {
+    "bytes": 994059,
+    "sha256": "28c9d6421f7c7874fa579d962473a2de328f41fa06ec61d6fa700cc8a3261b67"
+  }
+}
