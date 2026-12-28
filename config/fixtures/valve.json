@@ -1,0 +1,62 @@
+{
+  "id": "valve",
+  "episode_id": "E38_VALVE",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "What keeps blood from rushing backward every time your heart squeezes? Picture four tiny doors that swing one way.",
+  "metadata": {
+    "title": "The One-Way Doors Inside Your Heart",
+    "description": "Heart valves keep blood moving forward as pressure changes. Follow one trip through the left side of the heart. Source https://www.nhlbi.nih.gov/health/heart/blood-flow . Original 3D animation with AI narration.",
+    "tags": [
+      "heart",
+      "valves",
+      "blood flow"
+    ],
+    "pinned_comment": "Which valve closes when the lower chamber starts to squeeze?"
+  },
+  "race": {
+    "seconds": 68,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "What keeps blood from rushing backward every time your heart squeezes? Picture four tiny doors that swing one way.",
+        "file": "valve-00.mp3"
+      },
+      {
+        "at": 8.62,
+        "text": "Each door is a valve. Flexible flaps of tissue meet along their edges to close the opening.",
+        "file": "valve-01.mp3"
+      },
+      {
+        "at": 17.12,
+        "text": "Follow blood through the left side of your heart. It arrives from your lungs carrying fresh oxygen.",
+        "file": "valve-02.mp3"
+      },
+      {
+        "at": 25.62,
+        "text": "As the lower chamber relaxes, pressure in the upper chamber can push the first valve open.",
+        "file": "valve-03.mp3"
+      },
+      {
+        "at": 34.12,
+        "text": "Blood flows down into the lower chamber. Then that chamber starts to squeeze and the pressure inside rises.",
+        "file": "valve-04.mp3"
+      },
+      {
+        "at": 42.62,
+        "text": "That pressure shuts the first valve, keeping blood from going straight back into the upper chamber.",
+        "file": "valve-05.mp3"
+      },
+      {
+        "at": 51.12,
+        "text": "Once pressure climbs above the pressure in the main artery, the exit valve opens and blood moves out.",
+        "file": "valve-06.mp3"
+      },
+      {
+        "at": 59.62,
+        "text": "As the heart muscle relaxes, the exit valve shuts. Now the lower chamber can fill again.",
+        "file": "valve-07.mp3"
+      }
+    ]
+  }
+}
