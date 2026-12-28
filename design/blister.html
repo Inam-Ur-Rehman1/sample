@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><title>Sample E37 • Blister</title>
+<canvas id="out" width="720" height="1280"></canvas>
+<script type="module">
+import * as T from "../node_modules/three/build/three.module.js";
+const W=720,H=1280,scale=Number(new URL(location.href).searchParams.get('scale')||1),out=document.querySelector('#out'),ctx=out.getContext('2d'),V=(x,y,z)=>new T.Vector3(x,y,z);out.width=W*scale;out.height=H*scale;ctx.scale(scale,scale);
+const pill=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const font=new FontFace('Anton','url(anton.woff2)');await font.load();document.fonts.add(font);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(scale);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(29,W/H,.1,45), figure=new T.Group();scene.add(figure);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 n,p;void main(){vec3 N=normalize(n),V=normalize(-p);float edge=pow(1.-max(dot(N,V),0.),2.2);float spec=pow(max(dot(N,normalize(vec3(-.6,.7,.5))),0.),16.);gl_FragColor=vec4(vec3(.06,.24,.30)+edge*vec3(.56,.80,.90)+spec*vec3(.35,.42,.45),.20+.72*edge+.25*spec);}`});
+const light=new T.MeshStandardMaterial({color:0x0dcfee,emissive:0x03a8c1,emissiveIntensity:.55,roughness:.46});
+const moonMat=new T.MeshStandardMaterial({color:0xd3f5ff,emissive:0x197a93,emissiveIntensity:.32,roughness:.48});
+const cloth=new T.MeshStandardMaterial({color:0x173b49,roughness:.76});
+const shellGeo=new T.SphereGeometry(1,32,24);
+function ell(m,parent,x,y,z,sx,sy,sz){let a=new T.Mesh(shellGeo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+function beam(p,a,b,r,m){const q=V(...b).sub(V(...a));let x=ell(m,p,...V(...a).addScaledVector(q,.5).toArray(),r,q.length()/2+r*.5,r);x.quaternion.setFromUnitVectors(V(0,1,0),q.normalize());return x;}
+scene.add(new T.AmbientLight(0x93dfea,1.5));const key=new T.DirectionalLight(0xddfcff,3.3);key.position.set(-3,5,7);scene.add(key);const rim=new T.PointLight(0x00d9ff,4);rim.position.set(2,2,-1);scene.add(rim);
+const cyan='#30e7fa',white='#edfbff',dim='#a2c9cf',gold='#ffc082';
+function line(x,y,s,size,color=white,face='Anton'){ctx.font=size+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y,620);}
+function card(x,y,w,h){
+ pill(ctx,x,y,w,h,24);ctx.fillStyle='#071c28ee';ctx.fill();ctx.strokeStyle='#6edbef4c';ctx.lineWidth=2;ctx.stroke();
+}
+const tau=2*Math.PI;
+function arc(x,y,r,a,b,color,w){ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function fill(x,y,w,h,r,color){pill(ctx,x,y,w,h,r);ctx.fillStyle=color;ctx.fill()}
+const amber=new T.MeshStandardMaterial({color:0xffac51,emissive:0x864209});
+const groups=Array.from({length:8},()=>{let p=new T.Group();figure.add(p);return p});
+function tube(p,points,r,m){
+ const path=new T.CatmullRomCurve3(points.map(a=>V(...a)));
+ p.add(new T.Mesh(new T.TubeGeometry(path,100,r,12,false),m));return path
+}
+const labels=['A BUBBLE ON YOUR HEEL','STEP AFTER STEP','INSIDE THE SKIN','A SIDEWAYS PULL','SHEAR','THE FLUID POCKET','DAMP SKIN','THE DOME FLATTENS'];
+const facts=['It starts with rubbing','Pressure and motion repeat','The outer layers of cells','The layers shift differently','A small gap can open','Fluid lifts the skin above','Blisters can form faster','Fluid gradually returns to the body'];
+const peach=new T.MeshStandardMaterial({color:0xffaf80}),rose=new T.MeshStandardMaterial({color:0xcd655b}),cells=[],feet=[],pools=[],drops=[],arrows=[];
+for(let i=0;i<2;i++){
+ let p=groups[i],f=new T.Group();p.add(f);feet.push(f);
+ beam(f,[-.54,1,0],[-.54,-.32,0],.38,peach);
+ ell(peach,f,-.5,-.34,0,.54,.49,.48);
+ beam(f,[-.47,-.39,0],[.84,-.51,0],.33,peach);
+ tube(p,[[-1.08,.23,0],[-1.12,-.46,0],[-.91,-.83,0],[.11,-.92,0],[.96,-.78,0],[1.12,-.52,0],[.64,-.31,0]],.105,light);
+ beam(p,[.61,-.3,0],[.03,.04,0],.088,light);
+ for(let j=0;j<3;j++)beam(p,[.15+j*.16,.05-j*.1,.09],[.26+j*.16,-.1-j*.1,.14],.033,moonMat);
+ ell(amber,f,-.99,-.24,.19,.11,.15,.1)
+}
+for(let i=2;i<8;i++){
+ let p=groups[i];
+ for(let row=0;row<4;row++)for(let j=-5;j<=5;j++){
+ let x=j*.21;
+ cells.push({i,row,x,a:ell([rose,peach,rose,peach][row],p,x,0,0,.119,.11,.34)})
+ }
+ pools[i]=ell(light,p,0,0,0,.69,.28,.28);
+ if(i===6)for(let j=0;j<5;j++)drops.push(ell(light,p,(j-2)*.4,0,.24,.065,.09,.07))
+ if(i===3||i===4)for(let s of [-1,1]){
+ let a=new T.Group();p.add(a);arrows.push({a,s});a.rotation.z=s<0?Math.PI:0;
+ beam(a,[-.45,0,0],[.45,0,0],.032,light);
+ for(let k of [-1,1])beam(a,[.44,0,0],[.27,k*.12,0],.032,light)
+ }
+}
+window.draw=t=>{
+ const i=Math.min(7,Math.floor(t/8)),u=t%8,g=ctx.createRadialGradient(380,570,20,360,610,730);
+ g.addColorStop(0,'#09586a');g.addColorStop(.65,'#032330');g.addColorStop(1,'#010c13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<44;j++)fill((j*127+8*t)%720,(j*93+1300-12*t)%1280,2,2,1,'#83edff44');
+ groups.forEach(a=>a.visible=false);
+let p=groups[i],step=Math.sin(u*4),q=.5-.5*Math.cos(Math.PI*u/8);
+p.visible=true;p.rotation.y=.27*Math.sin(u*1.26);p.rotation.x=.16+.08*Math.sin(u*2);
+if(i<2){feet[i].position.y=.11+.105*step;feet[i].rotation.z=-.075*step;p.position.y=.024*Math.sin(u*3)}
+else{
+ let h=[0,0,0,0,.23*q,.21+.54*q,.28+.13*step,.76*(1-q)][i];
+ let b=pools[i];b.visible=h>.01;b.scale.y=h*.53;b.position.y=-.14+h*.5;
+ for(let {a,i:n,row,x} of cells)if(i===n){
+ let shift=(i===3||i===4)?(row-1.5)*.084*step:0;
+ a.position.x=x+shift;
+ a.position.y=-.62+row*.2+(row===3?h*Math.sqrt(Math.max(0,1-(x/.73)**2)):0)+(i===2?.09*row*q:0);
+ a.rotation.z=row===3?-1.7*h*x*Math.exp(-Math.pow(x/.72,6)):0
+ }
+ for(let {a,s} of arrows)a.position.set(s*.22*step,s*.86,.1);
+ drops.forEach((a,j)=>a.position.y=.7+.14*Math.sin(u*3+j));
+}
+ cam.position.set(0,0,15.7-.9*Math.sin(.35*u));renderer.render(scene,cam);
+ arc(360,540,260,-1.57,4.72,'#63d8ee40',2);
+ arc(360,540,260,-1.57,-1.57+tau*t/64,cyan,4);
+ for(let j=0;j<60;j++)arc(360,540,269,j*tau/60,j*tau/60+.006,j%5?dim:cyan,j%5?3:10);
+ ctx.save();ctx.beginPath();ctx.arc(360,540,257,0,tau);ctx.clip();ctx.drawImage(renderer.domElement,0,-100,W,H);ctx.restore();
+ line(360,91,'FRICTION BLISTERS    /    0'+(i+1),20,cyan,'system-ui');
+ line(360,164+20*Math.exp(-6*u),labels[i],50);
+ line(360,223,i===7?'TIME LAPSE':'SIMPLIFIED MODEL',18,dim,'system-ui');
+ card(64,868,592,156);line(360,947,facts[i],35,cyan);
+ for(let j=0;j<8;j++)fill(57+j*77,1207,68,4,1,j<=i?cyan:'#1c4a53');
+ return out.toDataURL('image/jpeg',.94).split(',')[1]
+}
+</script>
