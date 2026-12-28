@@ -1,0 +1,34 @@
+{
+  "tearflow-part-0.mp4": {
+    "bytes": 1756018,
+    "sha256": "4e727712df12ffb05f7137c2b10ca85e3fa5578caab29fa9085c03089085c101"
+  },
+  "tearflow-part-1.mp4": {
+    "bytes": 1543404,
+    "sha256": "f649ba9f9676ebbfeb41f1c3b21986e3a340d2f7b62d8fb2277a8ab3f6dff3ff"
+  },
+  "tearflow-part-2.mp4": {
+    "bytes": 1467600,
+    "sha256": "37408701d7c8be748dd206ca93bbe54a5107060e414c9cf042eb2c28d122c2ee"
+  },
+  "tearflow-part-3.mp4": {
+    "bytes": 1771798,
+    "sha256": "65fbac6e336c4c11f01a6bef41e9417ad4270f626dca747adff7ddeade3239a3"
+  },
+  "tearflow-part-4.mp4": {
+    "bytes": 847350,
+    "sha256": "d102f23cc1c4f6fe9d366da48032e3d1c9ae05529aae14aeecb4322ec016fabd"
+  },
+  "tearflow-part-5.mp4": {
+    "bytes": 1538744,
+    "sha256": "36e83b621fa9d4511203f48d5ed25428c48ba0baf37f2d7734d22d9246516980"
+  },
+  "tearflow-part-6.mp4": {
+    "bytes": 1409798,
+    "sha256": "772c8cc5574348b0bad7910c9e44b02816576d7968f42ac8bf3113083317ebff"
+  },
+  "tearflow-part-7.mp4": {
+    "bytes": 1864583,
+    "sha256": "d5551cb0d4da246df2baed088e31bc12d0fc66f5c5e8536f8203e3ada3c99df4"
+  }
+}
