@@ -1,0 +1,62 @@
+{
+  "id": "tearflow",
+  "episode_id": "E40_TEARFLOW",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Ever wonder why your nose runs when you cry? Some of that liquid comes from your eyes.",
+  "metadata": {
+    "title": "The Hidden Route From Your Eyes to Your Nose",
+    "description": "Tears drain into your nose, which helps explain a runny nose when you cry. Source https://my.clevelandclinic.org/health/body/24415-lacrimal-apparatus . Original 3D animation with AI narration.",
+    "tags": [
+      "tears",
+      "eyes",
+      "anatomy"
+    ],
+    "pinned_comment": "Where do tears go when they drain through the tiny openings in your eyelids?"
+  },
+  "race": {
+    "seconds": 66,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Ever wonder why your nose runs when you cry? Some of that liquid comes from your eyes.",
+        "file": "tearflow-00.mp3"
+      },
+      {
+        "at": 8.37,
+        "text": "Even on a perfectly ordinary day, your eyes make tears to keep their surface moist.",
+        "file": "tearflow-01.mp3"
+      },
+      {
+        "at": 16.62,
+        "text": "A gland above the outer corner of each eye supplies the watery part of your tears.",
+        "file": "tearflow-02.mp3"
+      },
+      {
+        "at": 24.87,
+        "text": "Each blink spreads a thin film across the eye and helps move fluid toward the inner corner.",
+        "file": "tearflow-03.mp3"
+      },
+      {
+        "at": 33.12,
+        "text": "Look closely at the edges of your eyelids near your nose. Each lid has a tiny opening.",
+        "file": "tearflow-04.mp3"
+      },
+      {
+        "at": 41.37,
+        "text": "These openings lead into narrow channels that carry tears into a small sac beside your nose.",
+        "file": "tearflow-05.mp3"
+      },
+      {
+        "at": 49.62,
+        "text": "From there, a longer duct takes the fluid down into your nose, where it mixes with mucus.",
+        "file": "tearflow-06.mp3"
+      },
+      {
+        "at": 57.87,
+        "text": "When you cry, extra tears can spill onto your cheeks. Others take that hidden route to your nose.",
+        "file": "tearflow-07.mp3"
+      }
+    ]
+  }
+}
