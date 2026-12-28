@@ -1,0 +1,62 @@
+{
+  "id": "villi",
+  "episode_id": "E41_VILLI",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "Imagine squeezing a much larger surface into a narrow tube. Your small intestine does this on three different scales.",
+  "metadata": {
+    "title": "The Tiny Folds That Help You Absorb Food",
+    "description": "Folds, villi and microvilli give your small intestine more surface for absorbing nutrients. Source https://openstax.org/books/anatomy-and-physiology/pages/23-5-the-small-and-large-intestines . Original 3D animation with AI narration.",
+    "tags": [
+      "digestion",
+      "small intestine",
+      "nutrients"
+    ],
+    "pinned_comment": "What do folds, villi and microvilli all add to the lining of the small intestine?"
+  },
+  "race": {
+    "seconds": 70,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "Imagine squeezing a much larger surface into a narrow tube. Your small intestine does this on three different scales.",
+        "file": "villi-00.mp3"
+      },
+      {
+        "at": 8.87,
+        "text": "Start with the inside wall. Instead of running straight along the tube, the lining rises into curved folds.",
+        "file": "villi-01.mp3"
+      },
+      {
+        "at": 17.62,
+        "text": "Think of a sheet of paper folded like a fan. Unfold it and see how much surface was tucked away.",
+        "file": "villi-02.mp3"
+      },
+      {
+        "at": 26.37,
+        "text": "Now zoom in on a fold. Its surface is covered with tiny projections shaped like fingers, called villi.",
+        "file": "villi-03.mp3"
+      },
+      {
+        "at": 35.12,
+        "text": "Look even closer. Individual cells covering those fingers have a dense brush of much smaller projections on top.",
+        "file": "villi-04.mp3"
+      },
+      {
+        "at": 43.87,
+        "text": "All that extra surface gives digested nutrients more places to cross the lining. Take the sugar called glucose.",
+        "file": "villi-05.mp3"
+      },
+      {
+        "at": 52.62,
+        "text": "Glucose moves through cells in the lining and enters tiny blood vessels inside those finger shaped projections.",
+        "file": "villi-06.mp3"
+      },
+      {
+        "at": 61.37,
+        "text": "So the next time you eat, picture those three levels of detail helping your body absorb nutrients from your food.",
+        "file": "villi-07.mp3"
+      }
+    ]
+  }
+}
