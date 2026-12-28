@@ -1,0 +1,62 @@
+{
+  "id": "blister",
+  "episode_id": "E37_BLISTER",
+  "pillar": "BODY",
+  "fps": 60,
+  "hook": "A new shoe rubs your heel. How does that leave a bubble of fluid under your skin?",
+  "metadata": {
+    "title": "Why a New Shoe Can Leave a Blister",
+    "description": "Follow a single spot on a heel from repeated rubbing to a fluid pocket. Original 3D animation with AI narration. Source https://dermnetnz.org/topics/friction-blister",
+    "tags": [
+      "friction blister",
+      "skin",
+      "walking"
+    ],
+    "pinned_comment": "Where do new shoes usually rub your feet?"
+  },
+  "race": {
+    "seconds": 64,
+    "voiceover": [
+      {
+        "at": 0.12,
+        "text": "A new shoe rubs your heel. How does that leave a bubble of fluid under your skin?",
+        "file": "blister-00.mp3"
+      },
+      {
+        "at": 8.12,
+        "text": "Watch the back of the shoe as you walk. Each step can press and tug at the same spot.",
+        "file": "blister-01.mp3"
+      },
+      {
+        "at": 16.12,
+        "text": "Now zoom in. The outer part of your skin is made of several layers of cells.",
+        "file": "blister-02.mp3"
+      },
+      {
+        "at": 24.12,
+        "text": "When the surface moves differently from the cells underneath, those layers pull against each other.",
+        "file": "blister-03.mp3"
+      },
+      {
+        "at": 32.12,
+        "text": "That sideways force is called shear. With enough repetition, cells can separate and leave a tiny gap.",
+        "file": "blister-04.mp3"
+      },
+      {
+        "at": 40.12,
+        "text": "Fluid collects in that space. The skin above it lifts into the familiar dome of a blister.",
+        "file": "blister-05.mp3"
+      },
+      {
+        "at": 48.12,
+        "text": "Damp skin can blister faster. That is one reason sweaty feet can be more vulnerable on long walks.",
+        "file": "blister-06.mp3"
+      },
+      {
+        "at": 56.12,
+        "text": "If the blister stays intact, the body usually absorbs the fluid again and the dome slowly flattens.",
+        "file": "blister-07.mp3"
+      }
+    ]
+  }
+}
